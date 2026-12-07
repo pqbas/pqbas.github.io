@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percy Cubas — AI engineer</title>
+<meta name="description" content="Percy Cubas, AI engineer in Peru. From training models, to running them on a robot, to serving them on AWS.">
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : 'dark');
+</script>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3f0e8;
+    --ink: #1a1916;
+    --soft: #5f5a50;
+    --faint: #8f897c;
+    --rule: #d8d2c4;
+    --line: #1a1916;
+    --accent: #1f4ed8;
+    --tag-ink: #fff;
+    --hover-fill: rgba(31,78,216,.06);
+    --plate: #fff;
+    --img-filter: saturate(.92);
+    --chip: #1a1916;
+    --chip-ink: #f3f0e8;
+    --band: #1a1916;
+    --band-ink: #f3f0e8;
+    --band-soft: #a7a091;
+    --band-faint: #8f897c;
+    --band-rule: #2f2d28;
+    --band-rule2: #3a3832;
+    --band-link: #5b574e;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --gutter: clamp(20px, 5vw, 72px);
+    --t-s: 14px;
+    --measure: 880px;
+    --t-base: 18px;
+    --t-md: 24px;
+    --t-lg: 32px;
+    --t-xl: clamp(60px, 5.5vw, 96px);
+  }
+
+  html[data-theme="dark"] {
+    --paper: #000;
+    --ink: #ebe6db;
+    --soft: #a39d91;
+    --faint: #6f6a61;
+    --rule: #24221f;
+    --line: #4a4640;
+    --accent: #4f8dff;
+    --tag-ink: #000;
+    --hover-fill: rgba(79,141,255,.1);
+    --plate: #e4e3df;
+    --img-filter: saturate(.9) brightness(.9);
+    --chip: #fff;
+    --chip-ink: #000;
+    --band: #0d0c0b;
+    --band-ink: #ebe6db;
+    --band-soft: #8f897d;
+    --band-faint: #6f6a61;
+    --band-rule: #22201d;
+    --band-rule2: #2e2b27;
+    --band-link: #47433d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: var(--t-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+  a:hover { text-decoration-color: var(--accent); color: var(--accent); }
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  .mono { font-family: var(--mono); font-size: var(--t-s); letter-spacing: .02em; line-height: 1.5; }
+  .muted { color: var(--soft); }
+
+
+  /* ---------- top bar ---------- */
+  .bar {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+    padding: 22px var(--gutter);
+  }
+  .bar nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  .bar nav a { text-decoration: none; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 200px minmax(0, var(--measure)) minmax(240px, 300px);
+    column-gap: clamp(32px, 3.5vw, 56px);
+    align-items: start;
+    padding: clamp(56px, 8vw, 112px) var(--gutter) clamp(56px, 8vw, 110px);
+  }
+  .hero > div { grid-column: 1 / 3; }
+  .hero > .portrait { grid-column: 3; }
+  .hero .story { font-size: clamp(24px, 1.9vw, 32px); max-width: none; padding-top: 0; }
+  .hero .job { margin-bottom: 20px; }
+  .hero { align-items: center; }
+  .job { margin: 0 0 clamp(36px, 4.5vw, 64px); }
+  .job .status { display: flex; align-items: center; gap: 10px; color: var(--soft); margin-bottom: 18px; }
+  .job .status i { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
+  .job h1 {
+    margin: 0; font-weight: 500; font-size: var(--t-xl);
+    line-height: 1.02; letter-spacing: -0.02em;
+  }
+  .job .at { margin: 14px 0 0; font-size: var(--t-md); line-height: 1.35; }
+  .job .at b { font-weight: 500; }
+  .job .what { margin: 10px 0 0; max-width: 34em; color: var(--soft); font-size: var(--t-base); line-height: 1.5; }
+  .story {
+    margin: 0; padding-top: clamp(26px, 3vw, 40px);
+    font-size: var(--t-lg); line-height: 1.6; letter-spacing: -0.01em;
+    max-width: 22em;
+  }
+  .story .ln { display: inline; }
+
+  /* detection box: the one recurring idea of the page */
+  .det {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+    padding: 0 .12em;
+    margin: 0 -.06em;
+  }
+  .det::after {
+    content: "";
+    position: absolute; inset: .14em -.04em .02em;
+    border: 1.5px solid var(--accent);
+    pointer-events: none;
+  }
+  .det .tag {
+    position: absolute; left: -.04em; bottom: calc(100% - .14em);
+    background: var(--accent); color: var(--tag-ink);
+    font-family: var(--mono); font-size: var(--t-s); font-weight: 500; letter-spacing: .02em;
+    line-height: 1; padding: 4px 6px 3px;
+    white-space: nowrap;
+  }
+  .hero .det::after { inset: .4em -.06em .3em; border-width: 1.5px; }
+  .hero .det .tag { bottom: calc(100% - .4em); left: -.06em; padding: 3px 6px 2px; }
+  .hero a.det:hover { color: var(--ink); }
+  body { transition: background-color .25s, color .25s; }
+  .theme {
+    font: inherit; color: var(--soft); background: none; cursor: pointer;
+    border: 1px solid var(--faint); padding: 1px 7px 0; line-height: 1.5;
+  }
+  .theme:hover { color: var(--accent); border-color: var(--accent); }
+  .theme b { font-weight: 500; color: var(--ink); }
+  .hero a.det:hover::after { background: var(--hover-fill); }
+
+  /* lock-on animation */
+  .js .det::after, .js .det .tag { opacity: 0; }
+  .js .det.on::after { animation: lock .55s cubic-bezier(.2,.8,.2,1) forwards; }
+  .js .det.on .tag { animation: tag .25s ease-out forwards; animation-delay: .35s; }
+  @keyframes lock {
+    0%   { opacity: 0; transform: scale(1.18); }
+    60%  { opacity: 1; }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes tag { from { opacity: 0; transform: translateY(3px);} to { opacity: 1; transform: none; } }
+
+  .portrait { margin: 0; }
+  .portrait .frame { position: relative; }
+  .portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) var(--img-filter); }
+  .plate img, .plate video { filter: var(--img-filter); }
+  .plate .field-anim { display: block; width: 100%; height: auto; background: var(--rule); }
+  .portrait .face {
+    position: absolute; inset: 0;
+    border: 1.5px solid var(--accent);
+  }
+  .portrait .face span {
+    position: absolute; left: -1.5px; bottom: 100%;
+    background: var(--accent); color: var(--tag-ink); font-family: var(--mono); font-size: var(--t-s); font-weight: 500;
+    line-height: 1; padding: 4px 5px 3px; letter-spacing: .04em; white-space: nowrap;
+  }
+  .portrait figcaption { margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
+
+  .now {
+    display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px;
+    padding: 20px var(--gutter);
+    align-items: baseline;
+  }
+  .now .dot { display: inline-block; width: 7px; height: 7px; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+
+  /* ---------- sections ---------- */
+  .chapter { --lab: 200px; --cgap: clamp(32px, 3.5vw, 56px); padding: clamp(72px, 9vw, 128px) var(--gutter) 0; }
+  .cbody {
+    display: grid; grid-template-columns: var(--lab) minmax(0, var(--measure)) minmax(240px, 300px);
+    column-gap: var(--cgap);
+  }
+  .cbody > * { grid-column: 2; }
+  .cbody > .chead { grid-column: 1; margin-bottom: 32px; }
+  .contact .grid { display: grid; grid-template-columns: 200px minmax(0, var(--measure)); gap: 0 clamp(32px, 3.5vw, 56px); }
+  .chead { display: flex; align-items: flex-start; }
+  .contact .chead { padding-top: 10px; }
+  .num {
+    font-family: var(--mono); font-size: var(--t-s); font-weight: 500; line-height: 1.3;
+    display: inline-block; padding: 3px 8px 2px;
+    background: var(--chip); color: var(--chip-ink); border: 1.5px solid var(--chip);
+  }
+  .contact .num { background: var(--band-ink); color: var(--band); border-color: var(--band-ink); }
+
+  .meta { font-size: var(--t-s); color: var(--ink); line-height: 1.55; }
+  html[data-theme="dark"] .meta { color: #fff; }
+  .role, .repo {
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;
+    padding: 26px 0 44px;
+  }
+  .role > *, .repo > * { grid-column: 2; }
+  .role > .meta, .repo > .meta { grid-column: 1; grid-row: 1 / span 6; margin-top: 9px; }
+  .role > .side { grid-column: 3; grid-row: 1 / span 6; align-self: start; margin-top: 4px; }
+  .side .eyebrow { margin: 0; font-size: var(--t-md); line-height: 1.4; color: var(--ink); }
+  .side .note { margin: 14px 0 0; font-size: var(--t-md); line-height: 1.4; color: var(--soft); }
+  @media (max-width: 1180px) {
+    .cbody { grid-template-columns: var(--lab) minmax(0, 1fr); }
+    .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 20px; max-width: 32em; }
+  }
+  .role h3 { margin: 0; font-weight: 500; font-size: var(--t-lg); line-height: 1.15; letter-spacing: -0.01em; }
+  .role .intro { margin: 20px 0 0; max-width: 40em; }
+  .role ul { margin: 20px 0 0; padding: 0; list-style: none; }
+  .role li { padding-left: 1.4em; position: relative; margin: 0 0 .75em; max-width: 40em; }
+  .role li::before { content: ""; position: absolute; left: .15em; top: .62em; width: .34em; height: .34em; background: var(--accent); }
+  .fig {
+    font-family: var(--mono); font-size: var(--t-s); font-weight: 500; white-space: nowrap;
+    border: 1px solid var(--accent); color: var(--accent); padding: 0 .35em; margin: 0 .05em;
+  }
+
+  .plate { margin: 4px 0 56px; }
+  .plate img { display: block; width: auto; max-width: 100%; height: auto; }
+  .plate figcaption { margin-top: 10px; display: flex; justify-content: space-between; gap: 16px; color: var(--soft); }
+  .plate.side { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 28px; align-items: end; }
+  .plate.side figcaption { flex-direction: column; gap: 10px; margin: 0; }
+
+  .pubs { list-style: none; margin: 0 0 24px; padding: 0; counter-reset: p; }
+  .pubs li {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 16px;
+    padding: 14px 0; align-items: baseline;
+    counter-increment: p;
+  }
+  .pubs li::before { content: "P" counter(p); font-family: var(--mono); font-size: var(--t-s); color: var(--faint); }
+  .pubs .t { line-height: 1.45; }
+  .pubs .v { color: var(--soft); text-align: right; white-space: nowrap; }
+  .subhead { margin: 0 0 12px; color: var(--soft); display: flex; justify-content: space-between; }
+
+  .repo h3 { margin: 0; font-size: var(--t-lg); font-weight: 500; line-height: 1.15; }
+  .repo h3 a { text-decoration: none; }
+  .repo h3 .arr { font-family: var(--mono); font-size: var(--t-s); vertical-align: 10px; margin-left: 6px; color: var(--accent); }
+  .repo p { margin: 20px 0 0; max-width: 40em; }
+  .repo p + p { margin-top: 10px; }
+  .repo .stack { color: var(--soft); }
+  .repo figure { margin: 28px 0 0; background: var(--plate); border: 1px solid var(--rule); padding: clamp(10px, 2vw, 24px); }
+  html[data-theme="dark"] .repo figure img { filter: brightness(.895); }
+  html[data-theme="dark"] .repo figure { border-color: transparent; }
+  .repo figure img { display: block; width: 100%; height: auto; }
+  .role .papers { margin: 28px 0 0; max-width: 640px; }
+  .role .papers img { display: block; width: 100%; height: auto; }
+
+  .robot-slot[hidden] { display: none; }
+
+  /* ---------- contact ---------- */
+  .contact {
+    margin-top: clamp(80px, 10vw, 140px);
+    background: var(--band); color: var(--band-ink);
+    padding: clamp(64px, 9vw, 120px) var(--gutter) 40px;
+  }
+  .contact h2 { margin: 0 0 .4em; font-weight: 400; font-size: var(--t-lg); line-height: 1.15; letter-spacing: -0.015em; max-width: 15em; }
+  .contact .mail {
+    display: inline-block; font-size: var(--t-lg); font-weight: 400; text-decoration: none;
+    position: relative; padding: 0 .1em; margin-top: 8px;
+  }
+  .contact .mail::after { content: ""; position: absolute; inset: .1em -.02em 0; border: 1.5px solid var(--accent); opacity: .0; transition: opacity .2s, inset .2s; }
+  .contact .mail:hover { color: var(--band-ink); }
+  .contact .mail:hover::after { opacity: 1; inset: .06em -.08em -.04em; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 40px; }
+  .links a { text-decoration: none; border-bottom: 1px solid var(--band-link); padding-bottom: 2px; }
+  .links a:hover { color: var(--band-ink); border-color: var(--accent); }
+
+  .record { margin-top: clamp(64px, 8vw, 110px); }
+  .record table { width: 100%; border-collapse: collapse; }
+  .record td { padding: 12px 16px 12px 0; vertical-align: baseline; }
+  .record td:first-child { width: 190px; color: var(--band-soft); }
+  .record td:last-child { color: var(--band-soft); text-align: right; padding-right: 0; }
+  .record caption { text-align: left; padding: 0 0 10px; color: var(--band-soft); }
+  .foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; color: var(--band-faint); flex-wrap: wrap; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 960px) {
+    .story .ln { display: inline; }
+    .plate.side { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .hero > div, .hero > .portrait { grid-column: 1; }
+    .portrait { max-width: 260px; }
+    .pubs li { grid-template-columns: 40px minmax(0, 1fr); }
+    .pubs .v { grid-column: 2; text-align: left; }
+  }
+  @media (max-width: 760px) {
+    :root { --t-s: 13px; --t-base: 16px; --t-md: 21px; --t-lg: 28px; --t-xl: 46px; }
+    .bar { flex-direction: column; gap: 6px; padding-top: 18px; padding-bottom: 16px; }
+    .bar nav { gap: 18px; }
+    .hero { padding-top: 64px; }
+    .story, .hero .story { line-height: 1.6; font-size: 21px; }
+    .portrait { max-width: 200px; }
+    .bar .loc { display: none; }
+    .plate figcaption { flex-direction: column; gap: 2px; }
+    .cbody { display: block; }
+    .cbody > .chead { margin-bottom: 24px; }
+    .contact .grid { grid-template-columns: 1fr; }
+    .contact .chead { padding: 0 0 20px; }
+    .role, .repo { display: flex; flex-direction: column; }
+    .role > .meta, .repo > .meta { order: -2; margin: 0 0 8px; }
+    .role > .side { order: 1; margin: 12px 0 0; }
+    .subhead { flex-direction: column; gap: 2px; }
+    .record td:first-child { width: auto; }
+    .record tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 10px 0; }
+    .record td { border: 0; padding: 0; }
+    .record td:first-child { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .det::after, .js .det .tag { opacity: 1; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar mono">
+  <span>Percy Cubas &nbsp;/&nbsp; AI engineer<span class="loc"> &nbsp;/&nbsp; Peru</span></span>
+  <nav>
+    <a href="/notes/">Notes</a>
+    <a href="https://github.com/pqbas">GitHub</a>
+    <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn</a>
+    <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Scholar</a>
+    <a href="mailto:pcubasm1@gmail.com">Email</a>
+    <button class="theme" type="button" aria-label="Switch color theme"></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="job">
+        <h1>Percy Cubas</h1>
+      </div>
+      <p class="story">
+        <span class="ln">+3 years taking AI</span>
+        <span class="ln">into production,</span><br>
+        <span class="ln">from <a class="det" href="#role-upao">field robots</a></span>
+        <span class="ln">to <a class="det" href="#role-indra">AI agents</a>.</span>
+      </p>
+    </div>
+    <figure class="portrait">
+      <div class="frame">
+        <img src="/img/profile.jpeg" alt="Portrait of Percy Cubas">
+        <div class="face" aria-hidden="true"><span>percy</span></div>
+      </div>
+      <figcaption class="mono muted"><span>Percy Cubas</span><span>AI engineer</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="chapter" id="experience">
+    <div class="cbody">
+    <div class="chead"><span class="num">Experience</span></div>
+
+    <div class="role" id="role-indra">
+      <h3>AI Engineer</h3>
+      <div class="meta mono">Indra<br>remote<br>Oct 2025 – now</div>
+      <aside class="side"><p class="eyebrow">Design AWS architectures for AI solutions, both LLMs and computer vision, for enterprise clients.</p></aside>
+      <ul>
+        <li>Built an agentic platform on serverless AWS (Lambda, Step Functions, CDK) that lets users query their documents, combining semantic search and spreadsheet queries.</li>
+        <li>Built a RAG system for documents with structured and unstructured information, evaluated on a <span class="fig">124</span>-question benchmark with <span class="fig">93%</span> answer relevancy and <span class="fig">87%</span> context recall.</li>
+        <li>Built an object detection service on AWS Lambda that finds defects in documents with <span class="fig">81%</span> accuracy.</li>
+      </ul>
+    </div>
+
+    <div class="role" id="role-yavendio">
+      <h3>AI Engineer</h3>
+      <div class="meta mono">YaVendió<br>remote<br>Dec 2024 – Sep 2025</div>
+      <aside class="side"><p class="eyebrow">Implemented AI agents that automate sales for companies across Latin America.</p></aside>
+      <ul>
+        <li>Built an MCP server that lets coding agents (Cursor, Claude Code) run internal processes such as prompt management, data cleanup and catalog extraction.</li>
+        <li>Built <span class="fig">30+</span> AI sales agents with OpenAI, Claude and Gemini, using LangSmith tracing to debug failures in real customer conversations.</li>
+        <li>Built an API service that loads product catalogs from Excel into the agents, replacing a manual process.</li>
+      </ul>
+    </div>
+
+    <div class="role" id="role-upao">
+      <h3>Computer Vision Engineer</h3>
+      <div class="meta mono">LABINM<br>Aug 2024 – Aug 2025</div>
+      <aside class="side">
+        <p class="eyebrow">Deployed computer vision on a field robot for one of Peru’s largest agro-exporters.</p>
+      </aside>
+      <ul>
+        <li>Deployed a real-time object detection system on a robot in Danper’s commercial blueberry fields, running on the edge (Jetson Xavier).</li>
+        <li>Built an automated training pipeline that compares <span class="fig">40</span> object detection models in parallel on the cloud, cutting model selection from days to <span class="fig">~3 h</span>.</li>
+        <li>Added live video streaming of the detections so operators can monitor the robot from the field.</li>
+      </ul>
+    </div>
+
+    <figure class="plate">
+      <img class="field-anim" src="/img/deteccion.webp" width="800" height="450" alt="Blueberry plants in a field, each berry boxed in green, blue or pink by ripeness">
+      <figcaption class="mono"><span>Blueberry detection by ripeness, in the field.</span></figcaption>
+    </figure>
+
+    <figure class="plate robot-slot" hidden>
+      <img data-src="/img/robot.jpg" alt="The robot in the blueberry field">
+      <figcaption class="mono"><span>The robot in the blueberry field.</span></figcaption>
+    </figure>
+
+    <div class="role" id="role-idego">
+      <h3>Software Engineer</h3>
+      <div class="meta mono">IDEGO STANDARD<br>remote<br>Mar 2024 – Dec 2024</div>
+      <aside class="side"><p class="eyebrow">Built the financial back office of Maersk Peru, one of the world’s largest shipping companies.</p></aside>
+      <ul>
+        <li>Led a team of <span class="fig">3</span> developers building Maersk Peru’s financial back office, automating bank-transfer validation that was previously manual.</li>
+        <li>Built backend microservices in Django for orders, incidents and documents, integrated with Azure.</li>
+        <li>Refactored a critical customs-order service, removing duplicated code and preventing duplicate submissions.</li>
+      </ul>
+    </div>
+
+    <div class="role" id="role-labinm">
+      <h3>Research intern</h3>
+      <div class="meta mono">LABINM<br>2022 – 2024</div>
+      <aside class="side">
+        <p class="eyebrow">Published computer vision research for agriculture at international IEEE conferences.</p>
+      </aside>
+      <ul>
+        <li>Published <span class="fig">5</span> peer-reviewed papers on blueberry ripeness and artichoke seedlings, at IEEE ANDESCON, IEEE INTERCON and an IEEE/RSJ IROS workshop.</li>
+        <li>Trained YOLO, Mask R-CNN and U-Net models, and built a classification pipeline with DINOv2.</li>
+      </ul>
+      <figure class="papers"><img src="/img/papers.png" alt="Three of the published IEEE papers on blueberry ripeness" loading="lazy" width="1330" height="974"></figure>
+    </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="chapter" id="projects">
+    <div class="cbody">
+    <div class="chead"><span class="num">Projects</span></div>
+
+    <div class="repo">
+      <h3><a href="https://github.com/pqbas/argos">Argos<span class="arr">↗</span></a></h3>
+      <div class="meta mono">open source<br>Python</div>
+      <p>Real-time crop counting on field robots. Computer vision on the edge.</p>
+      <p class="stack">YOLO + BoT-SORT tracking, TensorRT FP16 on Jetson, USB/V4L2 and RTSP cameras, live video over WebRTC (H.264 NVENC).</p>
+    </div>
+
+    <div class="repo">
+      <h3><a href="https://github.com/pqbas/zenit">Zenit<span class="arr">↗</span></a></h3>
+      <div class="meta mono">open source<br>TypeScript<br>AWS + Databricks</div>
+      <p>AI-assisted customer service for retail banks. An AI agent answers customers and hands off to human advisors with full context. The handoff policy is deterministic code; the LLM only reads language and writes the reply.</p>
+      <figure><a href="/img/zenit.jpg"><img src="/img/zenit.jpg" alt="Zenit architecture diagram on AWS and Databricks" loading="lazy" width="1600" height="765"></a></figure>
+    </div>
+
+    <div class="repo">
+      <h3><a href="https://github.com/pqbas/langchain-kapso">langchain-kapso<span class="arr">↗</span></a></h3>
+      <div class="meta mono">open source<br>Python</div>
+      <p>Put any LangGraph agent on WhatsApp through Kapso. Kapso delivers the messages, the agent answers, and a person takes over when needed.</p>
+      <figure><a href="/img/kapso.jpg"><img src="/img/kapso.jpg" alt="langchain-kapso architecture diagram" loading="lazy" width="1600" height="617"></a></figure>
+    </div>
+    </div>
+  </section>
+  <!-- PUBLICATIONS -->
+  <section class="chapter" id="publications">
+    <div class="cbody">
+    <div class="chead"><span class="num">Publications</span></div>
+    <div class="subhead mono"><span>5 papers · 2022 – 2023</span><a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a></div>
+    <ol class="pubs">
+      <li><span class="t">Deep Learning Approach for Accurate Pre-Harvest Blueberry Ripeness Classification</span><span class="v mono">Workshop at IEEE/RSJ IROS · 2023</span></li>
+      <li><span class="t">Artificial Vision Strategy for Ripeness Assessment of Blueberries</span><span class="v mono">IEEE INTERCON · 2023</span></li>
+      <li><span class="t">Deep Learning-based Segmentation and Classification System for Artichoke Seedling Grading</span><span class="v mono">IEEE INTERCON · 2023</span></li>
+      <li><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Detection and Classification of Ventura-Blueberries in Five Levels of Ripeness</a></span><span class="v mono">IEEE ANDESCON · 2022</span></li>
+      <li><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></span><span class="v mono">IEEE ANDESCON · 2022</span></li>
+    </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="grid">
+    <div class="chead"><span class="num">Contact</span></div>
+    <div>
+      <h2>If you have models that need to leave the notebook, write to me.</h2>
+      <a class="mail" href="mailto:pcubasm1@gmail.com">pcubasm1@gmail.com</a>
+      <div class="links mono">
+        <a href="https://github.com/pqbas">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
+        <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
+        <a href="/notes/">Technical notes →</a>
+      </div>
+
+      <div class="record">
+        <table class="mono">
+          <caption>Record</caption>
+          <tr><td>Oct 2025 – now</td><td>AI Engineer, Indra</td><td>remote</td></tr>
+          <tr><td>Dec 2024 – Sep 2025</td><td>AI Engineer, YaVendió</td><td>remote</td></tr>
+          <tr><td>Aug 2024 – Aug 2025</td><td>Computer Vision Engineer, LABINM · UPAO</td><td>freelance</td></tr>
+          <tr><td>Mar 2024 – Dec 2024</td><td>Software Engineer, IDEGO STANDARD</td><td>remote</td></tr>
+          <tr><td>2022 – 2024</td><td>Research intern, LABINM · UPAO</td><td>research</td></tr>
+        </table>
+      </div>
+
+      <div class="foot mono"><span>Percy Cubas · Peru</span><a href="#top" onclick="window.scrollTo({top:0});return false;">Back to top ↑</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.querySelector('.theme');
+    function paint() {
+      var dark = root.getAttribute('data-theme') !== 'paper';
+      btn.innerHTML = dark ? '<b>dark</b> / paper' : 'dark / <b>paper</b>';
+      btn.setAttribute('aria-pressed', String(!dark));
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'paper' ? 'dark' : 'paper';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paint();
+    });
+    paint();
+    var boxes = document.querySelectorAll('.det');
+    boxes.forEach(function (b, i) { setTimeout(function () { b.classList.add('on'); }, 250 + i * 380); });
+
+    var slot = document.querySelector('.robot-slot');
+    if (slot) {
+      var img = slot.querySelector('img');
+      img.onload = function () {
+        slot.hidden = false;
+      };
+      img.src = img.getAttribute('data-src');
+    }
+  })();
+</script>
+</body>
+</html>
