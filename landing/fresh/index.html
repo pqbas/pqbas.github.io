@@ -223,7 +223,7 @@
   .role > *, .repo > * { grid-column: 2; }
   .role > .meta, .repo > .meta { grid-column: 1; grid-row: 1 / span 6; margin-top: 9px; }
   .role > .side { grid-column: 3; grid-row: 1 / span 6; align-self: start; margin-top: 4px; }
-  .side .eyebrow { margin: 0; font-size: var(--t-md); line-height: 1.4; color: var(--ink); }
+  .side .eyebrow { font-style: italic; margin: 0; font-size: var(--t-md); line-height: 1.4; color: var(--ink); }
   .side .note { margin: 14px 0 0; font-size: var(--t-md); line-height: 1.4; color: var(--soft); }
   @media (max-width: 1180px) {
     .cbody { grid-template-columns: var(--lab) minmax(0, 1fr); }
@@ -303,6 +303,8 @@
     .plate.side { grid-template-columns: 1fr; }
     .hero { grid-template-columns: 1fr; align-items: start; }
     .hero > div, .hero > .portrait { grid-column: 1; }
+    .hero { row-gap: 64px; }
+    .bar { flex-direction: column; gap: 6px; }
     .portrait { max-width: 260px; }
     .pubs li { grid-template-columns: 40px minmax(0, 1fr); }
     .pubs .v { grid-column: 2; text-align: left; }
