@@ -263,9 +263,9 @@
   .repo p + p { margin-top: 10px; }
   .repo .stack { color: var(--soft); }
   .repo figure { margin: 28px 0 0; background: var(--plate); border: 1px solid var(--rule); padding: clamp(10px, 2vw, 24px); }
-  html[data-theme="dark"] .repo figure img { filter: brightness(.895); }
+  html[data-theme="dark"] .repo figure img, html[data-theme="dark"] .repo figure video { filter: brightness(.895); }
   html[data-theme="dark"] .repo figure { border-color: transparent; }
-  .repo figure img { display: block; width: 100%; height: auto; }
+  .repo figure img, .repo figure video { display: block; width: 100%; height: auto; }
   .role .papers { margin: 28px 0 0; max-width: 640px; }
   .role .papers img { display: block; width: 100%; height: auto; }
 
@@ -466,7 +466,7 @@
       <h3><a href="https://github.com/pqbas/bankai">Bankai<span class="arr">↗</span></a></h3>
       <div class="meta mono">open source<br>Python + React<br>LangGraph</div>
       <p>Bank assistant powered by AI for card support. Customers check their cards, block them and report unknown charges from a chat. Each use case is deterministic code; the agent tells the UI which component to show, and only the customer's click confirms an action.</p>
-      <figure><a href="/img/bankai.jpg"><img src="/img/bankai.jpg" alt="Bankai chat screen" loading="lazy" width="1400" height="832"></a></figure>
+      <figure><video src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Bankai demo"></video></figure>
     </div>
     </div>
   </section>
