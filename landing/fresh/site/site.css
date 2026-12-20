@@ -416,3 +416,9 @@ html { scroll-padding-top: 76px; }
 .thumb-type:hover span { color: var(--accent); }
 #experience .sec-lede + .builds { margin-top: clamp(28px, 3.5vw, 40px); }
 @media (max-width: 760px) { .thumb-type { aspect-ratio: 16 / 6; padding: 16px 18px; } }
+.thumb-logo { display: grid; place-items: center; background: var(--art-bg); }
+.thumb .thumb-logo img, .thumb-logo img { width: 46%; height: auto; max-height: 34%; object-fit: contain; opacity: .9; }
+html[data-theme="dark"] .thumb-logo img { filter: none; }
+html[data-theme="paper"] .thumb-logo img { filter: brightness(0); opacity: .82; }
+.thumb-logo:hover img { opacity: 1; }
+@media (max-width: 760px) { .thumb-logo { aspect-ratio: 16 / 6; } .thumb-logo img { width: 40%; max-height: 46%; } }
