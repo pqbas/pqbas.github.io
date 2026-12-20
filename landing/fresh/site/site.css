@@ -404,3 +404,7 @@ html { scroll-padding-top: 76px; }
   html { scroll-padding-top: 84px; }
   .nav { padding-block: 10px; row-gap: 2px; }
 }
+.hero-bg {
+  -webkit-mask-image: radial-gradient(ellipse 30% 56% at 90% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 30% 56% at 90% 50%, #000 55%, transparent 100%);
+}
