@@ -385,3 +385,16 @@ html[data-theme="dark"] .nav { background: color-mix(in srgb, #121110 72%, trans
   .nav .who { flex-basis: auto; }
   .nav .links { order: 3; flex-basis: 100%; justify-content: space-between; }
 }
+html { scroll-padding-top: 100px; }
+.nav {
+  top: 0; width: 100%; max-width: none; margin: 0 0 12px; border-radius: 0;
+  padding: 24px max(var(--gutter), calc((100% - var(--wide)) / 2));
+  border: 0; border-bottom: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"] .nav { background: color-mix(in srgb, #0d0c0b 86%, transparent); border-bottom-color: #2e2b27; box-shadow: 0 12px 28px -16px rgba(0, 0, 0, .9); }
+@media (max-width: 640px) {
+  html { scroll-padding-top: 100px; }
+  .nav { top: 0; width: 100%; margin: 0 0 10px; border-radius: 0; padding: 14px var(--gutter); }
+}
