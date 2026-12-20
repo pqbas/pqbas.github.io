@@ -41,32 +41,35 @@
       <h1>Projects</h1>
       <p class="lede">Systems I built, from a vision system on field robots to a chat agent for card support.</p>
     </div>
-    <ul class="index-list">
-      <li>
-        <a href="/projects/argos/" tabindex="-1" aria-hidden="true"><canvas class="art" data-art="tracks" data-seed="11"></canvas></a>
-        <div>
+    <div class="builds">
+      <article class="build">
+        <a class="thumb" href="/projects/argos/" tabindex="-1" aria-hidden="true"><img src="/img/argos-thumb.webp" width="640" height="360" loading="lazy" alt=""></a>
+        <div class="build-body">
           <h2><a href="/projects/argos/">Argos</a></h2>
           <p>Farms estimate their harvest by counting fruit by hand, row by row. Argos counts blueberries in real time from a robot driving along the rows, and it ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields.</p>
-          <div class="go"><a class="more" href="/projects/argos/">Read more</a><a class="more ext" href="https://github.com/pqbas/argos">GitHub</a></div>
+          <p class="stack mono">YOLO · BoT‑SORT · TensorRT · Jetson Xavier · 48 FPS</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/argos/">Read more</a><a class="btn" href="https://github.com/pqbas/argos">GitHub ↗</a></div>
         </div>
-      </li>
-      <li>
-        <a href="/projects/aquarela/" tabindex="-1" aria-hidden="true"><canvas class="art" data-art="contours" data-seed="7"></canvas></a>
-        <div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="/projects/aquarela/" tabindex="-1" aria-hidden="true"><video data-src="/img/aquarela.mp4" poster="/img/aquarela.jpg" width="1400" height="832" muted loop playsinline preload="none"></video></a>
+        <div class="build-body">
           <h2><a href="/projects/aquarela/">Aquarela</a></h2>
           <p>Commercial labeling platforms split their features across paid plans that small teams, such as research labs, often cannot afford. Aquarela is a free, open source alternative for computer vision.</p>
-          <div class="go"><a class="more" href="/projects/aquarela/">Read more</a><a class="more ext" href="https://github.com/pqbas/aquarela">GitHub</a></div>
+          <p class="stack mono">Boxes · polygons · image classes · YOLO and COCO export on the way</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/aquarela/">Read more</a><a class="btn" href="https://github.com/pqbas/aquarela">GitHub ↗</a></div>
         </div>
-      </li>
-      <li>
-        <a href="/projects/bankai/" tabindex="-1" aria-hidden="true"><canvas class="art" data-art="graph" data-seed="5"></canvas></a>
-        <div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="/projects/bankai/" tabindex="-1" aria-hidden="true"><video data-src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" muted loop playsinline preload="none"></video></a>
+        <div class="build-body">
           <h2><a href="/projects/bankai/">Bankai</a></h2>
           <p>Banks hesitate to let an AI act on customer cards, because one wrong answer can block a card or expose data. Bankai handles card support in a chat while every action stays under the bank’s control.</p>
-          <div class="go"><a class="more" href="/projects/bankai/">Read more</a><a class="more ext" href="https://github.com/pqbas/bankai">GitHub</a></div>
+          <p class="stack mono">Deterministic use cases · agent picks the UI · click to confirm</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/bankai/">Read more</a><a class="btn" href="https://github.com/pqbas/bankai">GitHub ↗</a></div>
         </div>
-      </li>
-    </ul>
+      </article>
+    </div>
   </div>
 </main>
 

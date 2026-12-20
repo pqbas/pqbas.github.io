@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Percy Cubas, AI engineer</title>
-<meta name="description" content="Percy Cubas, AI engineer in Peru. Built Argos, a real time blueberry counting system deployed on 3 field robots, and published the benchmark behind it in AgriEngineering 2026.">
+<meta name="description" content="Percy Cubas, AI Engineer at Indra in Peru. Computer vision on edge devices and LLM agents and RAG on AWS, taken from research to production.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pqbas.github.io/">
 <meta property="og:title" content="Percy Cubas, AI engineer">
-<meta property="og:description" content="From field robots to AI agents. Argos, Aquarela, Bankai and peer reviewed papers.">
+<meta property="og:description" content="Taking AI from research to production. Projects, experience and peer reviewed papers.">
 <meta property="og:image" content="https://pqbas.github.io/img/argos-robot.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
@@ -41,13 +41,15 @@
 </header>
 
 <main id="main">
+  <div class="hero-zone">
+  <canvas class="hero-bg" data-art="klein" data-seed="7" aria-hidden="true"></canvas>
   <section class="wrap hero">
     <div>
-      <h1>AI in production,<br>from <a class="det" href="/projects/argos/"><span class="tag">robot</span>field robots</a><br>to <a class="det" href="/experience/#role-indra"><span class="tag">agent</span>AI agents</a>.</h1>
-      <p class="sub">I’m Percy Cubas, AI Engineer at Indra in Peru. At LABINM I built <a href="/projects/argos/">Argos</a>, the vision system that counts blueberries in real time on field robots.</p>
+      <h1>Taking AI from <a class="det" href="/papers/"><span class="tag">paper</span>research</a><br>to <a class="det" href="/experience/"><span class="tag">deployed</span>production</a>.</h1>
+      <p class="sub">I’m Percy Cubas, AI Engineer at Indra in Peru. I build computer vision that runs on edge devices, and LLM agents and RAG systems that run on AWS.</p>
       <div class="cta">
         <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
-        <span class="proof">Deployed on <b>3 robots</b> at Danper. Benchmark published in <a href="/papers/#pub-agri"><b>AgriEngineering 2026</b></a>.</span>
+        <a class="more" href="/projects/">See projects</a>
       </div>
     </div>
     <figure class="portrait">
@@ -59,37 +61,46 @@
     </figure>
   </section>
 
-  <section class="wrap" aria-label="Generative drawing">
-    <canvas class="art art-band" id="field" data-art="field" data-seed="2026" role="img" aria-label="A drawing made by code. Crop rows seen from above, a robot driving down one lane, and blue boxes on the berries it detects."></canvas>
-    <div class="art-caption mono">
-      <span>Drawn by code in your browser. Crop rows, a robot and what it detects.</span>
-      <span>seed <span data-seed-out="field">2026</span> · <button type="button" data-reseed="field">new seed</button></span>
+  <section class="wrap tiles-wrap" aria-label="Experience in numbers">
+    <div class="tiles">
+      <div class="tile"><span class="tile-tag">experience</span><b class="tile-big">6+ yrs</b><span class="tile-cap">building AI, in research since Jul 2020 and in industry since Mar 2024</span></div>
+      <div class="tile"><span class="tile-tag">Indra</span><b class="tile-big">93%</b><span class="tile-cap">answer relevancy on Ragia, the agentic RAG platform I built</span></div>
+      <div class="tile"><span class="tile-tag">Danper</span><b class="tile-big">3 robots</b><span class="tile-cap">ran my vision system in the field, at 48 FPS on a Jetson Xavier</span></div>
+      <div class="tile"><span class="tile-tag">YaVendió</span><b class="tile-big">30+</b><span class="tile-cap">LLM sales agents on real customer conversations</span></div>
     </div>
+    <p class="clients mono">At Indra I work on AI systems and proposals for clients such as BCP, Arca Continental and Scania. Before that, Maersk Peru through IDEGO STANDARD.</p>
   </section>
+  </div>
 
   <section class="wrap sec" id="projects">
     <div class="sec-head"><span class="chip">Projects</span><a class="more" href="/projects/">All projects</a></div>
-    <div class="cards">
-      <article class="card">
-        <a href="/projects/argos/" tabindex="-1" aria-hidden="true"><canvas class="art" data-art="tracks" data-seed="11"></canvas></a>
-        <h3><a href="/projects/argos/">Argos</a></h3>
-        <p>Counts blueberries in real time from a robot driving along the rows. It ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields.</p>
-        <p class="stack mono">YOLO · BoT‑SORT · TensorRT · Jetson Xavier · 48 FPS</p>
-        <div class="go"><a class="more" href="/projects/argos/">Read more</a><a class="more ext" href="https://github.com/pqbas/argos">GitHub</a></div>
+    <div class="builds">
+      <article class="build">
+        <a class="thumb" href="/projects/argos/" tabindex="-1" aria-hidden="true"><img src="/img/argos-thumb.webp" width="640" height="360" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="/projects/argos/">Argos</a></h3>
+          <p>Counts blueberries in real time from a robot driving along the rows. It ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields.</p>
+          <p class="stack mono">YOLO · BoT‑SORT · TensorRT · Jetson Xavier · 48 FPS</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/argos/">Read more</a><a class="btn" href="https://github.com/pqbas/argos">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <a href="/projects/aquarela/" tabindex="-1" aria-hidden="true"><canvas class="art" data-art="contours" data-seed="7"></canvas></a>
-        <h3><a href="/projects/aquarela/">Aquarela</a></h3>
-        <p>A free, open source labeling tool for computer vision. It runs on your machine and exports datasets in YOLO or COCO format.</p>
-        <p class="stack mono">Boxes · polygons · image classes · YOLO and COCO export</p>
-        <div class="go"><a class="more" href="/projects/aquarela/">Read more</a><a class="more ext" href="https://github.com/pqbas/aquarela">GitHub</a></div>
+      <article class="build">
+        <a class="thumb" href="/projects/aquarela/" tabindex="-1" aria-hidden="true"><video data-src="/img/aquarela.mp4" poster="/img/aquarela.jpg" width="1400" height="832" muted loop playsinline preload="none"></video></a>
+        <div class="build-body">
+          <h3><a href="/projects/aquarela/">Aquarela</a></h3>
+          <p>A free, open source labeling tool for computer vision. It runs on your machine, so your images never leave it.</p>
+          <p class="stack mono">Boxes · polygons · image classes · YOLO and COCO export on the way</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/aquarela/">Read more</a><a class="btn" href="https://github.com/pqbas/aquarela">GitHub ↗</a></div>
+        </div>
       </article>
-      <article class="card">
-        <a href="/projects/bankai/" tabindex="-1" aria-hidden="true"><canvas class="art" data-art="graph" data-seed="5"></canvas></a>
-        <h3><a href="/projects/bankai/">Bankai</a></h3>
-        <p>Card support in a chat where every action stays under the bank’s control. The LLM never sees bank data.</p>
-        <p class="stack mono">Deterministic use cases · agent picks the UI · click to confirm</p>
-        <div class="go"><a class="more" href="/projects/bankai/">Read more</a><a class="more ext" href="https://github.com/pqbas/bankai">GitHub</a></div>
+      <article class="build">
+        <a class="thumb" href="/projects/bankai/" tabindex="-1" aria-hidden="true"><video data-src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" muted loop playsinline preload="none"></video></a>
+        <div class="build-body">
+          <h3><a href="/projects/bankai/">Bankai</a></h3>
+          <p>Card support in a chat where every action stays under the bank’s control. The LLM never sees bank data.</p>
+          <p class="stack mono">Deterministic use cases · agent picks the UI · click to confirm</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/bankai/">Read more</a><a class="btn" href="https://github.com/pqbas/bankai">GitHub ↗</a></div>
+        </div>
       </article>
     </div>
   </section>
@@ -108,14 +119,16 @@
 
   <section class="wrap sec" id="papers">
     <div class="sec-head"><span class="chip">Papers</span><a class="more" href="/papers/">All papers</a></div>
-    <div class="lead-paper">
-      <div>
-        <h3><a href="https://www.mdpi.com/2624-7402/8/12/544">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></h3>
-        <p class="venue mono">P. Cubas, S. Prado · AgriEngineering 8(12), 544, 2026</p>
-        <p>The paper benchmarks <span class="fig">20</span> YOLO detectors with a BoT‑SORT tracker on blueberry clips recorded by the LABINM robot. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
-        <div class="go"><a class="more" href="/papers/#pub-agri">Figures and summary</a><a class="more ext" href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar</a></div>
-      </div>
-      <canvas class="art" data-art="points" data-seed="3" role="img" aria-label="A drawing made by code. A point cloud of a bush with a few berries boxed."></canvas>
+    <div class="builds">
+      <article class="build">
+        <a class="thumb" href="/papers/#pub-agri" tabindex="-1" aria-hidden="true"><img src="/img/argos-robot-thumb.webp" width="640" height="478" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="https://www.mdpi.com/2624-7402/8/12/544">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></h3>
+          <p class="stack mono">P. Cubas, S. Prado · AgriEngineering 8(12), 544, 2026</p>
+          <p>The paper benchmarks <span class="fig">20</span> YOLO detectors with a BoT‑SORT tracker on blueberry clips recorded by the LABINM robot. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
+          <div class="go"><a class="btn btn-fill" href="/papers/#pub-agri">Figures and summary</a><a class="btn" href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a></div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
