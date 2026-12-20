@@ -58,3 +58,16 @@
     if (btn) set(btn, true);
   }
 })();
+
+(function () {
+  document.querySelectorAll('a[data-back]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var ref;
+      try { ref = new URL(document.referrer); } catch (err) { return; }
+      if (ref.origin === location.origin && ref.pathname === '/' && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    });
+  });
+})();
