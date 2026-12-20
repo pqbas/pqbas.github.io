@@ -25,18 +25,21 @@
 })();
 
 (function () {
-  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!canHover || reduce) return;
-  document.querySelectorAll('.thumb video[data-src]').forEach(function (video) {
-    var link = video.closest('.build') || video.parentNode;
-    link.addEventListener('mouseenter', function () {
-      if (!video.src) video.src = video.getAttribute('data-src');
-      var playing = video.play();
-      if (playing && playing.catch) playing.catch(function () {});
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var video = e.target;
+      if (e.isIntersecting) {
+        if (!video.src) video.src = video.getAttribute('data-src');
+        var playing = video.play();
+        if (playing && playing.catch) playing.catch(function () {});
+      } else {
+        video.pause();
+      }
     });
-    link.addEventListener('mouseleave', function () { video.pause(); });
-  });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.thumb video[data-src]').forEach(function (video) { io.observe(video); });
 })();
 
 (function () {
