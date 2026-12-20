@@ -34,7 +34,7 @@ jobs:
         run: |
           cp -R landing/fresh/. public/
           mkdir -p public/img
-          cp landing/img/* public/img/
+          cp -R landing/img/. public/img/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
