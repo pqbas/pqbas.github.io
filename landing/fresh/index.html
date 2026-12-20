@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Percy Cubas, AI engineer</title>
-<meta name="description" content="Percy Cubas, AI engineer in Peru. Built Argos, a real time blueberry counting system deployed on 3 field robots, and published the benchmark behind it in AgriEngineering 2026.">
+<meta name="description" content="Percy Cubas, AI Engineer at Indra in Peru. Computer vision on edge devices and LLM agents and RAG on AWS, taken from research to production.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pqbas.github.io/">
 <meta property="og:title" content="Percy Cubas, AI engineer">
-<meta property="og:description" content="From field robots to AI agents. Argos, Aquarela and six peer reviewed papers.">
+<meta property="og:description" content="Taking AI from research to production. Projects, experience and peer reviewed papers.">
 <meta property="og:image" content="https://pqbas.github.io/img/argos-robot.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
@@ -21,572 +21,260 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #f3f0e8;
-    --ink: #1a1916;
-    --soft: #5f5a50;
-    --faint: #8f897c;
-    --rule: #d8d2c4;
-    --accent: #1f4ed8;
-    --tag-ink: #fff;
-    --hover-fill: rgba(31,78,216,.06);
-    --plate: #fff;
-    --img-filter: saturate(.92);
-    --chip: #1a1916;
-    --chip-ink: #f3f0e8;
-    --band: #1a1916;
-    --band-ink: #f3f0e8;
-    --band-soft: #a7a091;
-    --band-faint: #8f897c;
-    --band-link: #5b574e;
-    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    --gutter: clamp(20px, 5vw, 72px);
-    --lab: 200px;
-    --cgap: clamp(32px, 3.5vw, 56px);
-    --measure: 720px;
-    --t-s: 14px;
-    --t-base: 18px;
-    --t-md: 24px;
-    --t-lg: 32px;
-  }
-  html[data-theme="dark"] {
-    --paper: #000;
-    --ink: #ebe6db;
-    --soft: #a39d91;
-    --faint: #6f6a61;
-    --rule: #24221f;
-    --accent: #4f8dff;
-    --tag-ink: #000;
-    --hover-fill: rgba(79,141,255,.1);
-    --plate: #e4e3df;
-    --img-filter: saturate(.9) brightness(.9);
-    --chip: #fff;
-    --chip-ink: #000;
-    --band: #0d0c0b;
-    --band-ink: #ebe6db;
-    --band-soft: #8f897d;
-    --band-faint: #6f6a61;
-    --band-link: #47433d;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--serif); font-size: var(--t-base); line-height: 1.55;
-    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-    transition: background-color .25s, color .25s;
-  }
-  h1, h2, h3, p, ul, ol, figure { margin: 0; }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--faint); }
-  a:hover { text-decoration-color: var(--accent); color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  ::selection { background: var(--accent); color: var(--paper); }
-  .mono { font-family: var(--mono); font-size: var(--t-s); letter-spacing: .02em; line-height: 1.5; }
-
-  .skip { position: absolute; left: 12px; top: 12px; z-index: 50; padding: 6px 10px; background: var(--accent); color: var(--tag-ink); transform: translateY(-200%); }
-  .skip:focus { transform: none; }
-
-  /* ---------- top bar ---------- */
-  .nav {
-    display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap;
-    padding: 22px var(--gutter);
-    font-family: var(--mono); font-size: var(--t-s); letter-spacing: .02em; line-height: 1.5;
-  }
-  .nav .who { margin-right: auto; text-decoration: none; }
-  .nav .links { display: flex; gap: 22px; flex-wrap: wrap; }
-  .nav .links a, .nav .btn { text-decoration: none; }
-  .theme {
-    font: inherit; color: var(--soft); background: none; cursor: pointer;
-    border: 1px solid var(--faint); padding: 1px 7px 0; line-height: 1.5;
-  }
-  .theme:hover { color: var(--accent); border-color: var(--accent); }
-  .theme b { font-weight: 500; color: var(--ink); }
-  .toggle, .panel { display: none; }
-
-  /* ---------- hero ---------- */
-  .hero {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
-    column-gap: var(--cgap); align-items: center;
-    padding: clamp(32px, 4vw, 56px) var(--gutter) clamp(16px, 2vw, 32px);
-  }
-  .hero h1 {
-    font-weight: 500; font-size: clamp(34px, 3.2vw, 48px);
-    line-height: 1.45; letter-spacing: -0.015em;
-  }
-  .hero .sub { margin-top: 20px; max-width: 34em; color: var(--soft); font-size: clamp(19px, 1.45vw, 22px); line-height: 1.45; }
-  .hero .sub a { color: var(--ink); }
-  .hero .cta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin-top: 24px; }
-  .btn {
-    font-family: var(--mono); font-size: var(--t-s); font-weight: 500; letter-spacing: .02em;
-    text-decoration: none; border: 1px solid currentColor; padding: 3px 10px 2px;
-  }
-  .hero .proof { font-family: var(--mono); font-size: var(--t-s); letter-spacing: .02em; color: var(--soft); }
-  .hero .proof b { color: var(--ink); font-weight: 500; }
-
-  /* detection box: the one recurring idea of the page */
-  .det { position: relative; display: inline-block; white-space: nowrap; text-decoration: none; padding: 0 .12em; margin: 0 -.06em; }
-  .det::after { content: ""; position: absolute; inset: .3em -.04em .18em; border: 1.5px solid var(--accent); pointer-events: none; }
-  .det .tag {
-    position: absolute; left: -.04em; bottom: calc(100% - .3em);
-    background: var(--accent); color: var(--tag-ink);
-    font-family: var(--mono); font-size: var(--t-s); font-weight: 500; letter-spacing: .02em;
-    line-height: 1; padding: 4px 6px 3px; white-space: nowrap;
-  }
-  .hero a.det:hover { color: var(--ink); }
-  .hero a.det:hover::after { background: var(--hover-fill); }
-  .js .det::after, .js .det .tag { opacity: 0; }
-  .js .det.on::after { animation: lock .55s cubic-bezier(.2,.8,.2,1) forwards; }
-  .js .det.on .tag { animation: tag .25s ease-out forwards; animation-delay: .35s; }
-  @keyframes lock { 0% { opacity: 0; transform: scale(1.18); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
-  @keyframes tag { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-
-  .portrait .frame { position: relative; }
-  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) var(--img-filter); }
-  .portrait .face { position: absolute; inset: 0; border: 1.5px solid var(--accent); }
-  .portrait .face span {
-    position: absolute; left: -1.5px; bottom: 100%;
-    background: var(--accent); color: var(--tag-ink); font-size: var(--t-s); font-weight: 500;
-    line-height: 1; padding: 4px 5px 3px; letter-spacing: .04em; white-space: nowrap;
-  }
-  .portrait figcaption { margin-top: 12px; display: flex; justify-content: space-between; gap: 12px; color: var(--soft); }
-
-  /* ---------- sections ---------- */
-  .chapter { padding: clamp(40px, 4.5vw, 64px) var(--gutter) 0; }
-  .cbody { display: grid; grid-template-columns: minmax(var(--lab), 1fr) minmax(0, var(--measure)) minmax(var(--lab), 1fr); column-gap: var(--cgap); }
-  .cbody > * { grid-column: 2; }
-  .cbody > .chead { grid-column: 1 / -1; margin-bottom: 12px; }
-  .num {
-    font-family: var(--mono); font-size: var(--t-s); font-weight: 500; line-height: 1.3; letter-spacing: .02em;
-    display: inline-block; padding: 3px 8px 2px;
-    background: var(--chip); color: var(--chip-ink); border: 1.5px solid var(--chip);
-  }
-  .fig {
-    font-family: var(--mono); font-size: var(--t-s); font-weight: 500; white-space: nowrap;
-    border: 1px solid var(--accent); color: var(--accent); padding: 0 .35em; margin: 0 .05em;
-  }
-  .role ul, .repo ul { margin: 16px 0 0; padding: 0; list-style: none; }
-  .role li, .repo li { padding-left: 1.4em; position: relative; margin: 0 0 .6em; max-width: var(--measure); }
-  .role li::before, .repo li::before { content: ""; position: absolute; left: .15em; top: .62em; width: .34em; height: .34em; background: var(--accent); }
-
-  /* projects: text and image side by side */
-  .repo {
-    grid-column: 2 / -1; display: grid; grid-template-columns: minmax(0, 1fr);
-    column-gap: var(--cgap); align-items: start; padding: 20px 0 36px;
-  }
-  .repo h3 { font-size: var(--t-lg); font-weight: 500; line-height: 1.15; }
-  .repo h3 a { text-decoration: none; }
-  .repo h3 .arr { font-family: var(--mono); font-size: var(--t-s); vertical-align: 10px; margin-left: 6px; color: var(--accent); }
-  .repo p { margin-top: 16px; max-width: var(--measure); }
-  .repo .stack { color: var(--soft); }
-  .repo .media { margin-top: 20px; max-width: var(--measure); }
-  .repo figure { background: var(--plate); border: 1px solid var(--rule); padding: clamp(10px, 1.6vw, 20px); }
-  .repo figure.shot { padding: 0; background: none; }
-  html[data-theme="dark"] .repo figure { border-color: transparent; }
-  html[data-theme="dark"] .repo figure img, html[data-theme="dark"] .repo figure video { filter: brightness(.895); }
-  .repo figure img, .repo figure video { display: block; width: 100%; height: auto; }
-  .repo .cap { margin-top: 10px; color: var(--soft); max-width: none; }
-
-  /* experience */
-  .meta { color: var(--ink); }
-  html[data-theme="dark"] .meta { color: #fff; }
-  .role { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: 20px 0 32px; }
-  .role > * { grid-column: 2; }
-  .role > .meta { grid-column: 2; grid-row: auto; margin-top: 6px; }
-  .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 28px; max-width: 32em; }
-  .side p { font-style: italic; font-size: var(--t-md); line-height: 1.4; color: var(--soft); }
-  .role h3 { font-weight: 500; font-size: var(--t-lg); line-height: 1.15; letter-spacing: -0.01em; }
-  .role .papers { margin-top: 24px; max-width: var(--measure); }
-  .role .papers img { display: block; width: 100%; height: auto; }
-
-  .plate { margin: 4px 0 40px; max-width: var(--measure); }
-  .plate img { display: block; width: 100%; max-width: 100%; height: auto; filter: var(--img-filter); }
-  .plate figcaption { margin-top: 10px; color: var(--soft); }
-  .robot-slot[hidden] { display: none; }
-
-  /* summary line */
-  .tagline { padding: clamp(16px, 2vw, 32px) var(--gutter) 0; display: grid; grid-template-columns: minmax(var(--lab), 1fr) minmax(0, var(--measure)) minmax(var(--lab), 1fr); column-gap: var(--cgap); }
-  .tagline > * { grid-column: 2 / -1; }
-  .tagline p {
-    max-width: 26em;
-    font-style: italic; font-size: var(--t-lg); line-height: 1.3; letter-spacing: -0.01em;
-  }
-
-  /* publications */
-  .cbody > .subhead, .cbody > .pubs { grid-column: 2 / -1; }
-  .subhead { margin-bottom: 8px; color: var(--soft); display: flex; justify-content: space-between; gap: 16px; }
-  .subhead > a:only-child { margin-left: auto; }
-  .pubs { list-style: none; padding: 0; counter-reset: p; }
-  .pubs > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; align-items: baseline; counter-increment: p; position: relative; }
-  .pubs > li::before { content: "P" counter(p); font-family: var(--mono); font-size: var(--t-s); color: var(--faint); position: absolute; right: calc(100% + 16px); top: 18px; }
-  .pubs .t { line-height: 1.45; }
-  .pubs .lead .t a { font-weight: 500; }
-  .pubs .v { color: var(--soft); text-align: right; white-space: nowrap; }
-  .pubs .by { display: block; margin-top: 4px; color: var(--soft); }
-  .pubfig { grid-column: 1 / 2; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 24px; margin: 12px 0 8px; }
-  .pubfig > p { grid-column: 1 / -1; max-width: var(--measure); }
-  .pubfig .art { background: var(--plate); padding: 12px; max-width: var(--measure); box-sizing: border-box; }
-  .pubfig img { display: block; width: 100%; height: auto; }
-  .pubfig figcaption, .pubfig .cap { max-width: var(--measure); }
-  html[data-theme="dark"] .pubfig img { filter: brightness(.895); }
-  .pubfig figcaption { margin-top: 8px; color: var(--soft); }
-
-  /* ---------- contact ---------- */
-  .contact {
-    margin-top: clamp(64px, 7vw, 104px); background: var(--band); color: var(--band-ink);
-    padding: clamp(56px, 6vw, 88px) var(--gutter) 40px;
-  }
-  .contact .grid { display: grid; grid-template-columns: minmax(var(--lab), 1fr) minmax(0, var(--measure)) minmax(var(--lab), 1fr); gap: 0 var(--cgap); }
-  .contact .chead { padding-top: 8px; }
-  .contact .num { background: var(--band-ink); color: var(--band); border-color: var(--band-ink); }
-  .contact h2 { margin-bottom: 20px; font-weight: 400; font-size: var(--t-lg); line-height: 1.15; letter-spacing: -0.015em; max-width: 15em; }
-  .contact .btn:hover { color: var(--accent); }
-  .contact .mail { margin-left: 16px; color: var(--band-soft); }
-  .contact .links { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 36px; }
-  .contact .links a { text-decoration: none; border-bottom: 1px solid var(--band-link); padding-bottom: 2px; }
-  .contact .links a:hover { color: var(--band-ink); border-color: var(--accent); }
-  .record { margin-top: clamp(48px, 6vw, 80px); }
-  .record table { width: 100%; border-collapse: collapse; }
-  .record td { padding: 12px 16px 12px 0; vertical-align: baseline; }
-  .record td:first-child { width: 190px; color: var(--band-soft); }
-  .record td:last-child { color: var(--band-soft); text-align: right; padding-right: 0; }
-  .record caption { text-align: left; padding: 0 0 10px; color: var(--band-soft); }
-  .foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; color: var(--band-faint); flex-wrap: wrap; }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 1180px) {
-    .cbody { grid-template-columns: var(--lab) minmax(0, 1fr); }
-    .tagline, .contact .grid { grid-template-columns: var(--lab) minmax(0, 1fr); }
-    .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 28px; max-width: 32em; }
-  }
-  @media (max-width: 1180px) {
-    .cbody { display: block; max-width: var(--measure); margin-inline: auto; }
-    .chead { margin-bottom: 8px; }
-    .repo, .role { display: flex; flex-direction: column; padding: 16px 0 28px; }
-    .role > .meta { order: 0; margin: 6px 0 0; }
-    .role > .side { order: -3; margin: 0 0 22px; }
-    .pubs > li { grid-template-columns: 40px minmax(0, 1fr); }
-    .pubs > li::before { position: static; }
-    .pubs .v { grid-column: 2; text-align: left; white-space: normal; }
-    .pubfig { grid-column: 2 / 3; }
-    .contact .grid { grid-template-columns: minmax(0, 1fr); }
-    .contact .chead { padding: 0 0 20px; }
-  }
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
-    .portrait { max-width: 240px; }
-    .pubs > li { grid-template-columns: 40px minmax(0, 1fr); }
-    .pubs > li::before { position: static; }
-    .pubs .v { grid-column: 2; text-align: left; white-space: normal; }
-    .pubfig { grid-column: 2 / 3; }
-    .repo { grid-template-columns: minmax(0, 1fr); }
-    .repo .media { padding-top: 0; margin-top: 20px; }
-  }
-  @media (max-width: 760px) {
-    :root { --t-s: 13px; --t-base: 16px; --t-md: 21px; --t-lg: 26px; }
-    .nav { gap: 6px 18px; padding-top: 18px; padding-bottom: 16px; }
-    .nav .who { flex-basis: 100%; }
-    .nav .links { gap: 18px; }
-    .hero { padding-top: 32px; }
-    .hero h1 { font-size: 30px; line-height: 1.55; }
-    .pubs > li { row-gap: 6px; }
-    .portrait { max-width: 200px; }
-    .chapter { padding-top: 48px; }
-    .cbody { display: block; max-width: var(--measure); margin-inline: auto; }
-    .tagline { display: block; }
-    .repo, .role { display: flex; flex-direction: column; padding: 16px 0 28px; }
-    .role > .meta { order: 0; margin: 6px 0 0; }
-    .role > .side { order: -3; margin: 0 0 22px; }
-    .tagline p { margin-left: 0; font-size: 24px; }
-    .pubfig { grid-template-columns: minmax(0, 1fr); }
-    .pubfig .art { padding: 6px; }
-    .subhead { flex-direction: column; gap: 2px; }
-    .contact .grid { grid-template-columns: minmax(0, 1fr); }
-    .contact .chead { padding: 0 0 20px; }
-    .contact .mail { display: block; margin: 14px 0 0; }
-    .record td:first-child { width: auto; }
-    .record tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 10px 0; }
-    .record td { padding: 0; }
-    .record td:first-child { grid-column: 1 / -1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .det::after, .js .det .tag { opacity: 1; animation: none !important; }
-  }
-</style>
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
+<script src="/site/art.js" defer></script>
 </head>
 <body>
-<a class="skip button-sm" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="top">
-  <a class="who title-4" href="#top">Percy Cubas</a>
-  <nav class="links title-4" aria-label="Sections">
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#publications">Papers</a>
+<header class="wrap nav" id="top">
+  <a class="who" href="/">Percy Cubas</a>
+  <nav class="links" aria-label="Site">
+    <a href="/#experience">Experience</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#papers">Papers</a>
     <a href="/notes/">Notes</a>
   </nav>
-  <button class="theme caption-5 mono" type="button" aria-label="Switch color theme"></button>
-  <a class="btn button-sm" href="mailto:pcubasm1@gmail.com">Email me</a>
-  <button class="toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span></button>
+  <button class="theme mono" type="button" aria-label="Switch color theme"></button>
+  <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
 </header>
-<div class="panel heading-4" id="panel" aria-hidden="true">
-  <a href="#projects">Projects</a>
-  <a href="#experience">Experience</a>
-  <a href="#publications">Papers</a>
-  <a href="/notes/">Notes</a>
-  <a href="mailto:pcubasm1@gmail.com">Email me</a>
-</div>
 
 <main id="main">
-  <section class="hero">
+  <div class="hero-zone">
+  <canvas class="hero-bg" data-art="klein" data-seed="7" data-cx="0.9" data-cy="0.5" data-r="0.62" data-cx-m="0.78" data-cy-m="0.74" data-r-m="0.22" aria-hidden="true"></canvas>
+  <section class="wrap hero">
     <div>
-      <h1 class="heading-1">AI in production,<br>from <a class="det" href="#argos"><span class="tag caption-4">robot</span>field robots</a><br>to <a class="det" href="#role-indra"><span class="tag caption-4">agent</span>AI agents</a>.</h1>
-      <p class="sub body-7">I’m Percy Cubas, AI Engineer at Indra in Peru. At LABINM I built <a href="#argos">Argos</a>, the vision system that counts blueberries in real time on field robots.</p>
+      <h1>Taking AI from <a class="det" href="#papers">research</a><br>to <a class="det" href="#experience">production</a>.</h1>
+      <p class="sub">I’m Percy Cubas, AI Engineer at Indra in Peru. I build computer vision that runs on edge devices, and LLM agents and RAG systems that run on AWS.</p>
       <div class="cta">
-        <a class="btn button-md" href="mailto:pcubasm1@gmail.com">Email me</a>
-        <span class="proof caption-2">Deployed on <b>3 robots</b> at Danper. Benchmark published in <a href="#pub-agri"><b>AgriEngineering 2026</b></a>.</span>
+        <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
+        <a class="more" href="#projects">See projects</a>
       </div>
     </div>
     <figure class="portrait">
       <div class="frame">
         <img src="/img/profile.jpeg" width="280" height="280" alt="Portrait of Percy Cubas">
-        <div class="face" aria-hidden="true"><span class="caption-4 mono">percy</span></div>
+        <div class="face" aria-hidden="true"><span>percy</span></div>
       </div>
-      <figcaption class="caption-5 mono"><span>Percy Cubas</span><span>AI engineer</span></figcaption>
+      <figcaption class="mono"><span>Percy Cubas</span><span>AI engineer</span></figcaption>
     </figure>
   </section>
+  </div>
 
-  <!-- PROJECTS -->
-  <section class="chapter" id="projects">
-    <div class="cbody">
-    <div class="chead"><span class="num caption-3 mono">Projects</span></div>
-
-    <article class="repo reveal" id="argos">
-      <div class="text">
-      <h3 class="heading-4"><a href="https://github.com/pqbas/argos">Argos<span class="arr">↗</span></a></h3>
-      <p class="body-3">Farms estimate their harvest by counting fruit by hand, row by row. Argos counts blueberries in real time from a robot driving along the rows, and it ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields. I built it at LABINM, from the detection and tracking models to the edge deployment and the web app. Field operators run the whole vision system from that web app, without dealing with Linux commands, computer vision algorithms or deep learning models.</p>
-      <ul class="body-3">
-        <li>YOLO with BoT‑SORT tracking, exported to TensorRT FP16 on a Jetson Xavier.</li>
-        <li>Inference dropped from <span class="fig">50 ms</span> to <span class="fig">20 ms</span> per frame, so the robot counts at <span class="fig">48 FPS</span>.</li>
-        <li>Live video over WebRTC, session recording, and counts synced to the lab server.</li>
-      </ul>
-      <p class="stack body-3">How to choose the detector and tune the tracker for this counter is the subject of the <a href="#pub-agri">AgriEngineering 2026 paper</a>.</p>
-      </div>
-      <div class="media">
-      <!-- Pending: a real video of Argos counting blueberries on the robot in the field. -->
-      <figure class="shot"><img src="/img/deteccion.webp" width="800" height="450" loading="lazy" alt="Blueberry plants in a field, each berry boxed in green, blue or pink by ripeness"></figure>
-      <p class="cap caption-5 mono">Blueberry detection by ripeness, in the field.</p>
-      </div>
-    </article>
-
-    <article class="repo reveal" id="aquarela">
-      <div class="text">
-      <h3 class="heading-4"><a href="https://github.com/pqbas/aquarela">Aquarela<span class="arr">↗</span></a></h3>
-      <p class="body-3">Commercial labeling platforms split their features across paid plans that small teams, such as research labs, often cannot afford. Aquarela is a free, open source alternative for computer vision. It runs on your machine, so your images never leave it. You label with boxes, polygons or one class per image, and export the dataset in YOLO or COCO format, ready to train a model.</p>
-      </div>
-      <div class="media">
-      <figure class="shot"><video src="/img/aquarela.mp4" poster="/img/aquarela.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Aquarela demo"></video></figure>
-      <p class="cap caption-5 mono">Labeling blueberries by ripeness in Aquarela, then back to the project grid.</p>
-      </div>
-    </article>
-
-    <article class="repo reveal" id="bankai">
-      <div class="text">
-      <h3 class="heading-4"><a href="https://github.com/pqbas/bankai">Bankai<span class="arr">↗</span></a></h3>
-      <p class="body-3">Banks hesitate to let an AI act on customer cards, because one wrong answer can block a card or expose data. Bankai handles card support in a chat while every action stays under the bank’s control. Customers check their cards, block them and report unknown charges. Each use case is deterministic code and the LLM never sees bank data. The agent tells the UI which component to show, and only the customer’s click confirms a sensitive action.</p>
-      </div>
-      <div class="media"><figure><video src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Bankai demo"></video></figure></div>
-    </article>
+  <section class="wrap tiles-wrap" aria-label="Experience in numbers">
+    <div class="tiles">
+      <div class="tile"><b class="tile-big">~3 yrs</b><span class="tile-cap">in industry</span><span class="tile-sub mono">since Mar 2024</span></div>
+      <div class="tile"><b class="tile-big">6 yrs</b><span class="tile-cap">building AI</span><span class="tile-sub mono">since Jul 2020, research included</span></div>
+      <div class="tile"><b class="tile-big">30+</b><span class="tile-cap">AI agents shipped</span><span class="tile-sub mono">LLM sales agents at YaVendió</span></div>
+      <div class="tile"><b class="tile-big">3</b><span class="tile-cap">robots deployed</span><span class="tile-sub mono">in Danper’s blueberry fields</span></div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section class="chapter" id="experience">
-    <div class="cbody">
-    <div class="chead"><span class="num caption-3 mono">Experience</span></div>
-
-    <div class="role reveal" id="role-indra">
-      <h3 class="heading-4">AI Engineer</h3>
-      <div class="meta caption-5 mono">Indra · remote · Oct 2025 – now</div>
-      <ul class="body-3">
-        <li>Built an agentic platform on serverless AWS (Lambda, Step Functions, CDK) that lets users query their documents, combining semantic search and spreadsheet queries.</li>
-        <li>Built a RAG system for documents with structured and unstructured information, evaluated on a <span class="fig">124</span> question benchmark with <span class="fig">93%</span> answer relevancy and <span class="fig">87%</span> context recall.</li>
-        <li>Built a document defect detector for Scania, trained with SageMaker Pipelines and served on SageMaker Serverless, with <span class="fig">81%</span> accuracy and under <span class="fig">1 s</span> latency on CPU.</li>
-      </ul>
-    </div>
-
-    <div class="role reveal" id="role-yavendio">
-      <h3 class="heading-4">AI Implementation Engineer</h3>
-      <div class="meta caption-5 mono">YaVendió · remote · Dec 2024 – Sep 2025</div>
-      <ul class="body-3">
-        <li>Built an MCP server that lets coding agents (Cursor, Claude Code) run internal processes such as prompt management, data cleanup and catalog extraction.</li>
-        <li>Built <span class="fig">30+</span> AI sales agents with OpenAI, Claude and Gemini, using LangSmith tracing to debug failures in real customer conversations.</li>
-        <li>Built an API service that loads product catalogs from Excel into the agents, replacing a manual process.</li>
-      </ul>
-    </div>
-
-    <div class="role reveal" id="role-upao">
-      <h3 class="heading-4">Computer Vision Engineer (contract)</h3>
-      <div class="meta caption-5 mono">LABINM, UPAO · Aug 2024 – Aug 2025</div>
-      <ul class="body-3">
-        <li>Built <a href="#argos">Argos</a>, a real time blueberry counting system, and deployed it on <span class="fig">3</span> robots in Danper’s commercial blueberry fields, running on the edge (Jetson Xavier).</li>
-        <li>Built an automated training pipeline that compares <span class="fig">40</span> object detection models in parallel on the cloud, cutting model selection from days to <span class="fig">~3 h</span>.</li>
-        <li>Added live video streaming of the detections so operators can monitor the robot from the field.</li>
-      </ul>
-    </div>
-
-    <figure class="plate robot-slot" hidden>
-      <img data-src="/img/robot.jpg" alt="The robot in the blueberry field">
-      <figcaption class="caption-5 mono">The robot in the blueberry field.</figcaption>
-    </figure>
-
-    <div class="role reveal" id="role-idego">
-      <h3 class="heading-4">Software Engineer</h3>
-      <div class="meta caption-5 mono">IDEGO STANDARD · remote · Mar 2024 – Dec 2024</div>
-      <ul class="body-3">
-        <li>Led a team of <span class="fig">3</span> developers building Maersk Peru’s financial back office, automating bank transfer validation that was previously manual.</li>
-        <li>Built backend microservices in Django for orders, incidents and documents, integrated with Azure.</li>
-        <li>Refactored a critical customs order service, removing duplicated code and preventing duplicate submissions.</li>
-      </ul>
-    </div>
-
-    <div class="role reveal" id="role-labinm">
-      <h3 class="heading-4">Research Assistant</h3>
-      <div class="meta caption-5 mono">LABINM, UPAO · Jul 2020 – Feb 2024 · advisor Dr. Sixto Prado</div>
-      <ul class="body-3">
-        <li>Published <span class="fig">5</span> peer reviewed papers on blueberry ripeness, artichoke seedlings and PPG signals, at IEEE ANDESCON, IEEE INTERCON and BTSym, plus a poster at an IROS workshop.</li>
-        <li>Trained YOLO, Mask R‑CNN and U‑Net models, and built a classification pipeline with DINOv2.</li>
-      </ul>
-      <figure class="papers"><img src="/img/papers.png" alt="Three of the published IEEE papers on blueberry ripeness" loading="lazy" width="1330" height="974"></figure>
-    </div>
-
-    </div>
-  </section>
-
-  <!-- PUBLICATIONS -->
-  <section class="chapter" id="publications">
-    <div class="cbody">
-    <div class="chead"><span class="num caption-3 mono">Publications</span></div>
-    <div class="subhead caption-2 mono"><a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a></div>
-    <ol class="pubs body-3">
-      <li class="lead" id="pub-agri"><span class="t"><a href="https://www.mdpi.com/2624-7402/8/12/544">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a><span class="by caption-5 mono">P. Cubas, S. Prado</span></span><span class="v caption-5 mono">AgriEngineering 8(12), 544, 2026</span>
-        <div class="pubfig">
-          <p>The paper benchmarks <span class="fig">20</span> YOLO detectors, from YOLOv8 to YOLO26, with a BoT‑SORT tracker on five blueberry clips recorded by the LABINM robot. A higher mAP on still images did not predict a better count on video, with a rank correlation of <span class="fig">+0.04</span>. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
-          <figure>
-            <div class="art"><img src="/img/argos-robot.webp" width="1200" height="896" loading="lazy" alt="The LABINM robot in a blueberry row, with a camera at the end of its robotic arm pointed at the bushes"></div>
-            <figcaption class="caption-5 mono">The LABINM robot that recorded the blueberry clips, with the camera at the end of its arm.</figcaption>
-          </figure>
-          <figure>
-            <div class="art"><img src="/img/paper-detection.webp" width="1200" height="533" loading="lazy" alt="A blueberry bush recorded by the robot, before detection and with a red box on each detected blueberry"></div>
-            <figcaption class="caption-5 mono">Detection on a frame recorded by the robot. (a) Input to the detector. (b) Boxes from a trained YOLO model. Figure 3 of the paper.</figcaption>
-          </figure>
-          <figure>
-            <div class="art"><img src="/img/paper-mape.webp" width="1400" height="531" loading="lazy" alt="Counting MAPE with 95% intervals for the 20 detectors under the line crossing and tiled crossing strategies. YOLOv8m has the lowest error, 5.7% with line crossing."></div>
-            <figcaption class="caption-5 mono">Counting error of the 20 detectors on video, with 95% intervals. YOLOv8m counts best, at 5.7% MAPE. Figure 8 of the paper.</figcaption>
-          </figure>
+  <section class="wrap sec" id="experience">
+    <div class="sec-head"><span class="chip">Experience</span></div>
+    <div class="builds">
+      <article class="build xp-row" id="role-indra">
+        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/indra.svg" width="149" height="32" loading="lazy" alt=""></div>
+        <div class="build-body">
+          <h3>AI Engineer</h3>
+          <p class="stack mono">Indra · Oct 2025 – now · remote</p>
+          <p class="xp-line">Build agentic RAG and computer vision on AWS, and design AI proposals for BCP and Arca Continental.</p>
+          <div class="xp-more" id="more-indra">
+            <div class="xp-more-in">
+              <ul class="xp-list">
+                <li>Designed and built Ragia, an agentic RAG platform for document Q&amp;A, reaching 93% answer relevancy and 87% context recall.</li>
+                <li>Built a serverless MCP service for banking knowledge (BIAN v14) at ~99% lower cost than a vector-database RAG on an always-on instance, with 4 ms median latency and zero idle cost.</li>
+                <li>Built a document defect detector, trained with SageMaker Pipelines and served on SageMaker Serverless, with 81% accuracy and under 1 s latency on CPU.</li>
+                <li>Cut AI calls by 94% and cost by 85% in an internal CV screening platform through incremental scoring and removing redundant pipeline steps.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-indra">Show more</button></div>
         </div>
-      </li>
-      <li><span class="t"><a href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Artificial Vision Strategy for Ripeness Assessment of Blueberries on Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></span><span class="v caption-5 mono">IEEE INTERCON, 2023</span></li>
-      <li><span class="t"><a href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</a></span><span class="v caption-5 mono">IEEE INTERCON, 2023</span></li>
-      <li><span class="t"><a href="https://doi.org/10.1007/978-3-031-66961-3_19">Design of a PPG Signal Acquisition Platform Robust to Ambient Light</a></span><span class="v caption-5 mono">BTSym, 2023</span></li>
-      <li><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Detection and Classification of Ventura‑Blueberries in Five Levels of Ripeness</a></span><span class="v caption-5 mono">IEEE ANDESCON, 2022</span></li>
-      <li><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></span><span class="v caption-5 mono">IEEE ANDESCON, 2022</span></li>
-    </ol>
-    <p class="subhead caption-2 mono"><span>Also presented the poster “Deep Learning Approach for Accurate Pre‑Harvest Blueberry Ripeness Classification” at the Workshop on Robotics in Agriculture, IROS 2023.</span></p>
+      </article>
+      <article class="build xp-row" id="role-yavendio">
+        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/yavendio.png" width="525" height="120" loading="lazy" alt=""></div>
+        <div class="build-body">
+          <h3>AI Implementation Engineer</h3>
+          <p class="stack mono">YaVendió · Dec 2024 – Sep 2025 · remote</p>
+          <p class="xp-line">Built AI agents that sell for companies across Latin America, on real customer conversations.</p>
+          <div class="xp-more" id="more-yavendio">
+            <div class="xp-more-in">
+              <ul class="xp-list">
+                <li>Built 30+ LLM sales agents for companies across Latin America, running on real customer conversations with OpenAI, Claude, Gemini and LangGraph.</li>
+                <li>Monitored agent quality in production with LangSmith tracing.</li>
+                <li>Built an MCP server that lets coding agents (Cursor, Claude Code) run internal processes such as prompt management, data cleanup and catalog extraction.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-yavendio">Show more</button></div>
+        </div>
+      </article>
+      <article class="build xp-row" id="role-upao">
+        <div class="thumb thumb-logo" aria-hidden="true"><img class="logo-upao" src="/img/logos/upao.png" width="95" height="56" loading="lazy" alt=""></div>
+        <div class="build-body">
+          <h3>Computer Vision Engineer</h3>
+          <p class="stack mono">LABINM, UPAO · Aug 2024 – Aug 2025 · contract</p>
+          <p class="xp-line">Deployed computer vision on field robots for Danper, one of Peru’s largest agro‑exporters.</p>
+          <div class="xp-more" id="more-upao">
+            <div class="xp-more-in">
+              <ul class="xp-list">
+                <li>Deployed computer vision systems on 3 field robots in Danper’s fields (one of Peru’s largest agro-exporters).</li>
+                <li>Optimized YOLO with TensorRT FP16 for real-time detection, reducing latency on the edge (Jetson Xavier) from 50 ms to 20 ms (2.5x faster, 48 FPS).</li>
+                <li>Automated the model selection pipeline for object detection through parallel cloud training of 40 models, cutting selection time from days to ~3 h.</li>
+                <li>Implemented an edge platform to perform field operations (crop counting, live video streaming, session recording), reducing operation time by 90%.</li>
+              </ul>
+              <p class="xp-sub"><span>Research Assistant</span><span class="mono">Jul 2020 – Feb 2024</span></p>
+              <ul class="xp-list">
+                <li>Advisor: Dr. Sixto Prado.</li>
+                <li>Classified blueberries into five ripeness stages with 93.7% accuracy from a dataset of only 900 images, combining YOLOv8 and DINOv2 (IROS 2023 workshop).</li>
+                <li>Automated artichoke seedling grading with 85.19% accuracy, comparing Mask R-CNN and YOLOv8 on depth-camera images (IEEE INTERCON 2023).</li>
+                <li>Reached 90.74% accuracy classifying blueberry ripeness with Mask R-CNN and a custom CNN, in a study cited 9 times (IEEE ANDESCON 2022).</li>
+                <li>Deployed an IIoT web platform to monitor an artichoke transplanting robot remotely (IEEE ANDESCON 2022).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-upao">Show more</button></div>
+        </div>
+      </article>
+      <article class="build xp-row" id="role-idego">
+        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/idego.png" width="760" height="207" loading="lazy" alt=""></div>
+        <div class="build-body">
+          <h3>Software Engineer</h3>
+          <p class="stack mono">IDEGO STANDARD · Mar 2024 – Dec 2024 · remote</p>
+          <p class="xp-line">Built the financial back office of Maersk Peru, one of the world’s largest shipping companies.</p>
+          <div class="xp-more" id="more-idego">
+            <div class="xp-more-in">
+              <ul class="xp-list">
+                <li>Led 3 developers building Maersk Peru’s financial back office, automating bank-transfer validation that was previously manual.</li>
+                <li>Built Django microservices for orders, incidents and documents, integrated with Azure.</li>
+                <li>Refactored a critical customs-order service, removing duplicated code and preventing duplicate submissions.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-idego">Show more</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="projects">
+    <div class="sec-head"><span class="chip">Projects</span></div>
+    <div class="builds">
+      <article class="build">
+        <a class="thumb" href="/projects/argos/" tabindex="-1" aria-hidden="true"><img src="/img/argos-thumb.webp" width="640" height="360" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="/projects/argos/">Argos</a></h3>
+          <p>Counts blueberries in real time from a robot driving along the rows. It ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields.</p>
+          <p class="stack mono">YOLO · BoT‑SORT · TensorRT · Jetson Xavier · 48 FPS</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/argos/">Read more</a><a class="btn" href="https://github.com/pqbas/argos">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="/projects/aquarela/" tabindex="-1" aria-hidden="true"><video data-src="/img/aquarela.mp4" poster="/img/aquarela.jpg" width="1400" height="832" muted loop playsinline preload="none"></video></a>
+        <div class="build-body">
+          <h3><a href="/projects/aquarela/">Aquarela</a></h3>
+          <p>A free, open source labeling tool for computer vision. It runs on your machine, so your images never leave it.</p>
+          <p class="stack mono">Boxes · polygons · runs locally · YOLO and COCO export on the way</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/aquarela/">Read more</a><a class="btn" href="https://github.com/pqbas/aquarela">GitHub ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="/projects/bankai/" tabindex="-1" aria-hidden="true"><video data-src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" muted loop playsinline preload="none"></video></a>
+        <div class="build-body">
+          <h3><a href="/projects/bankai/">Bankai</a></h3>
+          <p>Card support in a chat where every action stays under the bank’s control. The LLM never sees bank data.</p>
+          <p class="stack mono">Deterministic use cases · agent picks the UI · click to confirm</p>
+          <div class="go"><a class="btn btn-fill" href="/projects/bankai/">Read more</a><a class="btn" href="https://github.com/pqbas/bankai">GitHub ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="papers">
+    <div class="sec-head"><span class="chip">Papers</span><a class="more" href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar</a></div>
+    <div class="builds">
+      <article class="build">
+        <a class="thumb" href="/papers/fruit-counting/" tabindex="-1" aria-hidden="true"><img src="/img/argos-robot-thumb.webp" width="640" height="400" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="/papers/fruit-counting/">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></h3>
+          <p class="stack mono">P. Cubas, S. Prado · AgriEngineering 8(12), 544 · 2026</p>
+          <p class="xp-line">Showed that tuning the tracker cuts blueberry counting error more than changing the YOLO detector.</p>
+          <div class="go"><a class="btn btn-fill" href="/papers/fruit-counting/">Read more</a><a class="btn" href="https://doi.org/10.3390/agriengineering8120544">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="https://doi.org/10.1109/INTERCON59652.2023.10326058" tabindex="-1" aria-hidden="true"><img src="/img/papers/intercon2023-ripeness.webp" width="640" height="400" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Artificial Vision Strategy for Ripeness Assessment of Blueberries on Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
+          <p class="stack mono">P. Cubas, R. Huaman, S. Prado · IEEE INTERCON · 2023</p>
+          <p class="xp-line">Detected blueberries in the field with YOLOv8 and sorted them into five ripeness levels at 91.14% accuracy.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="https://doi.org/10.1109/INTERCON59652.2023.10326060" tabindex="-1" aria-hidden="true"><img src="/img/papers/intercon2023-artichoke.webp" width="640" height="402" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</a></h3>
+          <p class="stack mono">P. Cubas, R. Huaman, E. Fiestas, S. Prado · IEEE INTERCON · 2023</p>
+          <p class="xp-line">Automated artichoke seedling grading at 85.19% accuracy by comparing Mask R‑CNN and YOLOv8 on depth images.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="https://doi.org/10.1007/978-3-031-66961-3_19" tabindex="-1" aria-hidden="true"><img src="/img/papers/btsym2023-ppg.webp" width="800" height="500" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1007/978-3-031-66961-3_19">Design of a PPG Signal Acquisition Platform Robust to Ambient Light</a></h3>
+          <p class="stack mono">P. Cubas, S. Prado · BTSym · 2023</p>
+          <p class="xp-line">Designed a two‑layer pulse oximeter board that cancels ambient light noise in the PPG signal, validated in simulation.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1007/978-3-031-66961-3_19">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <span class="thumb" aria-hidden="true"><img src="/img/papers/iros2023-stages.webp" width="640" height="400" loading="lazy" alt=""></span>
+        <div class="build-body">
+          <h3>Deep Learning Approach for Accurate Pre‑Harvest Blueberry Ripeness Classification</h3>
+          <p class="stack mono">P. Cubas*, R. Huaman*, S. Prado · Poster, Workshop on Robotics in Agriculture at IROS · 2023 · *Equal contribution</p>
+          <p class="xp-line">Classified blueberries into five ripeness stages with 93.7% accuracy from only 900 images.</p>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb" href="https://doi.org/10.1109/ANDESCON56260.2022.9989578" tabindex="-1" aria-hidden="true"><img src="/img/papers/andescon2022-ventura.webp" width="500" height="312" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Detection and Classification of Ventura Blueberries in Five Levels of Ripeness from Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
+          <p class="stack mono">P. Cubas, E. Fiestas, S. Prado · IEEE ANDESCON · 2022</p>
+          <p class="xp-line">Classified Ventura blueberries into five ripeness levels with 90.74% accuracy, in a study cited 9 times.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb thumb-type thumb-venue" href="https://doi.org/10.1109/ANDESCON56260.2022.9989611" tabindex="-1" aria-hidden="true"><span>IEEE ANDESCON<small class="mono">2022</small></span></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></h3>
+          <p class="stack mono">P. Cubas, J. Alva, S. Prado · IEEE ANDESCON · 2022</p>
+          <p class="xp-line">Built an IIoT web platform to monitor and analyze an artichoke transplanting robot remotely.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">Paper ↗</a></div>
+        </div>
+      </article>
     </div>
   </section>
 </main>
 
 <footer class="contact" id="contact">
-  <div class="grid">
-    <div class="chead"><span class="num caption-3 mono">Contact</span></div>
-    <div>
-      <h2 class="heading-4">If you have models that need to leave the notebook, write to me.</h2>
-      <a class="btn button-md" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail caption-2 mono">pcubasm1@gmail.com</span>
-      <div class="links caption-2 mono">
-        <a href="https://github.com/pqbas">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
-        <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
-        <a href="/notes/">Technical notes</a>
-      </div>
-
-      <div class="record">
-        <table class="caption-2 mono">
-          <caption>Record</caption>
-          <tr><td>Oct 2025 – now</td><td>AI Engineer, Indra</td><td>remote</td></tr>
-          <tr><td>Dec 2024 – Sep 2025</td><td>AI Implementation Engineer, YaVendió</td><td>remote</td></tr>
-          <tr><td>Aug 2024 – Aug 2025</td><td>Computer Vision Engineer, LABINM, UPAO</td><td>contract</td></tr>
-          <tr><td>Mar 2024 – Dec 2024</td><td>Software Engineer, IDEGO STANDARD</td><td>remote</td></tr>
-          <tr><td>Jul 2020 – Feb 2024</td><td>Research Assistant, LABINM, UPAO</td><td>research</td></tr>
-        </table>
-      </div>
-
-      <div class="foot caption-5 mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
+  <canvas class="contact-bg" data-art="lens" data-ink="band" data-seed="5" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="chip">Contact</span>
+    <h2>If you have models that need to leave the notebook, write to me.</h2>
+    <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail mono">pcubasm1@gmail.com</span>
+    <div class="links mono">
+      <a href="https://github.com/pqbas">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
+      <a href="/notes/">Technical notes</a>
     </div>
+    <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
-
-<script>
-  (function () {
-    var root = document.documentElement, btn = document.querySelector('.theme');
-    function paint() {
-      var dark = root.getAttribute('data-theme') !== 'paper';
-      btn.innerHTML = dark ? '<b>dark</b> / paper' : 'dark / <b>paper</b>';
-      btn.setAttribute('aria-pressed', String(!dark));
-    }
-    btn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'paper' ? 'dark' : 'paper';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      paint();
-    });
-    paint();
-
-    document.querySelectorAll('.det').forEach(function (b, i) {
-      setTimeout(function () { b.classList.add('on'); }, 250 + i * 380);
-    });
-
-    // Mobile menu: full height panel, links enter one after another.
-    var toggle = document.querySelector('.toggle'), panel = document.getElementById('panel');
-    var items = panel.querySelectorAll('a');
-    items.forEach(function (a, i) { a.style.transitionDelay = Math.min(i * 60, 400) + 'ms'; });
-    function setMenu(open) {
-      root.classList.toggle('menu-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      panel.setAttribute('aria-hidden', String(!open));
-    }
-    toggle.addEventListener('click', function () { setMenu(!root.classList.contains('menu-open')); });
-    items.forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Section reveals, once.
-    var rev = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
-
-    // Current section in the nav.
-    var navLinks = document.querySelectorAll('.nav .links a[href^="#"]');
-    var cur = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)); });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['projects', 'experience', 'publications'].forEach(function (id) { cur.observe(document.getElementById(id)); });
-
-    var slot = document.querySelector('.robot-slot');
-    if (slot) {
-      var img = slot.querySelector('img');
-      img.onload = function () { slot.hidden = false; };
-      img.src = img.getAttribute('data-src');
-    }
-  })();
-</script>
 </body>
 </html>
