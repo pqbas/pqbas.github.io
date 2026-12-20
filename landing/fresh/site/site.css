@@ -408,3 +408,6 @@ html { scroll-padding-top: 76px; }
   -webkit-mask-image: radial-gradient(ellipse 30% 56% at 90% 50%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 30% 56% at 90% 50%, #000 55%, transparent 100%);
 }
+.page-head { padding-top: clamp(28px, 4vw, 56px); }
+.post-meta { margin: 0 0 18px; }
+.page-head .post-meta + h1 { margin-top: 0; }

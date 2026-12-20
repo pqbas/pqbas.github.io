@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argos, Percy Cubas</title>
-<meta name="description" content="Argos counts blueberries in real time from a robot driving along the rows. It ran on 3 robots in Danper's commercial blueberry fields.">
+<title>Counting blueberries from a moving robot, Percy Cubas</title>
+<meta name="description" content="How I built Argos, a real time blueberry counter that ran on 3 field robots at Danper, at 48 FPS on a Jetson Xavier.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
 <script>
   document.documentElement.classList.add('js');
@@ -24,9 +24,9 @@
 <header class="wrap nav" id="top">
   <a class="who" href="/">Percy Cubas</a>
   <nav class="links" aria-label="Site">
-    <a href="/projects/" aria-current="page">Projects</a>
-    <a href="/experience/">Experience</a>
-    <a href="/papers/">Papers</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#papers">Papers</a>
     <a href="/notes/">Notes</a>
   </nav>
   <button class="theme mono" type="button" aria-label="Switch color theme"></button>
@@ -34,32 +34,54 @@
 </header>
 
 <main id="main">
-  <div class="wrap">
+  <article class="wrap post">
     <div class="col">
-      <div class="crumbs mono"><a href="/">Percy Cubas</a> / <a href="/projects/">Projects</a> / Argos</div>
       <div class="page-head">
-        <h1>Argos</h1>
-        <p class="lede">Counts blueberries in real time from a robot driving along the rows.</p>
-        <p class="facts mono"><span><b>3</b> robots at Danper</span><span><b>48 FPS</b> on a Jetson Xavier</span><a class="ext" href="https://github.com/pqbas/argos">GitHub</a></p>
+        <p class="facts mono post-meta"><span>Argos</span><span>December 2026</span><span>3 min read</span><a class="ext" href="https://github.com/pqbas/argos">GitHub</a></p>
+        <h1>Counting blueberries from a moving robot</h1>
+        <p class="lede">How I built Argos, the vision system that counts blueberries in real time on field robots at Danper.</p>
       </div>
     </div>
     <div class="col prose">
-      <p>Farms estimate their harvest by counting fruit by hand, row by row. Argos counts blueberries in real time from a robot driving along the rows, and it ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields. I built it at LABINM, from the detection and tracking models to the edge deployment and the web app. Field operators run the whole vision system from that web app, without dealing with Linux commands, computer vision algorithms or deep learning models.</p>
+      <p>Farms estimate their harvest by counting fruit by hand, row by row. At LABINM we had a mobile robot that drives along the blueberry rows at Danper, one of Peru’s largest agro-exporters, and the question was simple. Could the robot do the counting itself while it moved?</p>
+      <p>Argos is my answer. It counts blueberries in real time from the robot’s camera, and it ran on <span class="fig">3</span> robots in Danper’s commercial fields. I built it end to end, from the detection and tracking models to the edge deployment and the web app the operators use.</p>
+      <h2>Why I built it</h2>
+      <p>The robot belongs to a PROCIENCIA project (PE501086701-2024) that develops a reconfigurable farm robot for La Libertad. My thesis was on deep learning blueberry detection for that robot, so I already had a model that worked on recorded clips. The hard part was everything around it.</p>
+      <p>The people who drive the robot in the field are farm operators. They should be able to start a count from a phone, without Linux commands, computer vision algorithms or deep learning models. So Argos had to work out of the box as an operational layer on top of the model.</p>
       <h2>How it works</h2>
+      <p>Argos runs on an NVIDIA Jetson Xavier on the robot, with a ZED 2i stereo camera. A FastAPI backend coordinates four workers that talk over Unix sockets:</p>
       <ul>
-        <li>YOLO with BoT‑SORT tracking, exported to TensorRT FP16 on a Jetson Xavier.</li>
-        <li>Inference dropped from <span class="fig">50 ms</span> to <span class="fig">20 ms</span> per frame, so the robot counts at <span class="fig">48 FPS</span>.</li>
-        <li>Live video over WebRTC, session recording, and counts synced to the lab server.</li>
+        <li>The camera worker captures frames from USB or RTSP and hands them to the other workers.</li>
+        <li>The inference worker runs YOLO with BoT‑SORT tracking, so each berry keeps one ID and is counted once when it crosses a line.</li>
+        <li>The recording worker encodes H.264 video with the Jetson’s hardware encoder.</li>
+        <li>The conversion worker builds TensorRT engines from the model weights uploaded to the server.</li>
       </ul>
+      <p>Capture runs in its own process, so a camera failure doesn’t take the backend down with it. Operators open the web app from any device on the robot’s WiFi. They pick what to count, watch live video over WebRTC, start a counting session and record it. Each session’s results are saved with the row they belong to.</p>
       <div class="media">
         <figure class="shot"><img src="/img/deteccion.webp" width="800" height="450" loading="lazy" alt="Blueberry plants in a field, each berry boxed in green, blue or pink by ripeness"></figure>
         <p class="cap mono">Blueberry detection by ripeness, in the field.</p>
       </div>
-      <h2>The research behind it</h2>
-      <p>How to choose the detector and tune the tracker for this counter is the subject of the <a href="/papers/#pub-agri">AgriEngineering 2026 paper</a>.</p>
-      <div class="pager mono"><a href="/projects/">← All projects</a><a class="more" href="/projects/aquarela/">Next, Aquarela</a></div>
+      <h2>Key decisions</h2>
+      <ul>
+        <li><strong>TensorRT FP16 on the edge:</strong> exporting YOLO to TensorRT FP16 cut inference from <span class="fig">50 ms</span> to <span class="fig">20 ms</span> per frame, so the robot counts at <span class="fig">48 FPS</span>.</li>
+        <li><strong>Two modes, one codebase:</strong> the robot runs with SQLite and keeps working with no network, while a lab server runs with Docker and PostgreSQL, and the two sync when a connection is available.</li>
+        <li><strong>Models managed from the server:</strong> I upload weights on the server and assign them to a robot, which downloads only its own models and converts them to TensorRT on the device.</li>
+        <li><strong>Model selection in the cloud:</strong> picking a detector meant comparing many candidates, so I automated parallel cloud training of <span class="fig">40</span> models and cut selection from days to about <span class="fig">3 h</span>.</li>
+      </ul>
+      <h2>What came out of it</h2>
+      <p>Argos ran on <span class="fig">3</span> robots in Danper’s blueberry fields. The edge platform for counting, live video and session recording cut field operation time by <span class="fig">90%</span>. The live stream holds 1080p at 25 fps on the Jetson.</p>
+      <p>The detection and tracking work also became a paper in <a href="/papers/#pub-agri">AgriEngineering (2026)</a>. It benchmarks <span class="fig">20</span> YOLO detectors with BoT‑SORT on clips recorded by the robot. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
+      <h2>What’s next</h2>
+      <p>The open items in the repo are about making field setup more reliable:</p>
+      <ul>
+        <li>Let operators draw the detection area on the video, in place of today’s choice between a centered square and the full frame.</li>
+        <li>Keep detection and camera settings after a restart, stored in one place.</li>
+        <li>Upload recordings only over the lab network, so large videos stay off the remote link.</li>
+        <li>Show the same counting session state on every device connected to the robot.</li>
+      </ul>
+      <div class="pager mono"><a href="/#projects">← Back to projects</a><a class="more" href="/projects/aquarela/">Next, Aquarela</a></div>
     </div>
-  </div>
+  </article>
 </main>
 
 <footer class="contact" id="contact">

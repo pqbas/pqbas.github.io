@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bankai, Percy Cubas</title>
-<meta name="description" content="Bankai handles card support in a chat while every action stays under the bank's control.">
+<title>Card support where the bank keeps control, Percy Cubas</title>
+<meta name="description" content="How Bankai handles card support in a chat while every action stays under the bank's control and the LLM never sees bank data.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
 <script>
   document.documentElement.classList.add('js');
@@ -24,9 +24,9 @@
 <header class="wrap nav" id="top">
   <a class="who" href="/">Percy Cubas</a>
   <nav class="links" aria-label="Site">
-    <a href="/projects/" aria-current="page">Projects</a>
-    <a href="/experience/">Experience</a>
-    <a href="/papers/">Papers</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#experience">Experience</a>
+    <a href="/#papers">Papers</a>
     <a href="/notes/">Notes</a>
   </nav>
   <button class="theme mono" type="button" aria-label="Switch color theme"></button>
@@ -34,21 +34,48 @@
 </header>
 
 <main id="main">
-  <div class="wrap">
+  <article class="wrap post">
     <div class="col">
-      <div class="crumbs mono"><a href="/">Percy Cubas</a> / <a href="/projects/">Projects</a> / Bankai</div>
       <div class="page-head">
-        <h1>Bankai</h1>
-        <p class="lede">Card support in a chat, with every action under the bank’s control.</p>
-        <p class="facts mono"><span>Deterministic use cases</span><span>The LLM never sees bank data</span><a class="ext" href="https://github.com/pqbas/bankai">GitHub</a></p>
+        <p class="facts mono post-meta"><span>Bankai</span><span>December 2026</span><span>3 min read</span><a class="ext" href="https://github.com/pqbas/bankai">GitHub</a></p>
+        <h1>Card support where the bank keeps control</h1>
+        <p class="lede">How Bankai lets an AI chat handle card support while every action stays in the bank’s code.</p>
       </div>
     </div>
     <div class="col prose">
-      <p>Banks hesitate to let an AI act on customer cards, because one wrong answer can block a card or expose data. Bankai handles card support in a chat while every action stays under the bank’s control. Customers check their cards, block them and report unknown charges. Each use case is deterministic code and the LLM never sees bank data. The agent tells the UI which component to show, and only the customer’s click confirms a sensitive action.</p>
+      <p>Banks hesitate to let an AI act on customer cards, because one wrong answer can block a card or expose data. A chat assistant that can call any tool it likes is hard to trust with that.</p>
+      <p>Bankai is a demo of card support in a chat where every action stays under the bank’s control. Customers check their cards and transactions, block a card and report charges they don’t recognize. It works in Spanish and Portuguese, and it runs on fake customer data.</p>
+      <h2>Why I built it</h2>
+      <p>I wanted to show a design where the rules live in code and the model only does the parts that need language. The model should never see bank data, and a sensitive action should never depend on what the model thinks the customer said.</p>
+      <h2>How it works</h2>
+      <p>The agent is a LangGraph graph served with FastAPI, and the front is a React chat built with Vite. Each message goes through three stages:</p>
+      <ul>
+        <li><strong>Classify:</strong> the model labels the message with one use case, such as see cards, see transactions, block a card, unrecognized charge, talk to a person, or other.</li>
+        <li><strong>Run the use case:</strong> plain code takes over and runs that use case top to bottom.</li>
+        <li><strong>Reply:</strong> the model writes the answer using only the facts gathered in the previous stage.</li>
+      </ul>
+      <p>For an unrecognized charge, the graph pauses and the chat shows the customer’s cards. The customer picks one, and the code checks that the card is theirs. The code then reads its transactions and sends them straight to the screen. If the card is still active, the graph pauses again and shows a block button. When the customer presses it, the code blocks the card, reads it again to verify, and opens a case for an advisor.</p>
       <div class="media"><figure><video src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Bankai demo"></video></figure></div>
-      <div class="pager mono"><a href="/projects/aquarela/">← Aquarela</a><a class="more" href="/projects/">All projects</a></div>
+      <h2>Key decisions</h2>
+      <ul>
+        <li><strong>Policy outside the model:</strong> each use case is a short file of plain code, so anyone can read what happens in what order.</li>
+        <li><strong>The model never sees bank data:</strong> cards and transactions go straight to the screen, and the model only gets facts such as “the card was blocked”.</li>
+        <li><strong>The agent picks the UI:</strong> when the graph pauses it tells the front which component to show, such as the card picker or the block button.</li>
+        <li><strong>Only a click confirms:</strong> a “yes” typed in the chat never blocks a card, because only the customer’s click resumes the graph.</li>
+        <li><strong>Handoff with context:</strong> the advisor’s case keeps the card, the transactions and the customer’s words, and it is marked urgent if the card is still active.</li>
+      </ul>
+      <h2>What came out of it</h2>
+      <p>The result is a working demo of the full flow, from the first message to a blocked card and an open case. The repo includes the graph, the API, the chat and a set of demo customers, cards and transactions, under the Apache 2.0 license.</p>
+      <h2>What’s next</h2>
+      <p>Bankai is a demo, and a few parts would have to change before it could serve real customers:</p>
+      <ul>
+        <li>Store conversation memory in a database, since today it lives in memory and is lost on restart.</li>
+        <li>Replace the fake bank functions with the bank’s own APIs.</li>
+        <li>Take the customer from a real authenticated session, in place of the header that stands in for it today.</li>
+      </ul>
+      <div class="pager mono"><a href="/#projects">← Back to projects</a><a class="more" href="/projects/argos/">Next, Argos</a></div>
     </div>
-  </div>
+  </article>
 </main>
 
 <footer class="contact" id="contact">
