@@ -173,7 +173,7 @@
 
   /* projects: text and image side by side */
   .repo {
-    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr);
     column-gap: var(--cgap); align-items: start; padding: 20px 0 36px;
   }
   .repo h3 { font-size: var(--t-lg); font-weight: 500; line-height: 1.15; }
@@ -181,7 +181,7 @@
   .repo h3 .arr { font-family: var(--mono); font-size: var(--t-s); vertical-align: 10px; margin-left: 6px; color: var(--accent); }
   .repo p { margin-top: 16px; max-width: 40em; }
   .repo .stack { color: var(--soft); }
-  .repo .media { padding-top: 6px; }
+  .repo .media { margin-top: 20px; max-width: 880px; }
   .repo figure { background: var(--plate); border: 1px solid var(--rule); padding: clamp(10px, 1.6vw, 20px); }
   .repo figure.shot { padding: 0; background: none; }
   html[data-theme="dark"] .repo figure { border-color: transparent; }
@@ -193,8 +193,8 @@
   .meta { color: var(--ink); }
   html[data-theme="dark"] .meta { color: #fff; }
   .role { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: 20px 0 32px; }
-  .role > * { grid-column: 2; }
-  .role > .meta { grid-column: 1; grid-row: 1 / span 6; margin-top: 9px; }
+  .role > * { grid-column: 1 / 3; }
+  .role > .meta { grid-column: 1 / 3; grid-row: auto; margin-top: 6px; }
   .role > .side { grid-column: 3; grid-row: 1 / span 6; align-self: start; margin-top: 4px; }
   .side p { font-style: italic; font-size: var(--t-md); line-height: 1.4; color: var(--ink); }
   .role h3 { font-weight: 500; font-size: var(--t-lg); line-height: 1.15; letter-spacing: -0.01em; }
@@ -277,7 +277,7 @@
     .chapter { padding-top: 48px; }
     .cbody { display: block; }
     .repo, .role { display: flex; flex-direction: column; padding: 16px 0 28px; }
-    .role > .meta { order: -2; margin: 0 0 8px; }
+    .role > .meta { order: 0; margin: 6px 0 0; }
     .role > .side { order: 1; margin: 12px 0 0; }
     .tagline p { margin-left: 0; font-size: 24px; }
     .pubfig { grid-template-columns: minmax(0, 1fr); }
@@ -394,7 +394,7 @@
 
     <div class="role reveal" id="role-indra">
       <h3 class="heading-4">AI Engineer</h3>
-      <div class="meta caption-5 mono">Indra<br>remote<br>Oct 2025 – now</div>
+      <div class="meta caption-5 mono">Indra · remote · Oct 2025 – now</div>
       <aside class="side title-2"><p>Design AWS architectures for AI solutions, both LLMs and computer vision, for enterprise clients.</p></aside>
       <ul class="body-3">
         <li>Built an agentic platform on serverless AWS (Lambda, Step Functions, CDK) that lets users query their documents, combining semantic search and spreadsheet queries.</li>
@@ -405,7 +405,7 @@
 
     <div class="role reveal" id="role-yavendio">
       <h3 class="heading-4">AI Engineer</h3>
-      <div class="meta caption-5 mono">YaVendió<br>remote<br>Dec 2024 – Sep 2025</div>
+      <div class="meta caption-5 mono">YaVendió · remote · Dec 2024 – Sep 2025</div>
       <aside class="side title-2"><p>Implemented AI agents that automate sales for companies across Latin America.</p></aside>
       <ul class="body-3">
         <li>Built an MCP server that lets coding agents (Cursor, Claude Code) run internal processes such as prompt management, data cleanup and catalog extraction.</li>
@@ -416,7 +416,7 @@
 
     <div class="role reveal" id="role-upao">
       <h3 class="heading-4">Computer Vision Engineer</h3>
-      <div class="meta caption-5 mono">LABINM<br>Aug 2024 – Aug 2025</div>
+      <div class="meta caption-5 mono">LABINM · Aug 2024 – Aug 2025</div>
       <aside class="side title-2"><p>Deployed computer vision on field robots for one of Peru’s largest agro exporters.</p></aside>
       <ul class="body-3">
         <li>Built <a href="#argos">Argos</a>, a real time blueberry counting system, and deployed it on <span class="fig">3</span> robots in Danper’s commercial blueberry fields, running on the edge (Jetson Xavier).</li>
@@ -437,7 +437,7 @@
 
     <div class="role reveal" id="role-idego">
       <h3 class="heading-4">Software Engineer</h3>
-      <div class="meta caption-5 mono">IDEGO STANDARD<br>remote<br>Mar 2024 – Dec 2024</div>
+      <div class="meta caption-5 mono">IDEGO STANDARD · remote · Mar 2024 – Dec 2024</div>
       <aside class="side title-2"><p>Built the financial back office of Maersk Peru, one of the world’s largest shipping companies.</p></aside>
       <ul class="body-3">
         <li>Led a team of <span class="fig">3</span> developers building Maersk Peru’s financial back office, automating bank transfer validation that was previously manual.</li>
@@ -448,7 +448,7 @@
 
     <div class="role reveal" id="role-labinm">
       <h3 class="heading-4">Research intern</h3>
-      <div class="meta caption-5 mono">LABINM<br>2022 – 2024</div>
+      <div class="meta caption-5 mono">LABINM · 2022 – 2024</div>
       <aside class="side title-2"><p>Published computer vision research for agriculture at international IEEE conferences.</p></aside>
       <ul class="body-3">
         <li>Published <span class="fig">5</span> peer reviewed papers on blueberry ripeness and artichoke seedlings, at IEEE ANDESCON, IEEE INTERCON and an IEEE/RSJ IROS workshop.</li>
