@@ -45,7 +45,7 @@
     --gutter: clamp(20px, 5vw, 72px);
     --lab: 200px;
     --cgap: clamp(32px, 3.5vw, 56px);
-    --measure: 880px;
+    --measure: 720px;
     --t-s: 14px;
     --t-base: 18px;
     --t-md: 24px;
@@ -155,7 +155,7 @@
 
   /* ---------- sections ---------- */
   .chapter { padding: clamp(40px, 4.5vw, 64px) var(--gutter) 0; }
-  .cbody { display: grid; grid-template-columns: var(--lab) minmax(0, var(--measure)) minmax(240px, 300px); column-gap: var(--cgap); }
+  .cbody { display: grid; grid-template-columns: var(--lab) minmax(0, var(--measure)) var(--lab); column-gap: var(--cgap); justify-content: center; }
   .cbody > * { grid-column: 2; }
   .cbody > .chead { grid-column: 1 / -1; margin-bottom: 12px; }
   .num {
