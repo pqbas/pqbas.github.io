@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argos, Percy Cubas</title>
+<meta name="description" content="Argos counts blueberries in real time from a robot driving along the rows. It ran on 3 robots in Danper's commercial blueberry fields.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : 'dark');
+</script>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
+<script src="/site/art.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap nav" id="top">
+  <a class="who" href="/">Percy Cubas</a>
+  <nav class="links" aria-label="Site">
+    <a href="/projects/" aria-current="page">Projects</a>
+    <a href="/experience/">Experience</a>
+    <a href="/papers/">Papers</a>
+    <a href="/notes/">Notes</a>
+  </nav>
+  <button class="theme mono" type="button" aria-label="Switch color theme"></button>
+  <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="col">
+      <div class="crumbs mono"><a href="/">Percy Cubas</a> / <a href="/projects/">Projects</a> / Argos</div>
+      <div class="page-head">
+        <h1>Argos</h1>
+        <p class="lede">Counts blueberries in real time from a robot driving along the rows.</p>
+        <p class="facts mono"><span><b>3</b> robots at Danper</span><span><b>48 FPS</b> on a Jetson Xavier</span><a class="ext" href="https://github.com/pqbas/argos">GitHub</a></p>
+      </div>
+    </div>
+    <canvas class="art art-band" data-art="tracks" data-seed="11" role="img" aria-label="A drawing made by code. Tracks of fruit crossing the frame, each counted with a blue box where it crosses a dashed line."></canvas>
+    <p class="art-caption mono"><span>Drawn by code. Fruit tracks crossing the frame, counted at the dashed line.</span></p>
+    <div class="col prose">
+      <p>Farms estimate their harvest by counting fruit by hand, row by row. Argos counts blueberries in real time from a robot driving along the rows, and it ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields. I built it at LABINM, from the detection and tracking models to the edge deployment and the web app. Field operators run the whole vision system from that web app, without dealing with Linux commands, computer vision algorithms or deep learning models.</p>
+      <h2>How it works</h2>
+      <ul>
+        <li>YOLO with BoT‑SORT tracking, exported to TensorRT FP16 on a Jetson Xavier.</li>
+        <li>Inference dropped from <span class="fig">50 ms</span> to <span class="fig">20 ms</span> per frame, so the robot counts at <span class="fig">48 FPS</span>.</li>
+        <li>Live video over WebRTC, session recording, and counts synced to the lab server.</li>
+      </ul>
+      <div class="media">
+        <figure class="shot"><img src="/img/deteccion.webp" width="800" height="450" loading="lazy" alt="Blueberry plants in a field, each berry boxed in green, blue or pink by ripeness"></figure>
+        <p class="cap mono">Blueberry detection by ripeness, in the field.</p>
+      </div>
+      <h2>The research behind it</h2>
+      <p>How to choose the detector and tune the tracker for this counter is the subject of the <a href="/papers/#pub-agri">AgriEngineering 2026 paper</a>.</p>
+      <div class="pager mono"><a href="/projects/">← All projects</a><a class="more" href="/projects/aquarela/">Next, Aquarela</a></div>
+    </div>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="chip">Contact</span>
+    <h2>If you have models that need to leave the notebook, write to me.</h2>
+    <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail mono">pcubasm1@gmail.com</span>
+    <div class="links mono">
+      <a href="https://github.com/pqbas">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
+      <a href="/notes/">Technical notes</a>
+    </div>
+    <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>

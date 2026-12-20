@@ -30,9 +30,9 @@ jobs:
         run: npm ci
       - name: Build Quartz
         run: npx quartz build
-      - name: Use the landing page as the home page
+      - name: Use the landing pages as the home page and its sections
         run: |
-          cp landing/fresh/index.html public/index.html
+          cp -R landing/fresh/. public/
           mkdir -p public/img
           cp landing/img/* public/img/
       - name: Upload artifact

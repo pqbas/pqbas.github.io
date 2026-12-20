@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papers, Percy Cubas</title>
+<meta name="description" content="Peer reviewed papers by Percy Cubas on computer vision for agriculture, including the AgriEngineering 2026 benchmark of YOLO models for fruit counting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : 'dark');
+</script>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/site.css">
+<script src="/site/site.js" defer></script>
+<script src="/site/art.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap nav" id="top">
+  <a class="who" href="/">Percy Cubas</a>
+  <nav class="links" aria-label="Site">
+    <a href="/projects/">Projects</a>
+    <a href="/experience/">Experience</a>
+    <a href="/papers/" aria-current="page">Papers</a>
+    <a href="/notes/">Notes</a>
+  </nav>
+  <button class="theme mono" type="button" aria-label="Switch color theme"></button>
+  <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="col">
+      <div class="crumbs mono"><a href="/">Percy Cubas</a> / Papers</div>
+      <div class="page-head">
+        <h1>Papers</h1>
+        <p class="lede">Peer reviewed work on computer vision for agriculture, from blueberry ripeness to fruit counting on video.</p>
+        <p class="facts mono"><a class="ext" href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar</a></p>
+      </div>
+    </div>
+    <canvas class="art art-band" data-art="points" data-seed="3" role="img" aria-label="A drawing made by code. A point cloud of a bush with a few berries boxed."></canvas>
+    <p class="art-caption mono"><span>Drawn by code. A bush as a point cloud, with a few berries boxed.</span></p>
+    <div class="col prose">
+      <ol class="pubs">
+        <li class="lead" id="pub-agri">
+          <span class="n mono"></span>
+          <span class="t"><a href="https://www.mdpi.com/2624-7402/8/12/544">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></span>
+          <span class="v mono">P. Cubas, S. Prado · AgriEngineering 8(12), 544, 2026</span>
+          <div class="pubfig">
+            <p>The paper benchmarks <span class="fig">20</span> YOLO detectors, from YOLOv8 to YOLO26, with a BoT‑SORT tracker on five blueberry clips recorded by the LABINM robot. A higher mAP on still images did not predict a better count on video, with a rank correlation of <span class="fig">+0.04</span>. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
+            <figure>
+              <div class="plate-art"><img src="/img/argos-robot.webp" width="1200" height="896" loading="lazy" alt="The LABINM robot in a blueberry row, with a camera at the end of its robotic arm pointed at the bushes"></div>
+              <figcaption class="mono">The LABINM robot that recorded the blueberry clips, with the camera at the end of its arm.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate-art"><img src="/img/paper-detection.webp" width="1200" height="533" loading="lazy" alt="A blueberry bush recorded by the robot, before detection and with a red box on each detected blueberry"></div>
+              <figcaption class="mono">Detection on a frame recorded by the robot. (a) Input to the detector. (b) Boxes from a trained YOLO model. Figure 3 of the paper.</figcaption>
+            </figure>
+            <figure>
+              <div class="plate-art"><img src="/img/paper-mape.webp" width="1400" height="531" loading="lazy" alt="Counting MAPE with 95% intervals for the 20 detectors under the line crossing and tiled crossing strategies. YOLOv8m has the lowest error, 5.7% with line crossing."></div>
+              <figcaption class="mono">Counting error of the 20 detectors on video, with 95% intervals. YOLOv8m counts best, at 5.7% MAPE. Figure 8 of the paper.</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li><span class="n mono"></span><span class="t"><a href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Artificial Vision Strategy for Ripeness Assessment of Blueberries on Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></span><span class="v mono">IEEE INTERCON, 2023</span></li>
+        <li><span class="n mono"></span><span class="t"><a href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</a></span><span class="v mono">IEEE INTERCON, 2023</span></li>
+        <li><span class="n mono"></span><span class="t"><a href="https://doi.org/10.1007/978-3-031-66961-3_19">Design of a PPG Signal Acquisition Platform Robust to Ambient Light</a></span><span class="v mono">BTSym, 2023</span></li>
+        <li><span class="n mono"></span><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Detection and Classification of Ventura‑Blueberries in Five Levels of Ripeness</a></span><span class="v mono">IEEE ANDESCON, 2022</span></li>
+        <li><span class="n mono"></span><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></span><span class="v mono">IEEE ANDESCON, 2022</span></li>
+      </ol>
+      <p class="cap mono">Also presented the poster “Deep Learning Approach for Accurate Pre‑Harvest Blueberry Ripeness Classification” at the Workshop on Robotics in Agriculture, IROS 2023.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="chip">Contact</span>
+    <h2>If you have models that need to leave the notebook, write to me.</h2>
+    <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail mono">pcubasm1@gmail.com</span>
+    <div class="links mono">
+      <a href="https://github.com/pqbas">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
+      <a href="/notes/">Technical notes</a>
+    </div>
+    <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>
