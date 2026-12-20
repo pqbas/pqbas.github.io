@@ -376,8 +376,8 @@
       </div>
       <div class="media">
       <!-- Pending: a real video of Argos counting blueberries on the robot in the field. -->
-      <figure class="shot"><img src="/img/argos-robot.webp" width="1200" height="896" loading="lazy" alt="The LABINM robot in a blueberry row, with a camera at the end of its robotic arm pointed at the bushes"></figure>
-      <p class="cap caption-5 mono">The LABINM robot in a blueberry row. Argos reads the camera at the end of the arm.</p>
+      <figure class="shot"><img src="/img/deteccion.webp" width="800" height="450" loading="lazy" alt="Blueberry plants in a field, each berry boxed in green, blue or pink by ripeness"></figure>
+      <p class="cap caption-5 mono">Blueberry detection by ripeness, in the field.</p>
       </div>
     </article>
 
@@ -437,11 +437,6 @@
       </ul>
     </div>
 
-    <figure class="plate reveal">
-      <img src="/img/deteccion.webp" width="800" height="450" loading="lazy" alt="Blueberry plants in a field, each berry boxed in green, blue or pink by ripeness">
-      <figcaption class="caption-5 mono">Blueberry detection by ripeness, in the field.</figcaption>
-    </figure>
-
     <figure class="plate robot-slot" hidden>
       <img data-src="/img/robot.jpg" alt="The robot in the blueberry field">
       <figcaption class="caption-5 mono">The robot in the blueberry field.</figcaption>
@@ -479,6 +474,10 @@
       <li class="lead" id="pub-agri"><span class="t"><a href="https://www.mdpi.com/2624-7402/8/12/544">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a><span class="by caption-5 mono">P. Cubas, S. Prado</span></span><span class="v caption-5 mono">AgriEngineering 8(12), 544, 2026</span>
         <div class="pubfig">
           <p>The paper benchmarks <span class="fig">20</span> YOLO detectors, from YOLOv8 to YOLO26, with a BoT‑SORT tracker on five blueberry clips recorded by the LABINM robot. A higher mAP on still images did not predict a better count on video, with a rank correlation of <span class="fig">+0.04</span>. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
+          <figure>
+            <div class="art"><img src="/img/argos-robot.webp" width="1200" height="896" loading="lazy" alt="The LABINM robot in a blueberry row, with a camera at the end of its robotic arm pointed at the bushes"></div>
+            <figcaption class="caption-5 mono">The LABINM robot that recorded the blueberry clips, with the camera at the end of its arm.</figcaption>
+          </figure>
           <figure>
             <div class="art"><img src="/img/paper-detection.webp" width="1200" height="533" loading="lazy" alt="A blueberry bush recorded by the robot, before detection and with a red box on each detected blueberry"></div>
             <figcaption class="caption-5 mono">Detection on a frame recorded by the robot. (a) Input to the detector. (b) Boxes from a trained YOLO model. Figure 3 of the paper.</figcaption>
