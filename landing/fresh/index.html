@@ -261,7 +261,7 @@
     .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 28px; max-width: 32em; }
   }
   @media (max-width: 1180px) {
-    .cbody { display: block; }
+    .cbody { display: block; max-width: var(--measure); margin-inline: auto; }
     .chead { margin-bottom: 8px; }
     .repo, .role { display: flex; flex-direction: column; padding: 16px 0 28px; }
     .role > .meta { order: 0; margin: 6px 0 0; }
@@ -293,7 +293,7 @@
     .pubs > li { row-gap: 6px; }
     .portrait { max-width: 200px; }
     .chapter { padding-top: 48px; }
-    .cbody { display: block; }
+    .cbody { display: block; max-width: var(--measure); margin-inline: auto; }
     .tagline { display: block; }
     .repo, .role { display: flex; flex-direction: column; padding: 16px 0 28px; }
     .role > .meta { order: 0; margin: 6px 0 0; }
