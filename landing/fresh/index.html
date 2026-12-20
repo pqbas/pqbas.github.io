@@ -217,6 +217,7 @@
   /* publications */
   .cbody > .subhead, .cbody > .pubs { grid-column: 2 / -1; }
   .subhead { margin-bottom: 8px; color: var(--soft); display: flex; justify-content: space-between; gap: 16px; }
+  .subhead > a:only-child { margin-left: auto; }
   .pubs { list-style: none; padding: 0; counter-reset: p; }
   .pubs > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 14px 0; align-items: baseline; counter-increment: p; position: relative; }
   .pubs > li::before { content: "P" counter(p); font-family: var(--mono); font-size: var(--t-s); color: var(--faint); position: absolute; right: calc(100% + 16px); top: 18px; }
@@ -387,8 +388,8 @@
       <p class="body-3">Commercial labeling platforms split their features across paid plans that small teams, such as research labs, often cannot afford. Aquarela is a free, open source alternative for computer vision. It runs on your machine, so your images never leave it. You label with boxes, polygons or one class per image, and export the dataset in YOLO or COCO format, ready to train a model.</p>
       </div>
       <div class="media">
-      <figure class="shot"><img src="/img/aquarela.webp" width="1200" height="373" loading="lazy" alt="Aquarela project grid with blueberry images labeled by ripeness, some done and some still to do"></figure>
-      <p class="cap caption-5 mono">A blueberry dataset labeled by ripeness in Aquarela.</p>
+      <figure><video src="/img/aquarela.mp4" poster="/img/aquarela.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Aquarela demo"></video></figure>
+      <p class="cap caption-5 mono">Labeling blueberries by ripeness in Aquarela, then back to the project grid.</p>
       </div>
     </article>
 
@@ -469,7 +470,7 @@
   <section class="chapter" id="publications">
     <div class="cbody">
     <div class="chead"><span class="num caption-3 mono">Publications</span></div>
-    <div class="subhead caption-2 mono"><span>6 papers, 2022 – 2026</span><a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a></div>
+    <div class="subhead caption-2 mono"><a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a></div>
     <ol class="pubs body-3">
       <li class="lead" id="pub-agri"><span class="t"><a href="https://www.mdpi.com/2624-7402/8/12/544">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a><span class="by caption-5 mono">P. Cubas, S. Prado</span></span><span class="v caption-5 mono">AgriEngineering 8(12), 544, 2026</span>
         <div class="pubfig">
