@@ -22,12 +22,6 @@
     setTimeout(function () { b.classList.add('on'); }, 250 + i * 380);
   });
 
-  var robotSlot = document.querySelector('.robot-slot');
-  if (robotSlot) {
-    var img = robotSlot.querySelector('img');
-    img.onload = function () { robotSlot.hidden = false; };
-    img.src = img.getAttribute('data-src');
-  }
 })();
 
 (function () {
@@ -43,4 +37,24 @@
     });
     link.addEventListener('mouseleave', function () { video.pause(); });
   });
+})();
+
+(function () {
+  function set(btn, open) {
+    var box = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!box) return;
+    box.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Show less' : 'Show more';
+  }
+  var toggles = document.querySelectorAll('.xp-toggle');
+  toggles.forEach(function (btn) {
+    btn.addEventListener('click', function () { set(btn, btn.getAttribute('aria-expanded') !== 'true'); });
+  });
+  var hash = location.hash.replace('#', '');
+  if (hash.indexOf('role-') === 0) {
+    var row = document.getElementById(hash);
+    var btn = row && row.querySelector('.xp-toggle');
+    if (btn) set(btn, true);
+  }
 })();

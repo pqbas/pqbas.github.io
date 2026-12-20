@@ -45,7 +45,7 @@
   <canvas class="hero-bg" data-art="klein" data-seed="7" data-cx="0.9" data-cy="0.5" data-r="0.62" data-cx-m="0.78" data-cy-m="0.74" data-r-m="0.22" aria-hidden="true"></canvas>
   <section class="wrap hero">
     <div>
-      <h1>Taking AI from <a class="det" href="/papers/">research</a><br>to <a class="det" href="/experience/">production</a>.</h1>
+      <h1>Taking AI from <a class="det" href="/papers/">research</a><br>to <a class="det" href="#experience">production</a>.</h1>
       <p class="sub">I’m Percy Cubas, AI Engineer at Indra in Peru. I build computer vision that runs on edge devices, and LLM agents and RAG systems that run on AWS.</p>
       <div class="cta">
         <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
@@ -106,43 +106,90 @@
   </section>
 
   <section class="wrap sec" id="experience">
-    <div class="sec-head"><span class="chip">Experience</span><a class="more" href="/experience/">Full experience</a></div>
+    <div class="sec-head"><span class="chip">Experience</span></div>
     <p class="sec-lede">Now AI Engineer at Indra, where I build agents and RAG systems on serverless AWS.</p>
     <div class="builds">
-      <article class="build">
-        <a class="thumb thumb-logo" href="/experience/#role-indra" tabindex="-1" aria-hidden="true"><img src="/img/logos/indra.svg" width="149" height="32" loading="lazy" alt=""></a>
+      <article class="build xp-row" id="role-indra">
+        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/indra.svg" width="149" height="32" loading="lazy" alt=""></div>
         <div class="build-body">
-          <h3><a href="/experience/#role-indra">AI Engineer</a></h3>
+          <h3>AI Engineer</h3>
           <p class="stack mono">Indra · Oct 2025 – now · remote</p>
           <p>I build agents and RAG systems on serverless AWS. One of them is an MCP service for banking knowledge that costs about <span class="fig">99%</span> less than a vector database RAG on an always‑on instance, with <span class="fig">4 ms</span> median latency.</p>
-          <div class="go"><a class="btn btn-fill" href="/experience/#role-indra">Details</a></div>
+          <div class="xp-more" id="more-indra">
+            <div class="xp-more-in">
+              <ul class="xp-list">
+                <li>Designed and built Ragia, an agentic RAG platform for document Q&amp;A, reaching 93% answer relevancy and 87% context recall.</li>
+                <li>Built a serverless MCP service for banking knowledge (BIAN v14) at ~99% lower cost than a vector-database RAG on an always-on instance, with 4 ms median latency and zero idle cost.</li>
+                <li>Built a document defect detector for Scania, trained with SageMaker Pipelines and served on SageMaker Serverless, with 81% accuracy and under 1 s latency on CPU.</li>
+                <li>Cut AI calls by 94% and cost by 85% in an internal CV screening platform through incremental scoring and removing redundant pipeline steps.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-indra">Show more</button></div>
         </div>
       </article>
-      <article class="build">
-        <a class="thumb thumb-logo" href="/experience/#role-yavendio" tabindex="-1" aria-hidden="true"><img src="/img/logos/yavendio.png" width="525" height="120" loading="lazy" alt=""></a>
+      <article class="build xp-row" id="role-yavendio">
+        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/yavendio.png" width="525" height="120" loading="lazy" alt=""></div>
         <div class="build-body">
-          <h3><a href="/experience/#role-yavendio">AI Implementation Engineer</a></h3>
+          <h3>AI Implementation Engineer</h3>
           <p class="stack mono">YaVendió · Dec 2024 – Sep 2025 · remote</p>
           <p>I built LLM sales agents for companies across Latin America with OpenAI, Claude, Gemini and LangGraph. I also built an MCP server that lets coding agents such as Cursor and Claude Code run internal processes.</p>
-          <div class="go"><a class="btn btn-fill" href="/experience/#role-yavendio">Details</a></div>
+          <div class="xp-more" id="more-yavendio">
+            <div class="xp-more-in">
+              <ul class="xp-list">
+                <li>Built 30+ LLM sales agents for companies across Latin America, running on real customer conversations with OpenAI, Claude, Gemini and LangGraph.</li>
+                <li>Monitored agent quality in production with LangSmith tracing.</li>
+                <li>Built an MCP server that lets coding agents (Cursor, Claude Code) run internal processes such as prompt management, data cleanup and catalog extraction.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-yavendio">Show more</button></div>
         </div>
       </article>
-      <article class="build">
-        <a class="thumb" href="/experience/#role-upao" tabindex="-1" aria-hidden="true"><img src="/img/blueberries.jpg" width="622" height="493" loading="lazy" alt=""></a>
+      <article class="build xp-row" id="role-upao">
+        <div class="thumb" aria-hidden="true"><img src="/img/blueberries.jpg" width="622" height="493" loading="lazy" alt=""></div>
         <div class="build-body">
-          <h3><a href="/experience/#role-upao">Computer Vision Engineer and Research Assistant</a></h3>
+          <h3>Computer Vision Engineer and Research Assistant</h3>
           <p class="stack mono">LABINM, UPAO · Aug 2024 – Aug 2025 · Jul 2020 – Feb 2024</p>
           <p>As a computer vision engineer I automated model selection with parallel cloud training of <span class="fig">40</span> models, cutting it from days to about <span class="fig">3 h</span>. Before that, as a research assistant, I classified blueberries into five ripeness stages with <span class="fig">93.7%</span> accuracy from only <span class="fig">900</span> images.</p>
-          <div class="go"><a class="btn btn-fill" href="/experience/#role-upao">Details</a></div>
+          <div class="xp-more" id="more-upao">
+            <div class="xp-more-in">
+              <p class="xp-sub"><span>Computer Vision Engineer (contract)</span><span class="mono">Aug 2024 – Aug 2025</span></p>
+              <ul class="xp-list">
+                <li>Deployed computer vision systems on 3 field robots in Danper’s fields (one of Peru’s largest agro-exporters).</li>
+                <li>Optimized YOLO with TensorRT FP16 for real-time detection, reducing latency on the edge (Jetson Xavier) from 50 ms to 20 ms (2.5x faster, 48 FPS).</li>
+                <li>Automated the model selection pipeline for object detection through parallel cloud training of 40 models, cutting selection time from days to ~3 h.</li>
+                <li>Implemented an edge platform to perform field operations (crop counting, live video streaming, session recording), reducing operation time by 90%.</li>
+              </ul>
+              <p class="xp-sub"><span>Research Assistant</span><span class="mono">Jul 2020 – Feb 2024</span></p>
+              <ul class="xp-list">
+                <li>Advisor: Dr. Sixto Prado.</li>
+                <li>Classified blueberries into five ripeness stages with 93.7% accuracy from a dataset of only 900 images, combining YOLOv8 and DINOv2 (IROS 2023 workshop).</li>
+                <li>Automated artichoke seedling grading with 85.19% accuracy, comparing Mask R-CNN and YOLOv8 on depth-camera images (IEEE INTERCON 2023).</li>
+                <li>Reached 90.74% accuracy classifying blueberry ripeness with Mask R-CNN and a custom CNN, in a study cited 9 times (IEEE ANDESCON 2022).</li>
+                <li>Deployed an IIoT web platform to monitor an artichoke transplanting robot remotely (IEEE ANDESCON 2022).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-upao">Show more</button></div>
         </div>
       </article>
-      <article class="build">
-        <a class="thumb thumb-logo" href="/experience/#role-idego" tabindex="-1" aria-hidden="true"><img src="/img/logos/idego.png" width="760" height="207" loading="lazy" alt=""></a>
+      <article class="build xp-row" id="role-idego">
+        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/idego.png" width="760" height="207" loading="lazy" alt=""></div>
         <div class="build-body">
-          <h3><a href="/experience/#role-idego">Software Engineer</a></h3>
+          <h3>Software Engineer</h3>
           <p class="stack mono">IDEGO STANDARD · Mar 2024 – Dec 2024 · remote</p>
           <p>I led the team building Maersk Peru’s financial back office and automated a bank‑transfer validation that was done by hand. I also built Django microservices for orders, incidents and documents, integrated with Azure.</p>
-          <div class="go"><a class="btn btn-fill" href="/experience/#role-idego">Details</a></div>
+          <div class="xp-more" id="more-idego">
+            <div class="xp-more-in">
+              <ul class="xp-list">
+                <li>Led 3 developers building Maersk Peru’s financial back office, automating bank-transfer validation that was previously manual.</li>
+                <li>Built Django microservices for orders, incidents and documents, integrated with Azure.</li>
+                <li>Refactored a critical customs-order service, removing duplicated code and preventing duplicate submissions.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="go"><button class="btn btn-fill xp-toggle" type="button" aria-expanded="false" aria-controls="more-idego">Show more</button></div>
         </div>
       </article>
     </div>
