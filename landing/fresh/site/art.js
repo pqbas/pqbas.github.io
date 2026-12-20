@@ -2,7 +2,8 @@
   'use strict';
 
   var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var TAU = Math.PI * 2;
+  var mobileMq = window.matchMedia('(max-width: 700px)');
+  var TAU = Math.PI * 2;
 
   function rng(seed) {
     var s = seed >>> 0;
@@ -14,11 +15,18 @@
     };
   }
 
-  function lineStyle() {
+  function number(el, name, fallback) {
+    var mobileValue = mobileMq.matches ? el.getAttribute('data-' + name + '-m') : null;
+    var value = parseFloat(mobileValue != null ? mobileValue : el.getAttribute('data-' + name));
+    return isNaN(value) ? fallback : value;
+  }
+
+  function lineStyle(el) {
     var cs = getComputedStyle(document.documentElement);
     var dark = document.documentElement.getAttribute('data-theme') !== 'paper';
-    var color = cs.getPropertyValue('--ink').trim() || '#111';
-    return { color: color, alpha: dark ? 1.5 : 1.2 };
+    var onBand = el.getAttribute('data-ink') === 'band';
+    var color = cs.getPropertyValue(onBand ? '--band-ink' : '--ink').trim() || '#111';
+    return { color: color, alpha: onBand ? 1.25 : dark ? 1.4 : 1.15 };
   }
 
   function projectPoint(x, y, z, yaw, pitch) {
@@ -30,8 +38,8 @@
   }
 
   function kleinFrame(c, W, H, t, ink, item) {
-    var U = 240, V = 90, a = 2.2;
-    var cx = W * 0.5, cy = H * 0.5, s = Math.min(W * 0.95, H * 0.45);
+    var U = mobileMq.matches ? 140 : 240, V = mobileMq.matches ? 64 : 90, a = 2.2;
+    var cx = W * number(item.cv, 'cx', 0.6), cy = H * number(item.cv, 'cy', 0.5), s = H * number(item.cv, 'r', 0.45);
     var yaw = (item.seed % 13) * 0.4 + t * 0.06, pitch = 0.9 + 0.18 * Math.sin(t * 0.11);
     c.strokeStyle = ink.color; c.lineWidth = 0.5;
     for (var i = 0; i < U; i++) {
@@ -81,7 +89,7 @@
     var c = item.cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.lineCap = 'round'; c.lineJoin = 'round';
-    var ink = lineStyle(), render = renderers[item.name], begin = performance.now() - (item.elapsed || 0), last = 0;
+    var ink = lineStyle(item.cv), render = renderers[item.name], begin = performance.now() - (item.elapsed || 0), last = 0;
     item.still = reduceMq.matches;
     cancelAnimationFrame(item.raf);
     item.running = true;

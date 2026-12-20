@@ -365,14 +365,3 @@ html[data-theme="dark"] .build { border-color: #33302b; }
   }
   .contact-bg { display: none; }
 }
-:root { --wide: 880px; }
-.gutter-art {
-  display: none; position: fixed; top: 0; height: 100vh; z-index: -1; pointer-events: none;
-  width: calc((100vw - var(--wide)) / 2 - 40px);
-  -webkit-mask-image: radial-gradient(ellipse 50% 46% at 50% 50%, #000 45%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 46% at 50% 50%, #000 45%, transparent 100%);
-}
-.gutter-left { left: 0; }
-.gutter-right { right: 0; }
-@media (min-width: 1320px) { .gutter-art { display: block; } }
-.contact { position: relative; z-index: 0; }
