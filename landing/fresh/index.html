@@ -366,7 +366,7 @@
     <article class="repo reveal" id="argos">
       <div class="text">
       <h3 class="heading-4"><a href="https://github.com/pqbas/argos">Argos<span class="arr">↗</span></a></h3>
-      <p class="body-3">Argos counts blueberries in real time from a robot driving along the rows. I built it at LABINM, from the detection and tracking models to the edge deployment and the web app operators use in the field. It ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields.</p>
+      <p class="body-3">Farms estimate their harvest by counting fruit by hand, row by row. Argos counts blueberries in real time from a robot driving along the rows, and it ran on <span class="fig">3</span> robots in Danper’s commercial blueberry fields. I built it at LABINM, from the detection and tracking models to the edge deployment and the web app. Field operators run the whole vision system from that web app, without dealing with Linux commands, computer vision algorithms or deep learning models.</p>
       <ul class="body-3">
         <li>YOLO with BoT‑SORT tracking, exported to TensorRT FP16 on a Jetson Xavier.</li>
         <li>Inference dropped from <span class="fig">50 ms</span> to <span class="fig">20 ms</span> per frame, so the robot counts at <span class="fig">48 FPS</span>.</li>
@@ -384,7 +384,7 @@
     <article class="repo reveal" id="aquarela">
       <div class="text">
       <h3 class="heading-4"><a href="https://github.com/pqbas/aquarela">Aquarela<span class="arr">↗</span></a></h3>
-      <p class="body-3">Open source image labeling tool for computer vision. It runs on your machine, so your images never leave it. You label with boxes, polygons or one class per image, and export the dataset in YOLO or COCO format to train a model.</p>
+      <p class="body-3">Commercial labeling platforms split their features across paid plans that small teams, such as research labs, often cannot afford. Aquarela is a free, open source alternative for computer vision. It runs on your machine, so your images never leave it. You label with boxes, polygons or one class per image, and export the dataset in YOLO or COCO format, ready to train a model.</p>
       </div>
       <div class="media">
       <figure class="shot"><img src="/img/aquarela.webp" width="1200" height="373" loading="lazy" alt="Aquarela project grid with blueberry images labeled by ripeness, some done and some still to do"></figure>
@@ -395,7 +395,7 @@
     <article class="repo reveal" id="bankai">
       <div class="text">
       <h3 class="heading-4"><a href="https://github.com/pqbas/bankai">Bankai<span class="arr">↗</span></a></h3>
-      <p class="body-3">Bank assistant powered by AI for card support. Customers check their cards, block them and report unknown charges from a chat. Each use case is deterministic code. The agent tells the UI which component to show, and only the customer’s click confirms an action.</p>
+      <p class="body-3">Banks hesitate to let an AI act on customer cards, because one wrong answer can block a card or expose data. Bankai handles card support in a chat while every action stays under the bank’s control. Customers check their cards, block them and report unknown charges. Each use case is deterministic code and the LLM never sees bank data. The agent tells the UI which component to show, and only the customer’s click confirms a sensitive action.</p>
       </div>
       <div class="media"><figure><video src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Bankai demo"></video></figure></div>
     </article>
@@ -414,7 +414,7 @@
       <ul class="body-3">
         <li>Built an agentic platform on serverless AWS (Lambda, Step Functions, CDK) that lets users query their documents, combining semantic search and spreadsheet queries.</li>
         <li>Built a RAG system for documents with structured and unstructured information, evaluated on a <span class="fig">124</span> question benchmark with <span class="fig">93%</span> answer relevancy and <span class="fig">87%</span> context recall.</li>
-        <li>Built an object detection service on AWS Lambda that finds defects in documents with <span class="fig">81%</span> accuracy.</li>
+        <li>Built a document defect detector for Scania, trained with SageMaker Pipelines and served on SageMaker Serverless, with <span class="fig">81%</span> accuracy and under <span class="fig">1 s</span> latency on CPU.</li>
       </ul>
     </div>
 
@@ -430,8 +430,8 @@
     </div>
 
     <div class="role reveal" id="role-upao">
-      <h3 class="heading-4">Computer Vision Engineer</h3>
-      <div class="meta caption-5 mono">LABINM · Aug 2024 – Aug 2025</div>
+      <h3 class="heading-4">Computer Vision Engineer (contract)</h3>
+      <div class="meta caption-5 mono">LABINM, UPAO · Aug 2024 – Aug 2025</div>
       <aside class="side title-2"><p>Deployed computer vision on field robots for one of Peru’s largest agro exporters.</p></aside>
       <ul class="body-3">
         <li>Built <a href="#argos">Argos</a>, a real time blueberry counting system, and deployed it on <span class="fig">3</span> robots in Danper’s commercial blueberry fields, running on the edge (Jetson Xavier).</li>
@@ -462,11 +462,11 @@
     </div>
 
     <div class="role reveal" id="role-labinm">
-      <h3 class="heading-4">Research intern</h3>
-      <div class="meta caption-5 mono">LABINM · 2022 – 2024</div>
-      <aside class="side title-2"><p>Published computer vision research for agriculture at international IEEE conferences.</p></aside>
+      <h3 class="heading-4">Research Assistant</h3>
+      <div class="meta caption-5 mono">LABINM, UPAO · Jul 2020 – Feb 2024 · advisor Dr. Sixto Prado</div>
+      <aside class="side title-2"><p>Published computer vision research for agriculture at international conferences.</p></aside>
       <ul class="body-3">
-        <li>Published <span class="fig">5</span> peer reviewed papers on blueberry ripeness and artichoke seedlings, at IEEE ANDESCON, IEEE INTERCON and an IEEE/RSJ IROS workshop.</li>
+        <li>Published <span class="fig">5</span> peer reviewed papers on blueberry ripeness, artichoke seedlings and PPG signals, at IEEE ANDESCON, IEEE INTERCON and BTSym, plus a poster at an IROS workshop.</li>
         <li>Trained YOLO, Mask R‑CNN and U‑Net models, and built a classification pipeline with DINOv2.</li>
       </ul>
       <figure class="papers"><img src="/img/papers.png" alt="Three of the published IEEE papers on blueberry ripeness" loading="lazy" width="1330" height="974"></figure>
@@ -494,12 +494,13 @@
           </figure>
         </div>
       </li>
-      <li><span class="t">Deep Learning Approach for Accurate Pre‑Harvest Blueberry Ripeness Classification</span><span class="v caption-5 mono">Workshop at IEEE/RSJ IROS, 2023</span></li>
-      <li><span class="t">Artificial Vision Strategy for Ripeness Assessment of Blueberries</span><span class="v caption-5 mono">IEEE INTERCON, 2023</span></li>
-      <li><span class="t">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</span><span class="v caption-5 mono">IEEE INTERCON, 2023</span></li>
+      <li><span class="t"><a href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Artificial Vision Strategy for Ripeness Assessment of Blueberries on Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></span><span class="v caption-5 mono">IEEE INTERCON, 2023</span></li>
+      <li><span class="t"><a href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</a></span><span class="v caption-5 mono">IEEE INTERCON, 2023</span></li>
+      <li><span class="t"><a href="https://doi.org/10.1007/978-3-031-66961-3_19">Design of a PPG Signal Acquisition Platform Robust to Ambient Light</a></span><span class="v caption-5 mono">BTSym, 2023</span></li>
       <li><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Detection and Classification of Ventura‑Blueberries in Five Levels of Ripeness</a></span><span class="v caption-5 mono">IEEE ANDESCON, 2022</span></li>
       <li><span class="t"><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></span><span class="v caption-5 mono">IEEE ANDESCON, 2022</span></li>
     </ol>
+    <p class="subhead caption-2 mono"><span>Also presented the poster “Deep Learning Approach for Accurate Pre‑Harvest Blueberry Ripeness Classification” at the Workshop on Robotics in Agriculture, IROS 2023.</span></p>
     </div>
   </section>
 </main>
@@ -522,9 +523,9 @@
           <caption>Record</caption>
           <tr><td>Oct 2025 – now</td><td>AI Engineer, Indra</td><td>remote</td></tr>
           <tr><td>Dec 2024 – Sep 2025</td><td>AI Implementation Engineer, YaVendió</td><td>remote</td></tr>
-          <tr><td>Aug 2024 – Aug 2025</td><td>Computer Vision Engineer, LABINM, UPAO</td><td>freelance</td></tr>
+          <tr><td>Aug 2024 – Aug 2025</td><td>Computer Vision Engineer, LABINM, UPAO</td><td>contract</td></tr>
           <tr><td>Mar 2024 – Dec 2024</td><td>Software Engineer, IDEGO STANDARD</td><td>remote</td></tr>
-          <tr><td>2022 – 2024</td><td>Research intern, LABINM, UPAO</td><td>research</td></tr>
+          <tr><td>Jul 2020 – Feb 2024</td><td>Research Assistant, LABINM, UPAO</td><td>research</td></tr>
         </table>
       </div>
 
