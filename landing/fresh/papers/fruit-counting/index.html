@@ -40,12 +40,15 @@
         <a class="btn back-top" href="/#papers" data-back>← Back</a>
         <p class="facts mono post-meta"><span>Paper</span><span>AgriEngineering 2026</span><span>1 min read</span><a class="ext" href="https://doi.org/10.3390/agriengineering8120544">DOI</a></p>
         <h1>A Detection and Tracking Pipeline for Fruit Counting</h1>
-        <p class="lede">Benchmarking modern YOLO family models on pre‑harvest blueberries. P. Cubas and S. Prado, AgriEngineering 8(12), 544.</p>
+        <p class="lede">Benchmarking modern YOLO family models on pre‑harvest blueberries, by P. Cubas and S. Prado in AgriEngineering 8(12), 544.</p>
       </div>
     </div>
     <div class="col prose">
-      <p>Farms estimate their harvest by counting fruit, and a robot that records the rows can do that count from video. This paper asks which detector and tracker to use for it.</p>
-      <p>The paper benchmarks <span class="fig">20</span> YOLO detectors, from YOLOv8 to YOLO26, with a BoT‑SORT tracker on five blueberry clips recorded by the LABINM robot. A higher mAP on still images did not predict a better count on video, with a rank correlation of <span class="fig">+0.04</span>. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
+      <p>Farms estimate their harvest by counting fruit, and a robot that records the rows can do that count from video.</p>
+      <p>This paper asks which detector and tracker to use for it.</p>
+      <p>The paper benchmarks <span class="fig">20</span> YOLO detectors, from YOLOv8 to YOLO26, with a BoT‑SORT tracker on five blueberry clips recorded by the LABINM robot.</p>
+      <p>A higher mAP on still images did not predict a better count on video, with a rank correlation of <span class="fig">+0.04</span>.</p>
+      <p>Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
       <div class="pubfig">
         <figure>
         <div class="plate-art"><img src="/img/argos-robot.webp" width="1200" height="896" loading="lazy" alt="The LABINM robot in a blueberry row, with a camera at the end of its robotic arm pointed at the bushes"></div>
@@ -53,11 +56,11 @@
         </figure>
         <figure>
         <div class="plate-art"><img src="/img/paper-detection.webp" width="1200" height="533" loading="lazy" alt="A blueberry bush recorded by the robot, before detection and with a red box on each detected blueberry"></div>
-        <figcaption class="mono">Detection on a frame recorded by the robot. (a) Input to the detector. (b) Boxes from a trained YOLO model. Figure 3 of the paper.</figcaption>
+        <figcaption class="mono">Detection on a frame recorded by the robot, with (a) the input to the detector and (b) the boxes from a trained YOLO model, from Figure 3 of the paper.</figcaption>
         </figure>
         <figure>
-        <div class="plate-art"><img src="/img/paper-mape.webp" width="1400" height="531" loading="lazy" alt="Counting MAPE with 95% intervals for the 20 detectors under the line crossing and tiled crossing strategies. YOLOv8m has the lowest error, 5.7% with line crossing."></div>
-        <figcaption class="mono">Counting error of the 20 detectors on video, with 95% intervals. YOLOv8m counts best, at 5.7% MAPE. Figure 8 of the paper.</figcaption>
+        <div class="plate-art"><img src="/img/paper-mape.webp" width="1400" height="531" loading="lazy" alt="Counting MAPE with 95% intervals for the 20 detectors under the line crossing and tiled crossing strategies, where YOLOv8m has the lowest error, 5.7% with line crossing."></div>
+        <figcaption class="mono">Counting error of the 20 detectors on video with 95% intervals, where YOLOv8m counts best at 5.7% MAPE (Figure 8 of the paper).</figcaption>
         </figure>
       </div>
       <p>The same detection and tracking setup runs in <a href="/projects/argos/">Argos</a>, the counting system I deployed on the robots.</p>

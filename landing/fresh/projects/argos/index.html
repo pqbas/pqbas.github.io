@@ -44,20 +44,32 @@
       </div>
     </div>
     <div class="col prose">
-      <p>Farms estimate their harvest by counting fruit by hand, row by row. At LABINM we had a mobile robot that drives along the blueberry rows at Danper, one of Peru’s largest agro-exporters, and the question was simple. Could the robot do the counting itself while it moved?</p>
-      <p>Argos is my answer. It counts blueberries in real time from the robot’s camera, and it ran on <span class="fig">3</span> robots in Danper’s commercial fields. I built it end to end, from the detection and tracking models to the edge deployment and the web app the operators use.</p>
+      <p>Farms estimate their harvest by counting fruit by hand, row by row.</p>
+      <p>At LABINM we had a mobile robot that drives along the blueberry rows at Danper, one of Peru’s largest agro-exporters, and the question was simple.</p>
+      <p>Could the robot do the counting itself while it moved?</p>
+      <p>Argos is my answer.</p>
+      <p>It counts blueberries in real time from the robot’s camera, and it ran on <span class="fig">3</span> robots in Danper’s commercial fields.</p>
+      <p>I built it end to end, from the detection and tracking models to the edge deployment and the web app the operators use.</p>
       <h2>Why I built it</h2>
-      <p>The robot belongs to a PROCIENCIA project (PE501086701-2024) that develops a reconfigurable farm robot for La Libertad. My thesis was on deep learning blueberry detection for that robot, so I already had a model that worked on recorded clips. The hard part was everything around it.</p>
-      <p>The people who drive the robot in the field are farm operators. They should be able to start a count from a phone, without Linux commands, computer vision algorithms or deep learning models. So Argos had to work out of the box as an operational layer on top of the model.</p>
+      <p>The robot belongs to a PROCIENCIA project (PE501086701-2024) that develops a reconfigurable farm robot for La Libertad.</p>
+      <p>My thesis was on deep learning blueberry detection for that robot, so I already had a model that worked on recorded clips.</p>
+      <p>The hard part was everything around it.</p>
+      <p>The people who drive the robot in the field are farm operators.</p>
+      <p>They should be able to start a count from a phone, without Linux commands, computer vision algorithms or deep learning models.</p>
+      <p>So Argos had to work out of the box as an operational layer on top of the model.</p>
       <h2>How it works</h2>
-      <p>Argos runs on an NVIDIA Jetson Xavier on the robot, with a ZED 2i stereo camera. A FastAPI backend coordinates four workers that talk over Unix sockets:</p>
+      <p>Argos runs on an NVIDIA Jetson Xavier on the robot, with a ZED 2i stereo camera.</p>
+      <p>A FastAPI backend coordinates four workers that talk over Unix sockets:</p>
       <ul>
         <li>The camera worker captures frames from USB or RTSP and hands them to the other workers.</li>
         <li>The inference worker runs YOLO with BoT‑SORT tracking, so each berry keeps one ID and is counted once when it crosses a line.</li>
         <li>The recording worker encodes H.264 video with the Jetson’s hardware encoder.</li>
         <li>The conversion worker builds TensorRT engines from the model weights uploaded to the server.</li>
       </ul>
-      <p>Capture runs in its own process, so a camera failure doesn’t take the backend down with it. Operators open the web app from any device on the robot’s WiFi. They pick what to count, watch live video over WebRTC, start a counting session and record it. Each session’s results are saved with the row they belong to.</p>
+      <p>Capture runs in its own process, so a camera failure doesn’t take the backend down with it.</p>
+      <p>Operators open the web app from any device on the robot’s WiFi.</p>
+      <p>They pick what to count, watch live video over WebRTC, start a counting session and record it.</p>
+      <p>Each session’s results are saved with the row they belong to.</p>
       <div class="media">
         <figure class="shot"><img src="/img/deteccion.webp" width="800" height="450" loading="lazy" alt="Blueberry plants in a field, each berry boxed in green, blue or pink by ripeness"></figure>
         <p class="cap mono">Blueberry detection by ripeness, in the field.</p>
@@ -70,8 +82,12 @@
         <li><strong>Model selection in the cloud:</strong> picking a detector meant comparing many candidates, so I automated parallel cloud training of <span class="fig">40</span> models and cut selection from days to about <span class="fig">3 h</span>.</li>
       </ul>
       <h2>What came out of it</h2>
-      <p>Argos ran on <span class="fig">3</span> robots in Danper’s blueberry fields. The edge platform for counting, live video and session recording cut field operation time by <span class="fig">90%</span>. The live stream holds 1080p at 25 fps on the Jetson.</p>
-      <p>The detection and tracking work also became a paper in <a href="/papers/fruit-counting/">AgriEngineering (2026)</a>. It benchmarks <span class="fig">20</span> YOLO detectors with BoT‑SORT on clips recorded by the robot. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
+      <p>Argos ran on <span class="fig">3</span> robots in Danper’s blueberry fields.</p>
+      <p>The edge platform for counting, live video and session recording cut field operation time by <span class="fig">90%</span>.</p>
+      <p>The live stream holds 1080p at 25 fps on the Jetson.</p>
+      <p>The detection and tracking work also became a paper in <a href="/papers/fruit-counting/">AgriEngineering (2026)</a>.</p>
+      <p>It benchmarks <span class="fig">20</span> YOLO detectors with BoT‑SORT on clips recorded by the robot.</p>
+      <p>Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
       <h2>What’s next</h2>
       <p>The open items in the repo are about making field setup more reliable:</p>
       <ul>
