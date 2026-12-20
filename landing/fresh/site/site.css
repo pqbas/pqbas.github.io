@@ -398,3 +398,9 @@ html[data-theme="dark"] .nav { background: color-mix(in srgb, #0d0c0b 86%, trans
   html { scroll-padding-top: 100px; }
   .nav { top: 0; width: 100%; margin: 0 0 10px; border-radius: 0; padding: 14px var(--gutter); }
 }
+html { scroll-padding-top: 76px; }
+.nav { padding-block: 15px; }
+@media (max-width: 640px) {
+  html { scroll-padding-top: 84px; }
+  .nav { padding-block: 10px; row-gap: 2px; }
+}
