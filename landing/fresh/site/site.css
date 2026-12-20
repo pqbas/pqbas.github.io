@@ -430,5 +430,5 @@ html[data-theme="paper"] .thumb-logo img { filter: brightness(0); opacity: .82; 
 .thumb-logo img.logo-upao { width: 30%; max-height: 40%; }
 .thumb-venue span { font-size: clamp(26px, 2.4vw, 32px); line-height: 1.1; }
 .thumb-venue small { display: block; margin-top: 8px; font-size: var(--t-s); letter-spacing: .02em; color: var(--faint); }
-.back-top { display: inline-block; margin-bottom: 26px; color: var(--soft); }
+.back-top { display: inline-block; margin-bottom: 14px; color: var(--soft); }
 .back-top:hover { color: var(--accent); }
