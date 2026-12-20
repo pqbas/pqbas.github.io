@@ -260,6 +260,19 @@
     .tagline, .contact .grid { grid-template-columns: var(--lab) minmax(0, 1fr); }
     .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 28px; max-width: 32em; }
   }
+  @media (max-width: 1180px) {
+    .cbody { display: block; }
+    .chead { margin-bottom: 8px; }
+    .repo, .role { display: flex; flex-direction: column; padding: 16px 0 28px; }
+    .role > .meta { order: 0; margin: 6px 0 0; }
+    .role > .side { order: -3; margin: 0 0 22px; }
+    .pubs > li { grid-template-columns: 40px minmax(0, 1fr); }
+    .pubs > li::before { position: static; }
+    .pubs .v { grid-column: 2; text-align: left; white-space: normal; }
+    .pubfig { grid-column: 2 / 3; }
+    .contact .grid { grid-template-columns: minmax(0, 1fr); }
+    .contact .chead { padding: 0 0 20px; }
+  }
   @media (max-width: 960px) {
     .hero { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
     .portrait { max-width: 240px; }
