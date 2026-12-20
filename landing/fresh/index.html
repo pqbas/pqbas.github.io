@@ -45,7 +45,7 @@
   <canvas class="hero-bg" data-art="klein" data-seed="7" data-cx="0.9" data-cy="0.5" data-r="0.62" data-cx-m="0.78" data-cy-m="0.74" data-r-m="0.22" aria-hidden="true"></canvas>
   <section class="wrap hero">
     <div>
-      <h1>Taking AI from <a class="det" href="/papers/">research</a><br>to <a class="det" href="#experience">production</a>.</h1>
+      <h1>Taking AI from <a class="det" href="#papers">research</a><br>to <a class="det" href="#experience">production</a>.</h1>
       <p class="sub">I’m Percy Cubas, AI Engineer at Indra in Peru. I build computer vision that runs on edge devices, and LLM agents and RAG systems that run on AWS.</p>
       <div class="cta">
         <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
@@ -196,15 +196,66 @@
   </section>
 
   <section class="wrap sec" id="papers">
-    <div class="sec-head"><span class="chip">Papers</span><a class="more" href="/papers/">All papers</a></div>
+    <div class="sec-head"><span class="chip">Papers</span><a class="more" href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar</a></div>
     <div class="builds">
       <article class="build">
-        <a class="thumb" href="/papers/#pub-agri" tabindex="-1" aria-hidden="true"><img src="/img/argos-robot-thumb.webp" width="640" height="478" loading="lazy" alt=""></a>
+        <a class="thumb" href="/papers/fruit-counting/" tabindex="-1" aria-hidden="true"><img src="/img/argos-robot-thumb.webp" width="640" height="478" loading="lazy" alt=""></a>
         <div class="build-body">
-          <h3><a href="https://www.mdpi.com/2624-7402/8/12/544">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></h3>
-          <p class="stack mono">P. Cubas, S. Prado · AgriEngineering 8(12), 544, 2026</p>
+          <h3><a href="/papers/fruit-counting/">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></h3>
+          <p class="stack mono">P. Cubas, S. Prado · AgriEngineering 8(12), 544 · 2026</p>
           <p>The paper benchmarks <span class="fig">20</span> YOLO detectors with a BoT‑SORT tracker on blueberry clips recorded by the LABINM robot. Tuning only the tracker cut the counting error of YOLO26m from <span class="fig">67.0%</span> to <span class="fig">7.1%</span> MAPE.</p>
-          <div class="go"><a class="btn btn-fill" href="/papers/#pub-agri">Figures and summary</a><a class="btn" href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a></div>
+          <div class="go"><a class="btn btn-fill" href="/papers/fruit-counting/">Read more</a><a class="btn" href="https://doi.org/10.3390/agriengineering8120544">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb thumb-page" href="https://doi.org/10.1109/INTERCON59652.2023.10326058" tabindex="-1" aria-hidden="true"><img src="/img/paper-intercon-ripeness.webp" width="480" height="608" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Artificial Vision Strategy for Ripeness Assessment of Blueberries on Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
+          <p class="stack mono">P. Cubas, R. Huaman, S. Prado · IEEE INTERCON · 2023</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb thumb-type thumb-venue" href="https://doi.org/10.1109/INTERCON59652.2023.10326060" tabindex="-1" aria-hidden="true"><span>IEEE INTERCON<small class="mono">2023</small></span></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</a></h3>
+          <p class="stack mono">P. Cubas, R. Huaman, E. Fiestas, S. Prado · IEEE INTERCON · 2023</p>
+          <p>Automated artichoke seedling grading with <span class="fig">85.19%</span> accuracy, comparing Mask R‑CNN and YOLOv8 on depth‑camera images.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb thumb-type thumb-venue" href="https://doi.org/10.1007/978-3-031-66961-3_19" tabindex="-1" aria-hidden="true"><span>BTSym<small class="mono">2023</small></span></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1007/978-3-031-66961-3_19">Design of a PPG Signal Acquisition Platform Robust to Ambient Light</a></h3>
+          <p class="stack mono">P. Cubas, S. Prado · BTSym · 2023</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1007/978-3-031-66961-3_19">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <span class="thumb thumb-page" aria-hidden="true"><img src="/img/poster-iros.webp" width="480" height="608" loading="lazy" alt=""></span>
+        <div class="build-body">
+          <h3>Deep Learning Approach for Accurate Pre‑Harvest Blueberry Ripeness Classification</h3>
+          <p class="stack mono">P. Cubas*, R. Huaman*, S. Prado · Poster, Workshop on Robotics in Agriculture at IROS · 2023 · *Equal contribution</p>
+          <p>Classified blueberries into five ripeness stages with <span class="fig">93.7%</span> accuracy from a dataset of only <span class="fig">900</span> images, combining YOLOv8 and DINOv2.</p>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb thumb-page" href="https://doi.org/10.1109/ANDESCON56260.2022.9989578" tabindex="-1" aria-hidden="true"><img src="/img/paper-andescon-ventura.webp" width="480" height="608" loading="lazy" alt=""></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Detection and Classification of Ventura Blueberries in Five Levels of Ripeness from Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
+          <p class="stack mono">P. Cubas, E. Fiestas, S. Prado · IEEE ANDESCON · 2022</p>
+          <p>Reached <span class="fig">90.74%</span> accuracy classifying blueberry ripeness with Mask R‑CNN and a custom CNN, in a study cited <span class="fig">9</span> times.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Paper ↗</a></div>
+        </div>
+      </article>
+      <article class="build">
+        <a class="thumb thumb-type thumb-venue" href="https://doi.org/10.1109/ANDESCON56260.2022.9989611" tabindex="-1" aria-hidden="true"><span>IEEE ANDESCON<small class="mono">2022</small></span></a>
+        <div class="build-body">
+          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></h3>
+          <p class="stack mono">P. Cubas, J. Alva, S. Prado · IEEE ANDESCON · 2022</p>
+          <p>Deployed an IIoT web platform to monitor an artichoke transplanting robot remotely.</p>
+          <div class="go"><a class="btn" href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">Paper ↗</a></div>
         </div>
       </article>
     </div>
