@@ -195,7 +195,7 @@
   .role { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: 20px 0 32px; }
   .role > * { grid-column: 2; }
   .role > .meta { grid-column: 2; grid-row: auto; margin-top: 6px; }
-  .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 12px; max-width: 32em; }
+  .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 28px; max-width: 32em; }
   .side p { font-style: italic; font-size: var(--t-md); line-height: 1.4; color: var(--ink); }
   .role h3 { font-weight: 500; font-size: var(--t-lg); line-height: 1.15; letter-spacing: -0.01em; }
   .role .papers { margin-top: 24px; max-width: 640px; }
@@ -258,7 +258,7 @@
   @media (max-width: 1180px) {
     .cbody { grid-template-columns: var(--lab) minmax(0, 1fr); }
     .tagline, .contact .grid { grid-template-columns: var(--lab) minmax(0, 1fr); }
-    .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 16px; max-width: 32em; }
+    .role > .side { grid-column: 2; grid-row: auto; order: -1; margin: 0 0 28px; max-width: 32em; }
   }
   @media (max-width: 960px) {
     .hero { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
@@ -284,7 +284,7 @@
     .tagline { display: block; }
     .repo, .role { display: flex; flex-direction: column; padding: 16px 0 28px; }
     .role > .meta { order: 0; margin: 6px 0 0; }
-    .role > .side { order: -3; margin: 0 0 10px; }
+    .role > .side { order: -3; margin: 0 0 22px; }
     .tagline p { margin-left: 0; font-size: 24px; }
     .pubfig { grid-template-columns: minmax(0, 1fr); }
     .pubfig .art { padding: 6px; }
@@ -387,10 +387,6 @@
       <div class="media"><figure><video src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Bankai demo"></video></figure></div>
     </article>
     </div>
-  </section>
-
-  <section class="tagline" aria-label="Summary">
-    <p class="heading-2">From a labeled dataset to a robot counting fruit in the field, I build every step in between.</p>
   </section>
 
   <!-- EXPERIENCE -->
@@ -564,18 +560,6 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
     document.querySelectorAll('.reveal').forEach(function (el) { rev.observe(el); });
-
-    // Tagline: each word lights up as it crosses the trigger line.
-    var tag = document.querySelector('.tagline p');
-    tag.innerHTML = tag.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
-    var words = tag.querySelectorAll('.w');
-    if (reduce) { words.forEach(function (w) { w.classList.add('on'); }); }
-    else {
-      var wo = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); wo.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -40% 0px' });
-      words.forEach(function (w) { wo.observe(w); });
-    }
 
     // Current section in the nav.
     var navLinks = document.querySelectorAll('.nav .links a[href^="#"]');
