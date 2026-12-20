@@ -44,10 +44,13 @@
       </div>
     </div>
     <div class="col prose">
-      <p>Most of my research at LABINM depended on labeled field images. The ripeness classifier I presented at an IROS 2023 workshop, for example, learned from a dataset of only 900 blueberry images.</p>
-      <p>Aquarela is the labeling tool I wanted back then. It is free, open source under the MIT license, and it runs on your own machine, so your images never leave it.</p>
+      <p>Most of my research at LABINM depended on labeled field images.</p>
+      <p>The ripeness classifier I presented at an IROS 2023 workshop, for example, learned from a dataset of only 900 blueberry images.</p>
+      <p>Aquarela is the labeling tool I wanted back then.</p>
+      <p>It is free, open source under the MIT license, and it runs on your own machine, so your images never leave it.</p>
       <h2>Why I built it</h2>
-      <p>Commercial labeling platforms split their features across paid plans that small teams, such as research labs, often cannot afford. When I looked at the options, each one asked for a trade-off:</p>
+      <p>Commercial labeling platforms split their features across paid plans that small teams, such as research labs, often cannot afford.</p>
+      <p>When I looked at the options, each one asked for a trade-off:</p>
       <ul>
         <li>A hosted service means your images live in someone else’s cloud.</li>
         <li>A self-hosted tool often keeps roles and review behind a paid tier.</li>
@@ -55,8 +58,12 @@
       </ul>
       <p>I wanted one tool that a researcher can run alone on a laptop with no connection, and that a small lab can later share on one server, with no paid tier at all.</p>
       <h2>How it works</h2>
-      <p>You run one command, <code>aquarela</code>, and it opens at localhost:8080. You create a project by giving it a name, drop images or whole folders into it, and start labeling. Each project keeps its images in its own folder under <code>~/aquarela</code>, and the labels live in a local SQLite database.</p>
-      <p>The core is a Python server built with FastAPI. It serves the API and the web app, which is written in React with Vite and draws the canvas with Konva. The core only answers requests addressed to localhost.</p>
+      <p>You run one command, <code>aquarela</code>, and it opens at localhost:8080.</p>
+      <p>You create a project by giving it a name, drop images or whole folders into it, and start labeling.</p>
+      <p>Each project keeps its images in its own folder under <code>~/aquarela</code>, and the labels live in a local SQLite database.</p>
+      <p>The core is a Python server built with FastAPI.</p>
+      <p>It serves the API and the web app, which is written in React with Vite and draws the canvas with Konva.</p>
+      <p>The core only answers requests addressed to localhost.</p>
       <div class="media">
         <figure><video src="/img/aquarela.mp4" poster="/img/aquarela.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Aquarela demo"></video></figure>
         <p class="cap mono">Labeling blueberries by ripeness in Aquarela, then back to the project grid.</p>
@@ -70,7 +77,9 @@
         <li><strong>A project grid that scales:</strong> the project page shows thumbnails with each image’s status and boxes, and it stays fast with thousands of images.</li>
       </ul>
       <h2>Where it stands</h2>
-      <p>Aquarela is in early development, at version 0.0.2. Today you can create projects, add images, manage classes and label with boxes and polygons, all locally. Deleting a class tells you how many labels and images it affects before it asks you to confirm.</p>
+      <p>Aquarela is in early development, at version 0.0.2.</p>
+      <p>Today you can create projects, add images, manage classes and label with boxes and polygons, all locally.</p>
+      <p>Deleting a class tells you how many labels and images it affects before it asks you to confirm.</p>
       <h2>What’s next</h2>
       <p>The roadmap in the repo has three stages:</p>
       <ul>

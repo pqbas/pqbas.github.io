@@ -44,18 +44,27 @@
       </div>
     </div>
     <div class="col prose">
-      <p>Banks hesitate to let an AI act on customer cards, because one wrong answer can block a card or expose data. A chat assistant that can call any tool it likes is hard to trust with that.</p>
-      <p>Bankai is a demo of card support in a chat where every action stays under the bank’s control. Customers check their cards and transactions, block a card and report charges they don’t recognize. It works in Spanish and Portuguese, and it runs on fake customer data.</p>
+      <p>Banks hesitate to let an AI act on customer cards, because one wrong answer can block a card or expose data.</p>
+      <p>A chat assistant that can call any tool it likes is hard to trust with that.</p>
+      <p>Bankai is a demo of card support in a chat where every action stays under the bank’s control.</p>
+      <p>Customers check their cards and transactions, block a card and report charges they don’t recognize.</p>
+      <p>It works in Spanish and Portuguese, and it runs on fake customer data.</p>
       <h2>Why I built it</h2>
-      <p>I wanted to show a design where the rules live in code and the model only does the parts that need language. The model should never see bank data, and a sensitive action should never depend on what the model thinks the customer said.</p>
+      <p>I wanted to show a design where the rules live in code and the model only does the parts that need language.</p>
+      <p>The model should never see bank data, and a sensitive action should never depend on what the model thinks the customer said.</p>
       <h2>How it works</h2>
-      <p>The agent is a LangGraph graph served with FastAPI, and the front is a React chat built with Vite. Each message goes through three stages:</p>
+      <p>The agent is a LangGraph graph served with FastAPI, and the front is a React chat built with Vite.</p>
+      <p>Each message goes through three stages:</p>
       <ul>
         <li><strong>Classify:</strong> the model labels the message with one use case, such as see cards, see transactions, block a card, unrecognized charge, talk to a person, or other.</li>
         <li><strong>Run the use case:</strong> plain code takes over and runs that use case top to bottom.</li>
         <li><strong>Reply:</strong> the model writes the answer using only the facts gathered in the previous stage.</li>
       </ul>
-      <p>For an unrecognized charge, the graph pauses and the chat shows the customer’s cards. The customer picks one, and the code checks that the card is theirs. The code then reads its transactions and sends them straight to the screen. If the card is still active, the graph pauses again and shows a block button. When the customer presses it, the code blocks the card, reads it again to verify, and opens a case for an advisor.</p>
+      <p>For an unrecognized charge, the graph pauses and the chat shows the customer’s cards.</p>
+      <p>The customer picks one, and the code checks that the card is theirs.</p>
+      <p>The code then reads its transactions and sends them straight to the screen.</p>
+      <p>If the card is still active, the graph pauses again and shows a block button.</p>
+      <p>When the customer presses it, the code blocks the card, reads it again to verify, and opens a case for an advisor.</p>
       <div class="media"><figure><video src="/img/bankai.mp4" poster="/img/bankai.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Bankai demo"></video></figure></div>
       <h2>Key decisions</h2>
       <ul>
@@ -66,7 +75,8 @@
         <li><strong>Handoff with context:</strong> the advisor’s case keeps the card, the transactions and the customer’s words, and it is marked urgent if the card is still active.</li>
       </ul>
       <h2>What came out of it</h2>
-      <p>The result is a working demo of the full flow, from the first message to a blocked card and an open case. The repo includes the graph, the API, the chat and a set of demo customers, cards and transactions, under the Apache 2.0 license.</p>
+      <p>The result is a working demo of the full flow, from the first message to a blocked card and an open case.</p>
+      <p>The repo includes the graph, the API, the chat and a set of demo customers, cards and transactions, under the Apache 2.0 license.</p>
       <h2>What’s next</h2>
       <p>Bankai is a demo, and a few parts would have to change before it could serve real customers:</p>
       <ul>
