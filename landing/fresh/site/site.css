@@ -440,8 +440,6 @@ html[data-theme="paper"] .thumb-logo img { filter: brightness(0); opacity: .82; 
 @media (max-width: 640px) { .tile-cap { font-size: 15px; } .tile-sub { font-size: 11px; } }
 .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles .tile:last-child { grid-column: 1 / -1; } }
-.build .build-num { margin-top: 0; color: var(--soft); font-size: var(--t-s); letter-spacing: .02em; }
-.build .build-num + h3 { margin-top: 6px; }
 /* Generous vertical rhythm for the landing sections */
 .sec { padding-top: clamp(96px, 12vw, 184px); }
 .sec-head { margin-bottom: clamp(28px, 3vw, 40px); }
@@ -454,6 +452,7 @@ html[data-theme="paper"] .thumb-logo img { filter: brightness(0); opacity: .82; 
 .tile { gap: 12px; padding: clamp(32px, 3.4vw, 48px) clamp(20px, 2vw, 28px) clamp(26px, 2.8vw, 40px); }
 .build p { margin-top: 14px; line-height: 1.55; }
 .build h2, .build h3 { margin-top: 10px; }
-.build .build-num + h3 { margin-top: 10px; }
 .build .stack { margin-top: 16px; }
 .build .go { margin-top: 26px; }
+#experience.sec { padding-top: clamp(40px, 4.5vw, 72px); }
+.contact { margin-top: clamp(112px, 12vw, 184px); }
