@@ -432,5 +432,4 @@ html[data-theme="paper"] .thumb-logo img { filter: brightness(0); opacity: .82; 
 .thumb-venue small { display: block; margin-top: 8px; font-size: var(--t-s); letter-spacing: .02em; color: var(--faint); }
 .back-top { display: inline-block; margin-bottom: 14px; color: var(--soft); }
 .back-top:hover { color: var(--accent); }
-.xp-title { color: var(--ink); font-weight: 500; }
 .xp-row .stack { max-width: none; }
