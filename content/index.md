@@ -33,8 +33,8 @@ title: Percy Cubas
     <span class="desc">AI card support that keeps bank data away from the LLM</span>
     <span class="meta">Python</span>
   </a>
-  <a class="home-row" href="https://github.com/pqbas/aquarela">
-    <span class="title">Aquarela</span>
+  <a class="home-row" href="https://github.com/pqbas/telescope">
+    <span class="title">Telescope</span>
     <span class="desc">Free, open source image labeler with YOLO and COCO export</span>
     <span class="meta">Python</span>
   </a>

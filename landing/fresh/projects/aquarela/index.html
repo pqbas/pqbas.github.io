@@ -2,112 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A labeling tool that stays on your machine, Percy Cubas</title>
-<meta name="description" content="Why I am building Aquarela, a free and open source labeling tool for computer vision that runs on your own machine.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
-<script>
-  document.documentElement.classList.add('js');
-  try { var t = localStorage.getItem('theme'); } catch (e) {}
-  document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : 'dark');
-</script>
-<meta name="color-scheme" content="dark light">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site/site.css?v=11">
-<script src="/site/site.js?v=11" defer></script>
-<script src="/site/art.js?v=11" defer></script>
+<title>Telescope</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="/projects/telescope/">
+<meta http-equiv="refresh" content="0; url=/projects/telescope/">
+<script>location.replace("/projects/telescope/" + location.hash)</script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="wrap nav" id="top">
-  <a class="who" href="/">Percy Cubas</a>
-  <nav class="links" aria-label="Site">
-    <a href="/#experience">Experience</a>
-    <a href="/#builds">Builds</a>
-    <a href="/#papers">Papers</a>
-    <a href="/notes/">Notes</a>
-  </nav>
-  <button class="theme mono" type="button" aria-label="Switch color theme"></button>
-  <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
-</header>
-
-<main id="main">
-  <canvas class="post-zeta" data-art="zetaland" data-t0="40" data-t1="64" data-interval="70" aria-hidden="true"></canvas>
-  <article class="wrap post">
-    <div class="col">
-      <div class="page-head">
-        <a class="btn back-top" href="/#builds" data-back>← Back</a>
-        <p class="facts mono post-meta"><span>Aquarela</span><span>December 2026</span><span>3 min read</span><a class="ext" href="https://github.com/pqbas/aquarela">GitHub</a></p>
-        <h1>A labeling tool that stays on your machine</h1>
-        <p class="lede">Why I’m building Aquarela, a free and open source labeling tool for computer vision.</p>
-      </div>
-    </div>
-    <div class="col prose">
-      <p>Most of my research at LABINM depended on labeled field images.</p>
-      <p>The ripeness classifier I presented at an IROS 2023 workshop, for example, learned from a dataset of only 900 blueberry images.</p>
-      <p>Aquarela is the labeling tool I wanted back then.</p>
-      <p>It is free, open source under the MIT license, and it runs on your own machine, so your images never leave it.</p>
-      <h2>Why I built it</h2>
-      <p>Commercial labeling platforms split their features across paid plans that small teams, such as research labs, often cannot afford.</p>
-      <p>When I looked at the options, each one asked for a trade-off:</p>
-      <ul>
-        <li>A hosted service means your images live in someone else’s cloud.</li>
-        <li>A self-hosted tool often keeps roles and review behind a paid tier.</li>
-        <li>A desktop app works well for one person but has no way to share work.</li>
-      </ul>
-      <p>I wanted one tool that a researcher can run alone on a laptop with no connection, and that a small lab can later share on one server, with no paid tier at all.</p>
-      <h2>How it works</h2>
-      <p>You run one command, <code>aquarela</code>, and it opens at localhost:8080.</p>
-      <p>You create a project by giving it a name, drop images or whole folders into it, and start labeling.</p>
-      <p>Each project keeps its images in its own folder under <code>~/aquarela</code>, and the labels live in a local SQLite database.</p>
-      <p>The core is a Python server built with FastAPI.</p>
-      <p>It serves the API and the web app, which is written in React with Vite and draws the canvas with Konva.</p>
-      <p>The core only answers requests addressed to localhost.</p>
-      <div class="media">
-        <figure><video src="/img/aquarela.mp4" poster="/img/aquarela.jpg" width="1400" height="832" autoplay muted loop playsinline aria-label="Aquarela demo"></video></figure>
-        <p class="cap mono">Labeling blueberries by ripeness in Aquarela, then back to the project grid.</p>
-      </div>
-      <h2>Key decisions</h2>
-      <ul>
-        <li><strong>Project types fixed at creation:</strong> a project is detection, segmentation or classification, and each type accepts only its own shapes, boxes for detection and polygons for segmentation.</li>
-        <li><strong>Labels in image pixels:</strong> every shape is stored and drawn in image coordinates, so labels stay exact at any zoom between 10% and 800%.</li>
-        <li><strong>Tools as small state machines:</strong> each tool receives pointer events in image pixels, so adding a tool never touches the canvas code.</li>
-        <li><strong>Classes created while labeling:</strong> after drawing a box you pick a class or type a new name, and the class gets a color and a hotkey on the spot.</li>
-        <li><strong>A project grid that scales:</strong> the project page shows thumbnails with each image’s status and boxes, and it stays fast with thousands of images.</li>
-      </ul>
-      <h2>Where it stands</h2>
-      <p>Aquarela is in early development, at version 0.0.2.</p>
-      <p>Today you can create projects, add images, manage classes and label with boxes and polygons, all locally.</p>
-      <p>Deleting a class tells you how many labels and images it affects before it asks you to confirm.</p>
-      <h2>What’s next</h2>
-      <p>The roadmap in the repo has three stages:</p>
-      <ul>
-        <li>Finish labeling alone, with classification labeling, YOLO and COCO export, and a Docker image.</li>
-        <li>Label together, with live sync over WebSocket, users and roles, a review flow and Postgres for teams.</li>
-        <li>Later, add AI-assisted labeling, large images loaded as tiles and Pascal VOC export.</li>
-      </ul>
-      <p>Export to YOLO and COCO is on the way, and it’s the next piece I need to make Aquarela useful for training.</p>
-      <div class="pager mono"><a href="/#builds">← Back to builds</a><a class="more" href="/projects/bankai/">Next, Bankai</a></div>
-    </div>
-  </article>
-</main>
-
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <span class="chip">Contact</span>
-    <h2>If you have models that need to leave the notebook, write to me.</h2>
-    <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail mono">pcubasm1@gmail.com</span>
-    <div class="links mono">
-      <a href="https://github.com/pqbas">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
-      <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
-      <a href="/notes/">Technical notes</a>
-    </div>
-    <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
-  </div>
-</footer>
-</body>
+<body><p>This page moved to <a href="/projects/telescope/">Telescope</a>.</p></body>
 </html>
