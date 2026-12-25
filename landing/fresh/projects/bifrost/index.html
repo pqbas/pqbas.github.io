@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a cloud diagram to a deployed stack, Percy Cubas</title>
+<meta name="description" content="Why I built Bifrost, an open source Mac app to draw a cloud architecture, deploy it in one click and hand it off to a team.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : 'dark');
+</script>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/site.css?v=11">
+<script src="/site/site.js?v=11" defer></script>
+<script src="/site/art.js?v=11" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap nav" id="top">
+  <a class="who" href="/">Percy Cubas</a>
+  <nav class="links" aria-label="Site">
+    <a href="/#experience">Experience</a>
+    <a href="/#builds">Builds</a>
+    <a href="/#papers">Papers</a>
+    <a href="/notes/">Notes</a>
+  </nav>
+  <button class="theme mono" type="button" aria-label="Switch color theme"></button>
+  <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
+</header>
+
+<main id="main">
+  <canvas class="post-zeta" data-art="zetaland" data-t0="40" data-t1="64" data-interval="70" aria-hidden="true"></canvas>
+  <article class="wrap post">
+    <div class="col">
+      <div class="page-head">
+        <a class="btn back-top" href="/#builds" data-back>← Back</a>
+        <p class="facts mono post-meta"><span>Bifrost</span><span>December 2026</span><span>3 min read</span><a class="ext" href="https://github.com/pqbas/bifrost">GitHub</a></p>
+        <h1>From a cloud diagram to a deployed stack</h1>
+        <p class="lede">Why I built Bifrost, an open source app to draw your cloud architecture, deploy it in one click and hand it off to your team.</p>
+      </div>
+    </div>
+    <div class="col prose">
+      <p>Most cloud projects start as a diagram on a whiteboard.</p>
+      <p>Then someone rewrites that diagram as Terraform, someone else sets up the repo, and the diagram stops matching what runs in the account.</p>
+      <p>Bifrost keeps one diagram as the source, from the first sketch to the deployed stack and the code your team writes.</p>
+      <div class="media">
+        <figure><video src="/img/bifrost.mp4" poster="/img/bifrost.jpg" width="1200" height="642" autoplay muted loop playsinline aria-label="Bifrost demo"></video></figure>
+        <p class="cap mono">Draw, deploy and watch, the three steps Bifrost covers.</p>
+      </div>
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Draw:</strong> you wire AWS services on a canvas like a circuit, or let an AI agent draw them for you over MCP, and wires that don’t exist in AWS are refused.</li>
+        <li><strong>Deploy:</strong> one click turns the diagram into Terraform and runs it on the AWS account you confirm, with a live log per step, and destroy is just as easy.</li>
+        <li><strong>Push:</strong> one click creates a GitHub repo with the Terraform and starter code for every block, invites your team and keeps it in sync without overwriting their code.</li>
+      </ul>
+      <p>It supports 15 AWS services today, from API Gateway, Lambda, SQS and DynamoDB to ECS Fargate, RDS and Bedrock.</p>
+      <h2>Key decisions</h2>
+      <ul>
+        <li><strong>Local first:</strong> Bifrost runs on your Mac with your own Terraform, AWS CLI and GitHub session, and it never stores your credentials.</li>
+        <li><strong>One set of wiring rules:</strong> the canvas, the AI agent and the Terraform generator share the same rules, so none of them can save a wire the others would reject.</li>
+        <li><strong>People deploy, agents design:</strong> the MCP server can draw and edit diagrams, but only a person can start a deploy, after confirming the account in a dialog.</li>
+        <li><strong>Engineer code is never overwritten:</strong> Bifrost updates a starter file only while it still matches what Bifrost wrote.</li>
+        <li><strong>A small Mac app:</strong> a Tauri shell over a server compiled with Bun, which keeps running a deploy safely even while the app updates.</li>
+      </ul>
+      <p>The code is TypeScript end to end, with Bun, React, React Flow, Hono and the MCP SDK.</p>
+      <h2>What’s next</h2>
+      <p>Bifrost is at version 0.1.0 and open source under the Apache 2.0 license.</p>
+      <p>The roadmap in the repo has a few stages:</p>
+      <ul>
+        <li>Overlay live CloudWatch metrics on blocks and X-Ray traces on wires.</li>
+        <li>Import an existing Terraform project into a diagram.</li>
+        <li>Add Google Cloud and Azure, and OpenTofu as the deploy engine.</li>
+      </ul>
+      <div class="pager mono"><a href="/#builds">← Back to builds</a><a class="more" href="/projects/argos/">Next, Argos</a></div>
+    </div>
+  </article>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="chip">Contact</span>
+    <h2>If you have models that need to leave the notebook, write to me.</h2>
+    <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail mono">pcubasm1@gmail.com</span>
+    <div class="links mono">
+      <a href="https://github.com/pqbas">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
+      <a href="/notes/">Technical notes</a>
+    </div>
+    <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>
