@@ -615,3 +615,6 @@ h1, h2, h3 { color: var(--strong); }
 .contact-mail a:hover { text-decoration-color: var(--band-ink); }
 .contact .links { gap: 10px 24px; margin-top: 12px; }
 .contact .foot { margin-top: 24px; font-size: 13px; }
+
+/* Stats: no boxes, the page background shows through */
+.tiles, .tile { border: 0 !important; background: transparent; }
