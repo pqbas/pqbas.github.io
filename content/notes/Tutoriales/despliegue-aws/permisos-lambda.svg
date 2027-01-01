@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff"/></marker></defs>
+<rect width="1400" height="420" fill="#000000"/>
+<text x="700.0" y="34.7" font-size="26" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Una petición cruza dos revisiones de permisos</text>
+<rect x="20" y="125" width="150" height="90" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="95.0" y="164.0" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">API</text>
+<text x="95.0" y="189.0" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Gateway</text>
+<rect x="250" y="105" width="260" height="130" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="380.0" y="164.9" font-size="17" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">¿Quién puede</text>
+<text x="380.0" y="186.15" font-size="17" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">ejecutar la función?</text>
+<rect x="590" y="125" width="190" height="90" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="685.0" y="164.0" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Función</text>
+<text x="685.0" y="189.0" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">tienda</text>
+<rect x="860" y="105" width="260" height="130" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="990.0" y="164.9" font-size="17" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">¿Qué puede hacer</text>
+<text x="990.0" y="186.15" font-size="17" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">la función?</text>
+<rect x="1200" y="125" width="180" height="90" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="1290.0" y="164.6" font-size="18" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">CloudWatch</text>
+<text x="1290.0" y="187.1" font-size="18" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Logs</text>
+<line x1="170" y1="170" x2="246" y2="170" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="510" y1="170" x2="586" y2="170" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="548.0" y="153.3" font-size="14" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#adb5bd" xml:space="preserve">sí</text>
+<line x1="780" y1="170" x2="856" y2="170" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="820.0" y="152.35" font-size="13" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">print</text>
+<line x1="1120" y1="170" x2="1196" y2="170" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1155.0" y="153.3" font-size="14" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#adb5bd" xml:space="preserve">sí</text>
+<line x1="380" y1="235" x2="380" y2="295" stroke="#ff8787" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="380.0" y="314.25" font-size="15" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ff8787" xml:space="preserve">si no: 500 Internal</text>
+<text x="380.0" y="333.0" font-size="15" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ff8787" xml:space="preserve">Server Error</text>
+<line x1="990" y1="235" x2="990" y2="295" stroke="#ff8787" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="990.0" y="314.25" font-size="15" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ff8787" xml:space="preserve">si no: los logs no llegan</text>
+<text x="990.0" y="333.0" font-size="15" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ff8787" xml:space="preserve">(la función responde igual)</text>
+<text x="380.0" y="372.35" font-size="13" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">aws_lambda_permission</text>
+<text x="990.0" y="372.35" font-size="13" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">aws_iam_role</text>
+</svg>
