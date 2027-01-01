@@ -11,19 +11,8 @@ configuration:
     - private
     - templates
     - .obsidian
-    # Hidden for now, until these notes are polished. Only AI agents is published.
-    - notes/Alembic
-    - notes/AWS
-    - notes/Databases
-    - notes/Entrevistas
-    - notes/Hyprland
-    - notes/Linux
-    - notes/maths
-    - notes/Network
-    - notes/Snowflake
-    - notes/System design
-    - notes/Tutoriales/todo-app
-    - notes/my_system_design.excalidraw
+    # The notes of the site are the pages in landing/fresh/notes. These older ones are not published.
+    - notes
   theme:
     fontOrigin: googleFonts
     cdnCaching: true

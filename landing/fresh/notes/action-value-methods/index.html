@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action-value methods, Percy Cubas</title>
+<meta name="description" content="How an agent uses its estimates to choose, with greedy and ε-greedy selection compared in simulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : 'dark');
+</script>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/site.css?v=29">
+<script src="/site/site.js?v=11" defer></script>
+<script src="/site/art.js?v=11" defer></script>
+<link rel="stylesheet" href="/site/katex/katex.min.css">
+<link rel="stylesheet" href="/site/note.css?v=5">
+<script defer src="/site/katex/katex.min.js"></script>
+<script defer src="/site/katex/auto-render.min.js" onload="renderMathInElement(document.querySelector('.note'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body class="note-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap nav" id="top">
+  <a class="who" href="/">Percy Cubas</a>
+  <nav class="links" aria-label="Site">
+    <a href="/#experience">Experience</a>
+    <a href="/#builds">Builds</a>
+    <a href="/#papers">Papers</a>
+  </nav>
+  <button class="theme mono" type="button" aria-label="Switch color theme"></button>
+  <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
+</header>
+
+<main id="main">
+  <article class="note-hoja">
+    <nav class="toc" aria-label="Contents"><a href="#s-1">Action-Value Estimate</a><a href="#s-2">Greedy Action Selection</a><a href="#s-3">ε-greedy Action Selection</a><a href="#s-3-1" class=s>Probability of Selecting an Action</a><a href="#s-3-2" class=s>Percentage of Optimal Action</a><a href="#s-ref">Reference</a></nav>
+    <h1>Action-value methods</h1>
+    <p class="fecha mono"><time datetime="2027-01-01">January 1, 2027</time></p>
+    <div class="note">
+
+<h2 id="s-1">Action-Value Estimate</h2>
+<p>An agent plays a slot machine with three arms. <a href="/notes/multi-armed-bandits/">The previous guide</a> shows how it estimates the value of each arm. This one explains how it uses the estimates to choose.</p>
+<p class="def"><strong>An <em>action-value method</em> estimates the value of each action and uses the estimates to select actions.</strong></p>
+<p>Before, $Q_n$ was the estimate of a single arm. Now the arms are compared at the same step $t$, so the arm is written in parentheses:</p>
+<p class="formula">$$Q_t(a)=\frac{\text{sum of the rewards of }a\text{ before step }t}{\text{times }a\text{ was selected before step }t}$$</p>
+<p>It is the same average. If an arm has not been selected yet, its estimate is 0.</p>
+
+<h2 id="s-2">Greedy Action Selection</h2>
+<p>The agent has one estimate per arm and must choose one. The simplest rule is to trust the estimates.</p>
+<p class="def"><strong>The <em>greedy action</em> is the action with the highest estimate. Greedy selection always takes it.</strong></p>
+<p class="formula">$$A_t=\underset{a}{\operatorname{argmax}}\;Q_t(a)$$</p>
+<p>The symbol $\operatorname{argmax}$ means “the action $a$ that gives the maximum”. If two actions are tied, one of them is chosen at random.</p>
+<p><a href="#figura-1">Figure 1</a> uses the estimates from the previous guide, after 15 steps:</p>
+<p class="formula">$$Q_{16}(1)=0.50,\quad Q_{16}(2)=0.60,\quad Q_{16}(3)=1.00\quad\Rightarrow\quad A_{16}=3$$</p>
+<figure id="figura-1"><div class="lienzo" tabindex="0"><img src="greedy.webp" alt="Estimates of the three arms: 0.50, 0.60 and 1.00. Arm 3 is pulled, although arm 2 has the highest real value, 0.70" style="width:820px"></div><figcaption><b>Figure 1.</b> Greedy selection pulls arm 3, but the best one is arm 2.</figcaption></figure>
+<p>Arm 3 was pulled only once and gave a prize, so its estimate is too high. Greedy selection <mark>does not check whether an estimate is reliable</mark>.</p>
+<p>The opposite error is worse. Suppose that the first pull of arm 2 gives no prize, and arm 1 has already given one:</p>
+<p class="formula">$$Q_t(1)>0,\quad Q_t(2)=0$$</p>
+<p>The estimate of arm 1 will always be greater than 0, because it has at least one prize in its sum. Arm 2 is the best one, but the agent <mark>never pulls it again</mark>.</p>
+
+<h2 id="s-3">ε-greedy Action Selection</h2>
+<p>To correct a wrong estimate, the agent has to pull that arm again. It needs to do two things:</p>
+<ul>
+<li><strong>Exploit:</strong> pull the arm that looks best, to win now.</li>
+<li><strong>Explore:</strong> pull another arm, to improve its estimate.</li>
+</ul>
+<p class="def"><strong><em>ε-greedy selection</em> takes the greedy action most of the time, and a random action with a small probability $\varepsilon$.</strong></p>
+<p class="formula">$$A_t=\begin{cases}\underset{a}{\operatorname{argmax}}\;Q_t(a)&\text{with probability }1-\varepsilon\\[6pt]\text{random action}&\text{with probability }\varepsilon\end{cases}$$</p>
+<p>The symbol $\varepsilon$ is read “epsilon”. <a href="#figura-2">Figure 2</a> shows the choice with $\varepsilon=0.1$. In 1000 steps, the agent chooses at random about 100 times.</p>
+<figure id="figura-2"><div class="lienzo" tabindex="0"><img src="epsilon.webp" alt="With probability 0.9 the agent pulls arm 3, the greedy action. With probability 0.1 it pulls any of the three arms, with probability one third each" style="width:860px"></div><figcaption><b>Figure 2.</b> Selection with ε = 0.1, when arm 3 has the highest estimate.</figcaption></figure>
+
+<h3 id="s-3-1">Probability of Selecting an Action</h3>
+<p>The random action can also be the greedy one, because it is chosen among all the $k$ actions. The greedy action can therefore be selected in two ways:</p>
+<p class="formula">$$\begin{aligned}\Pr\{A_t=a_{\text{greedy}}\}&=\underbrace{(1-\varepsilon)}_{\text{greedy selection}}+\underbrace{\varepsilon\cdot\frac{1}{k}}_{\text{random selection}}\\[8pt]\Pr\{A_t=a_{\text{other}}\}&=\varepsilon\cdot\frac{1}{k}\end{aligned}$$</p>
+<p>With three arms and $\varepsilon=0.1$:</p>
+<p class="formula">$$\begin{aligned}\Pr\{A_t=3\}&=0.9+\frac{0.1}{3}\approx 0.933\\[8pt]\Pr\{A_t=1\}=\Pr\{A_t=2\}&=\frac{0.1}{3}\approx 0.033\end{aligned}$$</p>
+<p>No arm has a probability of 0, so <mark>every arm keeps being tested</mark> and its estimate keeps improving.</p>
+
+<h3 id="s-3-2">Percentage of Optimal Action</h3>
+<p>The <em>optimal action</em> is the one with the highest real value, here arm 2. <a href="#figura-3">Figure 3</a> shows how often each method pulls it. Each curve is the result of 2000 simulated runs of 1000 steps, and every run starts without data.</p>
+<figure id="figura-3"><div class="lienzo" tabindex="0"><img src="comparison.webp" alt="Percentage of runs that pull arm 2. Greedy stays near 40 percent, epsilon 0.01 rises to 71 percent and epsilon 0.1 reaches 89 percent" style="width:900px"></div><figcaption><b>Figure 3.</b> Percentage of simulated runs that pull the best arm at each step.</figcaption></figure>
+<p>Greedy selection stops improving after a few steps. In about 60% of the runs, it <mark>stays with the wrong arm</mark>. The following table shows the results:</p>
+<div class="tabla"><table><thead><tr><th>Method</th><th>Optimal action, last 100 steps</th><th>Total reward in 1000 steps, on average</th></tr></thead><tbody>
+<tr><td>Greedy, $\varepsilon=0$</td><td>40%</td><td>612</td></tr><tr><td>$\varepsilon=0.01$</td><td>71%</td><td>647</td></tr><tr><td>$\varepsilon=0.1$</td><td><strong>89%</strong></td><td><strong>674</strong></td></tr><tr><td>Always arm 2</td><td>100%</td><td>700</td></tr></tbody></table></div>
+<p>Exploring has a cost. With $\varepsilon=0.1$, arm 2 is never selected more than 93.3% of the time, even if the estimates are perfect. With $\varepsilon=0.01$ the limit is 99.3%, but the agent takes longer to find the best arm.</p>
+
+<h2 id="s-ref">Reference</h2><ul><li>R. S. Sutton and A. G. Barto, <a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction</a>, 2nd ed., MIT Press, 2018, chapter 2. The text and figures of this note are my own.</li></ul>
+    <div class="pager mono"><a href="/#notes">← Back to notes</a><a href="/">Percy Cubas</a></div>
+    </div>
+  </article>
+</main>
+<script>
+const enlaces = [...document.querySelectorAll(".toc a")], titulos = [...document.querySelectorAll(".note h2, .note h3")];
+const marcar = () => { let k = 0; titulos.forEach((t, i) => { if (t.getBoundingClientRect().top < 160) k = i; }); enlaces.forEach((e, i) => e.classList.toggle("on", i === k)); };
+addEventListener("scroll", marcar, { passive: true }); marcar();
+</script>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="chip">Contact</span>
+    <h2>If you have models that need to leave the notebook, write to me.</h2>
+    <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail mono">pcubasm1@gmail.com</span>
+    <div class="links mono">
+      <a href="https://github.com/pqbas">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
+      <a href="/#notes">Technical notes</a>
+    </div>
+    <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>
