@@ -591,8 +591,19 @@ h1, h2, h3 { color: var(--strong); }
 .note-rows time { flex: none; min-width: 7.5em; font-family: var(--mono); font-size: var(--t-s); color: var(--soft); }
 .note-indice .note-rows time { min-width: 4em; }
 
-/* Experience: "Show more" sits at the right of each row */
+/* Experience: role and summary on the left; period and "Show more" on the right */
+#experience .build-body > .stack { font-size: 13px; color: var(--faint); }
 @media (min-width: 761px) {
-  #experience .build-body { position: relative; padding-right: 150px; }
-  #experience .build-body > .go { position: absolute; top: 0; right: 0; margin: 0; }
+  #experience .build-body { position: relative; padding-right: 230px; }
+  #experience .build-body > .stack { position: absolute; top: 0; right: 0; margin: 0; line-height: 1.6; text-align: right; white-space: nowrap; }
+  #experience .build-body > .stack + .xp-line { margin-top: 8px; }
+  #experience .build-body > .go { position: absolute; top: 34px; right: 0; margin: 0; }
+}
+@media (max-width: 760px) {
+  #experience .build-body { display: flex; flex-direction: column; }
+  #experience .build-body > * { order: 3; }
+  #experience .build-body > h3 { order: 0; }
+  #experience .build-body > .xp-line { order: 1; margin-top: 6px; }
+  #experience .build-body > .stack { order: 2; margin-top: 8px; }
+  #experience .build-body > .go { order: 4; }
 }
