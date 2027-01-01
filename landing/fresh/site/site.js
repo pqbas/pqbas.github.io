@@ -48,7 +48,7 @@
     if (!box) return;
     box.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.textContent = open ? 'Show less' : 'Show more';
+    btn.textContent = open ? 'Show less ↑' : 'Show more ↓';
   }
   var toggles = document.querySelectorAll('.xp-toggle');
   toggles.forEach(function (btn) {
