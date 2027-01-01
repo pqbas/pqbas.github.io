@@ -623,3 +623,9 @@ h1, h2, h3 { color: var(--strong); }
 .contact .links { margin-top: 0; align-items: center; }
 .contact .links a.mail-icon { display: inline-flex; border-bottom: 0; padding-bottom: 0; color: var(--band-ink); }
 .contact .links a.mail-icon:hover { opacity: .75; }
+
+/* Contact: a row of icons */
+.contact .links.icons { display: flex; align-items: center; gap: 22px; margin-top: 0; }
+.contact .links.icons a.icon-link { display: inline-flex; border: 0; padding: 0; color: var(--band-ink); opacity: .85; transition: opacity .15s ease; }
+.contact .links.icons a.icon-link:hover, .contact .links.icons a.icon-link:focus-visible { opacity: 1; color: var(--band-ink); }
+.contact .links.icons svg { display: block; width: 20px; height: 20px; }
