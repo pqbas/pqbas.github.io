@@ -619,5 +619,7 @@ h1, h2, h3 { color: var(--strong); }
 /* Stats: no boxes, the page background shows through */
 .tiles, .tile { border: 0 !important; background: transparent; }
 
-/* Contact without its label */
-.contact-mail { margin-top: 0; }
+/* Contact without its label: email icon at the start of the links row */
+.contact .links { margin-top: 0; align-items: center; }
+.contact .links a.mail-icon { display: inline-flex; border-bottom: 0; padding-bottom: 0; color: var(--band-ink); }
+.contact .links a.mail-icon:hover { opacity: .75; }
