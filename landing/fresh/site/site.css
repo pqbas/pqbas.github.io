@@ -104,8 +104,6 @@ a:hover { text-decoration-color: var(--accent); color: var(--accent); }
   border: 1px solid var(--accent); color: var(--accent); padding: 0 .35em; margin: 0 .05em;
 }
 .more { font-family: var(--mono); font-size: var(--t-s); letter-spacing: .02em; text-decoration: none; white-space: nowrap; }
-.more::after { content: " →"; color: var(--accent); }
-.ext::after { content: " ↗"; color: var(--accent); }
 
 .hero {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
@@ -203,7 +201,7 @@ html[data-theme="dark"] .media figure, html[data-theme="dark"] figure.media { bo
 html[data-theme="dark"] .media img, html[data-theme="dark"] .media video, html[data-theme="dark"] figure.media img { filter: brightness(.895); }
 .cap { margin-top: 10px; color: var(--soft); }
 
-.pager { margin-top: clamp(48px, 6vw, 80px); display: flex; gap: 16px; flex-wrap: wrap; }
+.pager { margin-top: clamp(48px, 6vw, 80px); display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
 
 .index-list { list-style: none; padding: 0; }
 .index-list > li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding: 28px 0; border-top: 1px solid var(--rule); }
@@ -635,7 +633,7 @@ h1, h2, h3 { color: var(--strong); }
 /* Notes: "Back to notes" button */
 .pager .btn, .note .pager .btn { color: var(--tag-ink); }
 .pager .btn:hover { opacity: .85; }
-.pager .btn { display: inline-block; padding: 6px 14px 5px; text-decoration: none; transition: opacity .15s ease; }
+.pager .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 36px; font-size: 18px; line-height: 1; padding: 0 14px; text-decoration: none; transition: opacity .15s ease; }
 .pager .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Experience: "Show more" as a quiet text toggle, like the dates */
