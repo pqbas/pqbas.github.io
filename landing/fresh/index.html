@@ -20,8 +20,8 @@
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site/site.css?v=19">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/site.css?v=30">
 <script src="/site/site.js?v=11" defer></script>
 <script src="/site/art.js?v=17" defer></script>
 </head>
@@ -35,7 +35,6 @@
     <a href="/#experience">Experience</a>
     <a href="/#builds">Builds</a>
     <a href="/#papers">Papers</a>
-    <a href="/notes/">Notes</a>
   </nav>
   <button class="theme mono" type="button" aria-label="Switch color theme"></button>
   <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
@@ -48,7 +47,6 @@
       <h1>Taking AI from <a class="det" href="#papers">research</a><br>to <a class="det" href="#experience">production</a>.</h1>
       <div class="cta">
         <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
-        <a class="more" href="#builds">See builds</a>
       </div>
     </div>
     <figure class="portrait">
@@ -63,22 +61,33 @@
 
   <section class="wrap tiles-wrap" aria-label="Experience in numbers">
     <div class="tiles">
-      <div class="tile"><b class="tile-big">~3 yrs</b><span class="tile-cap">in industry</span><span class="tile-sub mono">since Mar 2024</span></div>
-      <div class="tile"><b class="tile-big">6 yrs</b><span class="tile-cap">building AI</span><span class="tile-sub mono">since Jul 2020, research included</span></div>
-      <div class="tile"><b class="tile-big">30+</b><span class="tile-cap">AI agents shipped</span><span class="tile-sub mono">LLM sales agents at YaVendió</span></div>
-      <div class="tile"><b class="tile-big">3</b><span class="tile-cap">robots deployed</span><span class="tile-sub mono">in Danper’s blueberry fields</span></div>
-      <div class="tile"><b class="tile-big">6</b><span class="tile-cap">papers published</span><span class="tile-sub mono">IEEE, MDPI and BTSym, 2022–2026</span></div>
+      <div class="tile"><b class="tile-big">~3 yrs</b><span class="tile-cap">in industry</span></div>
+      <div class="tile"><b class="tile-big">6 yrs</b><span class="tile-cap">building AI</span></div>
+      <div class="tile"><b class="tile-big">30+</b><span class="tile-cap">AI agents shipped</span></div>
+      <div class="tile"><b class="tile-big">3</b><span class="tile-cap">robots deployed</span></div>
+      <div class="tile"><b class="tile-big">6</b><span class="tile-cap">papers published</span></div>
     </div>
+  </section>
+
+  <section class="wrap sec" id="notes">
+    <div class="sec-head"><span class="chip">Notes</span></div>
+    <ul class="note-rows">
+      <!-- notes -->
+        <li><time datetime="2027-01-01">Jan 1, 2027</time><a href="/notes/action-value-methods/">Action-value methods</a></li>
+        <li><time datetime="2027-01-01">Jan 1, 2027</time><a href="/notes/multi-armed-bandits/">Multi-armed bandits</a></li>
+        <li><time datetime="2027-01-01">Jan 1, 2027</time><a href="/notes/transformers/">The transformer and its parts</a></li>
+      <!-- /notes -->
+    </ul>
   </section>
 
   <section class="wrap sec" id="experience">
     <div class="sec-head"><span class="chip">Experience</span></div>
     <div class="builds">
       <article class="build xp-row" id="role-indra">
-        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/indra.svg" width="149" height="32" loading="lazy" alt=""></div>
+        <div class="thumb thumb-logo"><img src="/img/logos/indra.svg" width="149" height="32" loading="lazy" alt="Indra"></div>
         <div class="build-body">
           <h3>AI Engineer</h3>
-          <p class="stack mono">Indra · Oct 2025 – now · remote</p>
+          <p class="stack mono">Oct 2025 – now · remote</p>
           <p class="xp-line">Design AI systems and proposals for enterprise clients such as BCP and Arca Continental.</p>
           <div class="xp-more" id="more-indra">
             <div class="xp-more-in">
@@ -94,10 +103,10 @@
         </div>
       </article>
       <article class="build xp-row" id="role-yavendio">
-        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/yavendio.png" width="525" height="120" loading="lazy" alt=""></div>
+        <div class="thumb thumb-logo"><img src="/img/logos/yavendio.png" width="525" height="120" loading="lazy" alt="YaVendió"></div>
         <div class="build-body">
           <h3>AI Implementation Engineer</h3>
-          <p class="stack mono">YaVendió · Dec 2024 – Sep 2025 · remote</p>
+          <p class="stack mono">Dec 2024 – Sep 2025 · remote</p>
           <p class="xp-line">Built AI agents that sell for companies across Latin America, on real customer conversations.</p>
           <div class="xp-more" id="more-yavendio">
             <div class="xp-more-in">
@@ -112,10 +121,10 @@
         </div>
       </article>
       <article class="build xp-row" id="role-upao">
-        <div class="thumb thumb-logo" aria-hidden="true"><img class="logo-upao" src="/img/logos/upao.png" width="95" height="56" loading="lazy" alt=""></div>
+        <div class="thumb thumb-logo"><img class="logo-upao" src="/img/logos/upao.png" width="95" height="56" loading="lazy" alt="UPAO"></div>
         <div class="build-body">
           <h3>Computer Vision Engineer</h3>
-          <p class="stack mono">LABINM, UPAO · Aug 2024 – Aug 2025 · contract</p>
+          <p class="stack mono">Aug 2024 – Aug 2025 · contract</p>
           <p class="xp-line">Deployed computer vision on field robots for Danper, one of Peru’s largest agro‑exporters.</p>
           <div class="xp-more" id="more-upao">
             <div class="xp-more-in">
@@ -139,10 +148,10 @@
         </div>
       </article>
       <article class="build xp-row" id="role-idego">
-        <div class="thumb thumb-logo" aria-hidden="true"><img src="/img/logos/idego.png" width="760" height="207" loading="lazy" alt=""></div>
+        <div class="thumb thumb-logo"><img src="/img/logos/idego.png" width="760" height="207" loading="lazy" alt="IDEGO STANDARD"></div>
         <div class="build-body">
           <h3>Software Engineer</h3>
-          <p class="stack mono">IDEGO STANDARD · Mar 2024 – Dec 2024 · remote</p>
+          <p class="stack mono">Mar 2024 – Dec 2024 · remote</p>
           <p class="xp-line">Built the financial back office of Maersk Peru, one of the world’s largest shipping companies.</p>
           <div class="xp-more" id="more-idego">
             <div class="xp-more-in">
@@ -163,47 +172,31 @@
     <div class="sec-head"><span class="chip">Builds</span></div>
     <div class="builds">
       <article class="build">
-        <div class="build-head">
-          <div><h3><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16c4-6 8.5-9 13-9s9 3 13 9c-4 6-8.5 9-13 9S7 22 3 16z"/><circle cx="16" cy="16" r="4.5"/><rect x="10" y="10" width="12" height="12"/><circle cx="16" cy="3" r="1"/><circle cx="6" cy="6.5" r="1"/><circle cx="26" cy="6.5" r="1"/><circle cx="6" cy="25.5" r="1"/><circle cx="26" cy="25.5" r="1"/><circle cx="16" cy="29" r="1"/></svg><a href="/projects/argos/">Argos</a></h3>
-        <p class="build-desc">Edge AI system that allows you to implement computer vision for agro-applications out of the box.</p></div>
-          <div class="go"><a class="btn btn-fill" href="/projects/argos/">Read</a><a class="btn" href="https://github.com/pqbas/argos">Code ↗</a></div>
-        </div>
-        <a class="thumb argos-app" href="/projects/argos/" tabindex="-1" aria-hidden="true"><span class="aa-win"><span class="aa-side"><span class="aa-nav"><span class="aa-item is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Vision</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span>Sesiones</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>Grabaciones</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Configuración</span></span></span><span class="aa-nav"><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Sincronizar</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><span>Colapsar</span></span></span></span><span class="aa-main"><span class="aa-badges"><span class="aa-badge">Stream: 30 FPS</span><span class="aa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="aa-dim">LABINM</span> › <b>Argos</b></span><span class="aa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg><span class="aa-dim">Detectando</span> <b>Arándano</b></span><span class="aa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span class="aa-dim">Resolución</span> <b>1080p</b></span></span><video src="/img/argos.mp4?v=2" data-src="/img/argos.mp4?v=2" autoplay poster="/img/argos.jpg?v=2" width="1200" height="676" muted loop playsinline preload="auto"></video><span class="aa-actions"><span class="aa-btn aa-rec"><i></i>Grabar</span><span class="aa-btn aa-stop"><i></i>Detener</span></span></span></span></a>
-        <div class="build-body">
-          <p class="stack mono">YOLO · BoT‑SORT · TensorRT · Jetson</p>
+        <a class="thumb argos-app" href="https://github.com/pqbas/argos" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="aa-win"><span class="aa-side"><span class="aa-nav"><span class="aa-item is-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><span>Vision</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span>Sesiones</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>Grabaciones</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Configuración</span></span></span><span class="aa-nav"><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Sincronizar</span></span><span class="aa-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><span>Colapsar</span></span></span></span><span class="aa-main"><span class="aa-badges"><span class="aa-badge">Stream: 30 FPS</span><span class="aa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="aa-dim">LABINM</span> › <b>Argos</b></span><span class="aa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg><span class="aa-dim">Detectando</span> <b>Arándano</b></span><span class="aa-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span class="aa-dim">Resolución</span> <b>1080p</b></span></span><video src="/img/argos.mp4?v=2" data-src="/img/argos.mp4?v=2" autoplay poster="/img/argos.jpg?v=2" width="1200" height="676" muted loop playsinline preload="auto"></video><span class="aa-actions"><span class="aa-btn aa-rec"><i></i>Grabar</span><span class="aa-btn aa-stop"><i></i>Detener</span></span></span></span></a>
+        <div class="build-cap">
+          <div><h3><a href="https://github.com/pqbas/argos" target="_blank" rel="noopener">Argos</a></h3><p>Edge AI for computer vision in agriculture</p></div>
+          <a class="btn" href="https://github.com/pqbas/argos" target="_blank" rel="noopener" aria-label="Argos code on GitHub">Code ↗</a>
         </div>
       </article>
       <article class="build">
-        <div class="build-head">
-          <div><h3><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11.5 9 16.5a9 9 0 0 1-18 0C7 14.5 11 10 16 3z"/><rect x="11.5" y="15" width="9" height="9"/><path d="M11.5 15h-2M11.5 15v-2M20.5 24h2M20.5 24v2"/></svg><a href="/projects/telescope/">Telescope</a></h3>
-        <p class="build-desc">Open source labeling tool that lets your team build computer vision datasets on its own machines, with no data leaving them and no license to pay.</p></div>
-          <div class="go"><a class="btn btn-fill" href="/projects/telescope/">Read</a><a class="btn" href="https://github.com/pqbas/telescope">Code ↗</a><a class="btn" href="/img/telescope.mp4">Watch demo</a></div>
-        </div>
-        <a class="thumb" href="/projects/telescope/" tabindex="-1" aria-hidden="true"><video src="/img/telescope.mp4" data-src="/img/telescope.mp4" autoplay poster="/img/telescope.jpg" width="1400" height="832" muted loop playsinline preload="auto"></video></a>
-        <div class="build-body">
-          <p class="stack mono">React · TypeScript · FastAPI · SQLite</p>
+        <a class="thumb" href="https://github.com/pqbas/telescope" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><video src="/img/telescope.mp4" data-src="/img/telescope.mp4" autoplay poster="/img/telescope.jpg" width="1400" height="832" muted loop playsinline preload="auto"></video></a>
+        <div class="build-cap">
+          <div><h3><a href="https://github.com/pqbas/telescope" target="_blank" rel="noopener">Telescope</a></h3><p>Open source labeling tool for vision datasets</p></div>
+          <a class="btn" href="https://github.com/pqbas/telescope" target="_blank" rel="noopener" aria-label="Telescope code on GitHub">Code ↗</a>
         </div>
       </article>
       <article class="build">
-        <div class="build-head">
-          <div><h3><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="7"/><path d="M5 27L27 5"/><path d="M16 9v-6M16 29v-6"/></svg><a href="/projects/bankai/">Bankai</a></h3>
-        <p class="build-desc">AI banking assistant that lets a bank offer card support in a chat while every action stays deterministic and under its control.</p></div>
-          <div class="go"><a class="btn btn-fill" href="/projects/bankai/">Read</a><a class="btn" href="https://github.com/pqbas/bankai">Code ↗</a><a class="btn" href="/img/bankai.mp4">Watch demo</a></div>
-        </div>
-        <a class="thumb" href="/projects/bankai/" tabindex="-1" aria-hidden="true"><video src="/img/bankai.mp4" data-src="/img/bankai.mp4" autoplay poster="/img/bankai.jpg" width="1400" height="832" muted loop playsinline preload="auto"></video></a>
-        <div class="build-body">
-          <p class="stack mono">LangGraph · Claude · FastAPI · React</p>
+        <a class="thumb" href="https://github.com/pqbas/bankai" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><video src="/img/bankai.mp4" data-src="/img/bankai.mp4" autoplay poster="/img/bankai.jpg" width="1400" height="832" muted loop playsinline preload="auto"></video></a>
+        <div class="build-cap">
+          <div><h3><a href="https://github.com/pqbas/bankai" target="_blank" rel="noopener">Bankai</a></h3><p>AI banking assistant for card support</p></div>
+          <a class="btn" href="https://github.com/pqbas/bankai" target="_blank" rel="noopener" aria-label="Bankai code on GitHub">Code ↗</a>
         </div>
       </article>
       <article class="build">
-        <div class="build-head">
-          <div><h3><svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l11 6v12l-11 6-11-6V10z"/><path d="M5 10l11 6 11-6M16 16v12"/><path d="M2 30h28"/></svg><a href="/projects/bifrost/">Bifrost</a></h3>
-        <p class="build-desc">Open source app to draw your cloud architecture, deploy it in one click and hand it off to your team.</p></div>
-          <div class="go"><a class="btn btn-fill" href="/projects/bifrost/">Read</a><a class="btn" href="https://github.com/pqbas/bifrost">Code ↗</a><a class="btn" href="/img/bifrost.mp4">Watch demo</a></div>
-        </div>
-        <a class="thumb" href="/projects/bifrost/" tabindex="-1" aria-hidden="true"><video src="/img/bifrost.mp4" data-src="/img/bifrost.mp4" autoplay poster="/img/bifrost.jpg" width="1200" height="642" muted loop playsinline preload="auto"></video></a>
-        <div class="build-body">
-          <p class="stack mono">TypeScript · Bun · React Flow · Terraform · MCP</p>
+        <a class="thumb" href="https://github.com/pqbas/bifrost" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><video src="/img/bifrost.mp4?v=2" data-src="/img/bifrost.mp4?v=2" autoplay poster="/img/bifrost.jpg?v=2" width="1200" height="802" muted loop playsinline preload="auto"></video></a>
+        <div class="build-cap">
+          <div><h3><a href="https://github.com/pqbas/bifrost" target="_blank" rel="noopener">Bifrost</a></h3><p>Draw a cloud architecture and deploy it</p></div>
+          <a class="btn" href="https://github.com/pqbas/bifrost" target="_blank" rel="noopener" aria-label="Bifrost code on GitHub">Code ↗</a>
         </div>
       </article>
     </div>
@@ -213,39 +206,31 @@
     <div class="sec-head"><span class="chip">Papers</span><a class="more" href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar</a></div>
     <div class="builds">
       <article class="build">
-        <a class="thumb" href="/papers/fruit-counting/" tabindex="-1" aria-hidden="true"><img src="/img/argos-robot-thumb.webp" width="640" height="400" loading="lazy" alt=""></a>
+        <a class="thumb" href="https://doi.org/10.3390/agriengineering8120544" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/argos-robot-thumb.webp" width="640" height="400" loading="lazy" alt=""></a>
         <div class="build-body">
-          <h3><a href="/papers/fruit-counting/">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></h3>
+          <h3><a href="https://doi.org/10.3390/agriengineering8120544" target="_blank" rel="noopener">A Detection and Tracking Pipeline for Fruit Counting: Benchmarking Modern YOLO Family Models on Pre‑Harvest Blueberries</a></h3>
           <p class="stack mono">P. Cubas, S. Prado · AgriEngineering 8(12), 544 · 2026</p>
-          <p class="xp-line">Showed that tuning the tracker cuts blueberry counting error more than changing the YOLO detector.</p>
-          <div class="go"><a class="btn btn-fill" href="/papers/fruit-counting/">Read more</a><a class="btn" href="https://doi.org/10.3390/agriengineering8120544">Paper ↗</a></div>
         </div>
       </article>
       <article class="build">
-        <a class="thumb" href="https://doi.org/10.1109/INTERCON59652.2023.10326058" tabindex="-1" aria-hidden="true"><img src="/img/papers/intercon2023-ripeness.webp" width="640" height="400" loading="lazy" alt=""></a>
+        <a class="thumb" href="https://doi.org/10.1109/INTERCON59652.2023.10326058" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/papers/intercon2023-ripeness.webp" width="640" height="400" loading="lazy" alt=""></a>
         <div class="build-body">
-          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Artificial Vision Strategy for Ripeness Assessment of Blueberries on Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
+          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326058" target="_blank" rel="noopener">Artificial Vision Strategy for Ripeness Assessment of Blueberries on Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
           <p class="stack mono">P. Cubas, R. Huaman, S. Prado · IEEE INTERCON · 2023</p>
-          <p class="xp-line">Detected blueberries in the field with YOLOv8 and sorted them into five ripeness levels at 91.14% accuracy.</p>
-          <div class="go"><a class="btn" href="https://doi.org/10.1109/INTERCON59652.2023.10326058">Paper ↗</a></div>
         </div>
       </article>
       <article class="build">
-        <a class="thumb" href="https://doi.org/10.1109/INTERCON59652.2023.10326060" tabindex="-1" aria-hidden="true"><img src="/img/papers/intercon2023-artichoke.webp" width="640" height="402" loading="lazy" alt=""></a>
+        <a class="thumb" href="https://doi.org/10.1109/INTERCON59652.2023.10326060" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/papers/intercon2023-artichoke.webp" width="640" height="402" loading="lazy" alt=""></a>
         <div class="build-body">
-          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</a></h3>
+          <h3><a href="https://doi.org/10.1109/INTERCON59652.2023.10326060" target="_blank" rel="noopener">Deep Learning‑based Segmentation and Classification System for Artichoke Seedling Grading</a></h3>
           <p class="stack mono">P. Cubas, R. Huaman, E. Fiestas, S. Prado · IEEE INTERCON · 2023</p>
-          <p class="xp-line">Automated artichoke seedling grading at 85.19% accuracy by comparing Mask R‑CNN and YOLOv8 on depth images.</p>
-          <div class="go"><a class="btn" href="https://doi.org/10.1109/INTERCON59652.2023.10326060">Paper ↗</a></div>
         </div>
       </article>
       <article class="build">
-        <a class="thumb" href="https://doi.org/10.1007/978-3-031-66961-3_19" tabindex="-1" aria-hidden="true"><img src="/img/papers/btsym2023-ppg.webp" width="800" height="500" loading="lazy" alt=""></a>
+        <a class="thumb" href="https://doi.org/10.1007/978-3-031-66961-3_19" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/papers/btsym2023-ppg.webp" width="800" height="500" loading="lazy" alt=""></a>
         <div class="build-body">
-          <h3><a href="https://doi.org/10.1007/978-3-031-66961-3_19">Design of a PPG Signal Acquisition Platform Robust to Ambient Light</a></h3>
+          <h3><a href="https://doi.org/10.1007/978-3-031-66961-3_19" target="_blank" rel="noopener">Design of a PPG Signal Acquisition Platform Robust to Ambient Light</a></h3>
           <p class="stack mono">P. Cubas, S. Prado · BTSym · 2023</p>
-          <p class="xp-line">Designed a two‑layer pulse oximeter board that cancels ambient light noise in the PPG signal, validated in simulation.</p>
-          <div class="go"><a class="btn" href="https://doi.org/10.1007/978-3-031-66961-3_19">Paper ↗</a></div>
         </div>
       </article>
       <article class="build">
@@ -253,30 +238,24 @@
         <div class="build-body">
           <h3>Deep Learning Approach for Accurate Pre‑Harvest Blueberry Ripeness Classification</h3>
           <p class="stack mono">P. Cubas*, R. Huaman*, S. Prado · Poster, Workshop on Robotics in Agriculture at IROS · 2023 · *Equal contribution</p>
-          <p class="xp-line">Classified blueberries into five ripeness stages with 93.7% accuracy from only 900 images.</p>
         </div>
       </article>
       <article class="build">
-        <a class="thumb" href="https://doi.org/10.1109/ANDESCON56260.2022.9989578" tabindex="-1" aria-hidden="true"><img src="/img/papers/andescon2022-ventura.webp" width="500" height="312" loading="lazy" alt=""></a>
+        <a class="thumb" href="https://doi.org/10.1109/ANDESCON56260.2022.9989578" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/papers/andescon2022-ventura.webp" width="500" height="312" loading="lazy" alt=""></a>
         <div class="build-body">
-          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Detection and Classification of Ventura Blueberries in Five Levels of Ripeness from Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
+          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989578" target="_blank" rel="noopener">Detection and Classification of Ventura Blueberries in Five Levels of Ripeness from Images Taken during Pre‑Harvest Stage Using Deep Learning Techniques</a></h3>
           <p class="stack mono">P. Cubas, E. Fiestas, S. Prado · IEEE ANDESCON · 2022</p>
-          <p class="xp-line">Classified Ventura blueberries into five ripeness levels with 90.74% accuracy, in a study cited 9 times.</p>
-          <div class="go"><a class="btn" href="https://doi.org/10.1109/ANDESCON56260.2022.9989578">Paper ↗</a></div>
         </div>
       </article>
       <article class="build">
-        <a class="thumb thumb-type thumb-venue" href="https://doi.org/10.1109/ANDESCON56260.2022.9989611" tabindex="-1" aria-hidden="true"><span>IEEE ANDESCON<small class="mono">2022</small></span></a>
+        <a class="thumb thumb-type thumb-venue" href="https://doi.org/10.1109/ANDESCON56260.2022.9989611" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span>IEEE ANDESCON<small class="mono">2022</small></span></a>
         <div class="build-body">
-          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></h3>
+          <h3><a href="https://doi.org/10.1109/ANDESCON56260.2022.9989611" target="_blank" rel="noopener">IIoT System for Monitoring and Analysis of the Transplanting Process of the Artichoke Seedling</a></h3>
           <p class="stack mono">P. Cubas, J. Alva, S. Prado · IEEE ANDESCON · 2022</p>
-          <p class="xp-line">Built an IIoT web platform to monitor and analyze an artichoke transplanting robot remotely.</p>
-          <div class="go"><a class="btn" href="https://doi.org/10.1109/ANDESCON56260.2022.9989611">Paper ↗</a></div>
         </div>
       </article>
     </div>
-  </section>
-</main>
+  </section></main>
 
 <footer class="contact" id="contact">
   <canvas class="contact-bg" data-art="lens" data-ink="band" data-seed="5" aria-hidden="true"></canvas>
@@ -288,7 +267,7 @@
       <a href="https://github.com/pqbas">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
       <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
-      <a href="/notes/">Technical notes</a>
+      <a href="/#notes">Technical notes</a>
     </div>
     <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
   </div>

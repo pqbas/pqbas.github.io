@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-armed bandits, Percy Cubas</title>
+<meta name="description" content="How an agent estimates the value of each action from its rewards, with the slot machine example.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='6' y='9' width='20' height='17' fill='none' stroke='%234f8dff' stroke-width='2.5'/%3E%3Crect x='6' y='4' width='11' height='6' fill='%234f8dff'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('theme'); } catch (e) {}
+  document.documentElement.setAttribute('data-theme', t === 'paper' ? 'paper' : 'dark');
+</script>
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/site.css?v=30">
+<script src="/site/site.js?v=11" defer></script>
+<script src="/site/art.js?v=11" defer></script>
+<link rel="stylesheet" href="/site/katex/katex.min.css">
+<link rel="stylesheet" href="/site/note.css?v=5">
+<script defer src="/site/katex/katex.min.js"></script>
+<script defer src="/site/katex/auto-render.min.js" onload="renderMathInElement(document.querySelector('.note'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body class="note-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap nav" id="top">
+  <a class="who" href="/">Percy Cubas</a>
+  <nav class="links" aria-label="Site">
+    <a href="/#experience">Experience</a>
+    <a href="/#builds">Builds</a>
+    <a href="/#papers">Papers</a>
+  </nav>
+  <button class="theme mono" type="button" aria-label="Switch color theme"></button>
+  <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a>
+</header>
+
+<main id="main">
+  <article class="note-hoja">
+    <nav class="toc" aria-label="Contents"><a href="#s-1">The k-armed Bandit Problem</a><a href="#s-1-1" class=s>Value of an Action</a><a href="#s-2">Estimate of the Value</a><a href="#s-2-1" class=s>Update Equation</a><a href="#s-2-2" class=s>Convergence</a><a href="#s-ref">Reference</a></nav>
+    <h1>Multi-armed bandits</h1>
+    <p class="fecha mono"><time datetime="2027-01-01">January 1, 2027</time></p>
+    <div class="note">
+
+<h2 id="s-1">The k-armed Bandit Problem</h2>
+<p>A slot machine has three arms. At each step an agent pulls one of them, and it does not know which arm gives prizes most often. Its objective is to win as many prizes as possible in 1000 steps.</p>
+<p><a href="#figura-1">Figure 1</a> shows the cycle. The chosen arm is the <strong>action</strong>, $A_t$. The result is the <strong>reward</strong>, $R_t$, which is 1 if there is a prize and 0 if not. The letter $t$ is the number of the step.</p>
+<figure id="figura-1"><div class="lienzo" tabindex="0"><img src="problem.webp" alt="A robot pulls arm 2 of a slot machine with three arms and receives a reward of 1 or 0" style="width:940px"></div><figcaption><b>Figure 1.</b> One step. The agent pulls arm 2 and receives a reward.</figcaption></figure>
+<p class="def"><strong>A <em>multi-armed bandit</em> is a problem in which the same choice is repeated many times, and only the reward of the chosen action is seen.</strong></p>
+<p>The name comes from the slot machine, which is called a “one-armed bandit” in English. Each arm is one action.</p>
+<p>The agent sees the result of arm 2, but <mark>never what arms 1 and 3 would have given</mark> in that step. It can only learn about an arm by pulling it.</p>
+<h3 id="s-1-1">Value of an Action</h3>
+<p>What the agent needs to know is the <strong>value</strong> of each arm, which is its average reward over many steps:</p>
+<p class="formula">$$q_*(a)=\mathbb{E}\,[\,R_t \mid A_t=a\,]=r_1\,p_1+r_2\,p_2+\ldots$$</p>
+<p>The symbol $\mathbb{E}$ means expected value, and the formula reads “the expected reward when action $a$ is chosen”. Each possible reward, $r_1, r_2, \ldots$, is multiplied by its probability, $p_1, p_2, \ldots$</p>
+<p>The value is <mark>an average reward</mark>, so it can be any real number. For example, an arm that gives a reward of 1 with probability 0.7, and 0 with probability 0.3, has this value:</p>
+<p class="formula">$$q_*(a)=1\,(0.7)+0\,(0.3)=0.7$$</p>
+<p>If the prize were 10 instead of 1, with the same probabilities, the value would be 7:</p>
+<p class="formula">$$q_*(a)=10\,(0.7)+0\,(0.3)=7$$</p>
+<p>The choice of arm matters. Suppose that the real values, with rewards of 1 and 0, were the following ones:</p>
+<div class="tabla"><table><thead><tr><th>Arm</th><th>Value $q_*(a)$</th><th>Total reward in 1000 steps, on average</th></tr></thead><tbody>
+<tr><td>1</td><td>0.50</td><td>500</td></tr><tr><td><strong>2</strong></td><td><strong>0.70</strong></td><td><strong>700</strong></td></tr><tr><td>3</td><td>0.60</td><td>600</td></tr></tbody></table></div>
+<p>Always pulling arm 2 would give a total reward 200 higher than always pulling arm 1. The agent does not have this table, so it must <mark>estimate the values from the rewards</mark>.</p>
+
+
+<h2 id="s-2">Estimate of the Value</h2>
+<p>The agent needs a number that says how good each arm has been so far. The simplest one is the average of its rewards.</p>
+<p class="def"><strong>The <em>estimate</em> $Q$ of an action is the average of the rewards received from it. It approximates the real value $q_*$.</strong></p>
+<p>After $n$ rewards from the same arm, the estimate is their sum divided by $n$:</p>
+<p class="formula">$$Q_{n+1}=\frac{R_1+R_2+\ldots+R_n}{n}$$</p>
+<p>Here $R_n$ is reward number $n$ of that arm. The estimate is called $Q_{n+1}$ because it is the one used before reward number $n+1$ arrives.</p>
+<p><a href="#figura-2">Figure 2</a> shows the rewards after 15 steps. Arm 2 gave 6 prizes in 10 pulls, so its estimate is:</p>
+<p class="formula">$$Q_{11}=\frac{1+1+0+1+0+1+1+0+0+1}{10}=\frac{6}{10}=0.60$$</p>
+<figure id="figura-2"><div class="lienzo" tabindex="0"><img src="estimate.webp" alt="Rewards of each arm: arm 1 gave 2 prizes in 4 pulls, arm 2 gave 6 in 10 and arm 3 gave 1 in 1" style="width:860px"></div><figcaption><b>Figure 2.</b> Rewards and estimate of each arm after 15 steps.</figcaption></figure>
+<h3 id="s-2-1">Update Equation</h3>
+<p>With this formula, the agent would have to store every reward and add them all again at each step. It can be avoided, because the previous estimate <mark>already contains the sum</mark> of the previous rewards:</p>
+<p class="formula">$$Q_n=\frac{R_1+\ldots+R_{n-1}}{n-1}\quad\Rightarrow\quad R_1+\ldots+R_{n-1}=(n-1)\,Q_n$$</p>
+<p>That sum is replaced in the average:</p>
+<p class="formula">$$\begin{aligned}Q_{n+1}&=\frac{R_1+\ldots+R_{n-1}+R_n}{n}\\[8pt]&=\frac{(n-1)\,Q_n+R_n}{n}\\[8pt]&=\frac{n\,Q_n-Q_n+R_n}{n}\\[8pt]&=Q_n+\frac{1}{n}\,\big(R_n-Q_n\big)\end{aligned}$$</p>
+<p>The new estimate is the previous one <mark>plus a correction</mark>, which has two parts:</p>
+<ul>
+<li><strong>$R_n-Q_n$:</strong> error, the difference between what happened and what was expected.</li>
+<li><strong>$\frac{1}{n}$:</strong> step size, the part of the error that is corrected. It gets smaller as there is more data.</li>
+</ul>
+<p>For example, arm 2 gives a prize in its pull number 11, so $R_{11}=1$:</p>
+<p class="formula">$$\begin{aligned}Q_{12}&=Q_{11}+\tfrac{1}{11}\,(R_{11}-Q_{11})\\[6pt]&=0.60+\tfrac{1}{11}\,(1-0.60)\\[6pt]&\approx 0.636\end{aligned}$$</p>
+<p>It is the same result as the complete average, $7/11\approx 0.636$, but the agent only has to store $Q$ and $n$ for each arm.</p>
+<h3 id="s-2-2">Convergence</h3>
+<p>With few rewards, the estimate can be far from the real value. With more rewards, it <mark>approaches the real value</mark>:</p>
+<p class="formula">$$n\to\infty\quad\Rightarrow\quad\frac{1}{n}\to 0,\qquad Q_n\to q_*(a)$$</p>
+<p><a href="#figura-3">Figure 3</a> continues with arm 2 up to 200 pulls. The estimate changes a lot at the beginning and less later, because the step size $\frac{1}{n}$ gets smaller. After 10 pulls the estimate is 0.60, and after 200 it is 0.69, very close to the real value of 0.7.</p>
+<figure id="figura-3"><div class="lienzo" tabindex="0"><img src="convergence.webp" alt="Estimate of arm 2 during 200 pulls: it changes a lot at the beginning and then stays close to the real value, 0.7" style="width:900px"></div><figcaption><b>Figure 3.</b> Estimate of arm 2 during 200 simulated pulls. The first 10 rewards are the ones in Figure 2.</figcaption></figure>
+<p>The estimates have a problem. In <a href="#figura-2">Figure 2</a>, arm 3 looks like the best one with $Q=1.00$, but it has been pulled <mark>only once</mark>. The next guide, <a href="/notes/action-value-methods/">Action-value methods</a>, explains how to choose an arm in spite of this.</p>
+
+<h2 id="s-ref">Reference</h2><ul><li>R. S. Sutton and A. G. Barto, <a href="http://incompleteideas.net/book/the-book-2nd.html">Reinforcement Learning: An Introduction</a>, 2nd ed., MIT Press, 2018, chapter 2. The text and figures of this note are my own.</li></ul>
+    <div class="pager mono"><a href="/#notes">← Back to notes</a><a href="/">Percy Cubas</a></div>
+    </div>
+  </article>
+</main>
+<script>
+const enlaces = [...document.querySelectorAll(".toc a")], titulos = [...document.querySelectorAll(".note h2, .note h3")];
+const marcar = () => { let k = 0; titulos.forEach((t, i) => { if (t.getBoundingClientRect().top < 160) k = i; }); enlaces.forEach((e, i) => e.classList.toggle("on", i === k)); };
+addEventListener("scroll", marcar, { passive: true }); marcar();
+</script>
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <span class="chip">Contact</span>
+    <h2>If you have models that need to leave the notebook, write to me.</h2>
+    <a class="btn" href="mailto:pcubasm1@gmail.com">Email me</a><span class="mail mono">pcubasm1@gmail.com</span>
+    <div class="links mono">
+      <a href="https://github.com/pqbas">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/percy-cubas/">LinkedIn ↗</a>
+      <a href="https://scholar.google.com/citations?user=KUDiTCAAAAAJ">Google Scholar ↗</a>
+      <a href="/#notes">Technical notes</a>
+    </div>
+    <div class="foot mono"><span>Percy Cubas, Peru</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>
