@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site/site.css?v=33">
+<link rel="stylesheet" href="/site/site.css?v=34">
 <script src="/site/site.js?v=11" defer></script>
 <script src="/site/art.js?v=11" defer></script>
 <link rel="stylesheet" href="/site/katex/katex.min.css">
@@ -100,9 +100,8 @@ const enlaces = [...document.querySelectorAll(".toc a")], titulos = [...document
 const marcar = () => { let k = 0; titulos.forEach((t, i) => { if (t.getBoundingClientRect().top < 160) k = i; }); enlaces.forEach((e, i) => e.classList.toggle("on", i === k)); };
 addEventListener("scroll", marcar, { passive: true }); marcar();
 </script>
-<footer class="contact" id="contact">
+<footer class="contact" id="contact" aria-label="Contact">
   <div class="wrap">
-    <span class="chip">Contact</span>
     <p class="contact-mail">Email: <a href="mailto:pcubasm1@gmail.com">pcubasm1@gmail.com</a></p>
     <div class="links mono">
       <a href="https://github.com/pqbas" target="_blank" rel="noopener">GitHub ↗</a>

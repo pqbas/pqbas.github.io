@@ -618,3 +618,6 @@ h1, h2, h3 { color: var(--strong); }
 
 /* Stats: no boxes, the page background shows through */
 .tiles, .tile { border: 0 !important; background: transparent; }
+
+/* Contact without its label */
+.contact-mail { margin-top: 0; }
