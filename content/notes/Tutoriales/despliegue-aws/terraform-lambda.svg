@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="800">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff"/></marker></defs>
+<rect width="1180" height="800" fill="#000000"/>
+<text x="590.0" y="34.7" font-size="26" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Lo que hace terraform apply, paso a paso</text>
+<ellipse cx="290.0" cy="90.0" rx="100.0" ry="30.0" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="95.2" font-size="16" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">terraform apply</text>
+<line x1="290.0" y1="120" x2="290.0" y2="146" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="150" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="192.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="290.0" y="191.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">1. Crea el rol para la función</text>
+<line x1="290.0" y1="222" x2="290.0" y2="250" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="254" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="296.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="290.0" y="285.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">2. Le da a ese rol permiso de</text>
+<text x="290.0" y="305.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">enviar sus print a CloudWatch</text>
+<line x1="290.0" y1="326" x2="290.0" y2="354" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="358" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="400.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="290.0" y="389.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">3. Crea el grupo en CloudWatch</text>
+<text x="290.0" y="409.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">donde se registran los print</text>
+<line x1="290.0" y1="430" x2="290.0" y2="458" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="462" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="504.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="290.0" y="493.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">4. Crea la función en AWS Lambda</text>
+<text x="290.0" y="513.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">con el código comprimido y el rol</text>
+<line x1="290.0" y1="534" x2="290.0" y2="562" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="60" y="566" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="290.0" y="608.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="290.0" y="597.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">5. Crea la API pública de la tienda</text>
+<text x="290.0" y="617.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">en API Gateway</text>
+<line x1="520" y1="602.0" x2="560" y2="602.0" stroke="#ffffff" stroke-width="2.5"/>
+<line x1="560" y1="602.0" x2="560" y2="186.0" stroke="#ffffff" stroke-width="2.5"/>
+<line x1="560" y1="186.0" x2="656" y2="186.0" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="150" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="192.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="890.0" y="191.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">6. Conecta API Gateway con Lambda</text>
+<line x1="890.0" y1="222" x2="890.0" y2="250" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="254" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="296.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="890.0" y="295.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">7. Crea la ruta GET /orders/{order_id}</text>
+<line x1="890.0" y1="326" x2="890.0" y2="354" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="358" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="400.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="890.0" y="399.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">8. Publica la API en una URL (stage)</text>
+<line x1="890.0" y1="430" x2="890.0" y2="458" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="462" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="504.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="890.0" y="493.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">9. Da permiso a API Gateway</text>
+<text x="890.0" y="513.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">para ejecutar la función</text>
+<line x1="890.0" y1="534" x2="890.0" y2="562" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="660" y="566" width="460" height="72" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="608.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="890.0" y="607.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">10. Imprime la URL de la API</text>
+<line x1="890.0" y1="638" x2="890.0" y2="666" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<ellipse cx="890.0" cy="700.0" rx="120.0" ry="30.0" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="890.0" y="705.2" font-size="16" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">Apply complete!</text>
+<text x="590.0" y="774.25" font-size="15" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#adb5bd" xml:space="preserve">Los pasos que no dependen entre sí (1 y 3, por ejemplo) Terraform los hace en paralelo.</text>
+</svg>

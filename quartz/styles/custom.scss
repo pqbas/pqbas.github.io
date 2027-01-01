@@ -399,3 +399,85 @@ body[data-slug="notes"] {
     }
   }
 }
+
+.home-job {
+  position: relative;
+  padding: 0 0 20px 24px;
+  border-left: 1px solid #2a2a2a;
+
+  &:last-child {
+    border-left-color: transparent;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--dark);
+  }
+
+  .chapter {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--secondary);
+  }
+
+  .home-row {
+    padding-top: 4px;
+  }
+
+  ul {
+    margin: 0 0 0 166px;
+    padding-left: 18px;
+    font-size: 14px;
+    color: var(--tertiary);
+  }
+
+  li {
+    margin: 4px 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-job ul {
+    margin-left: 0;
+  }
+}
+
+.home-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 40px;
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid #2a2a2a;
+    border-radius: 10px;
+    margin: 0;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--tertiary);
+  }
+}
+
+@media (max-width: 720px) {
+  .home-gallery {
+    grid-template-columns: 1fr;
+  }
+}

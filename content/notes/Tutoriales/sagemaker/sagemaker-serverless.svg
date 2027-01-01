@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="400">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff"/></marker></defs>
+<rect width="1680" height="400" fill="#000000"/>
+<text x="840.0" y="36.599999999999994" font-size="28" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Del modelo al endpoint serverless</text>
+<rect x="40" y="80" width="260" height="100" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="170.0" y="136.5" font-size="20" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">model.tar.gz</text>
+<rect x="380" y="80" width="260" height="100" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="510.0" y="136.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Bucket S3</text>
+<rect x="720" y="80" width="260" height="100" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="850.0" y="136.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Model</text>
+<rect x="1060" y="80" width="400" height="100" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="1260.0" y="124.0" font-size="20" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">Endpoint Config</text>
+<text x="1260.0" y="149.0" font-size="20" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">serverless_config</text>
+<line x1="300" y1="130" x2="376" y2="130" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="640" y1="130" x2="716" y2="130" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="980" y1="130" x2="1056" y2="130" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="720" y="260" width="260" height="100" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="850.0" y="305.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Imagen</text>
+<text x="850.0" y="325.2" font-size="16" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">sagemaker-scikit-learn</text>
+<rect x="1060" y="260" width="260" height="100" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="1190.0" y="316.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Endpoint</text>
+<line x1="850" y1="260" x2="850" y2="184" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="1260" y1="180" x2="1260" y2="256" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="1420" y="260" width="220" height="100" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="1530.0" y="316.5" font-size="20" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">invocar.py</text>
+<line x1="1420" y1="310" x2="1324" y2="310" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>

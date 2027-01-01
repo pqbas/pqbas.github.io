@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="430">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff"/></marker></defs>
+<rect width="1240" height="430" fill="#000000"/>
+<text x="620.0" y="34.7" font-size="26" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">API Gateway recibe la petición y Lambda ejecuta la función</text>
+<rect x="30" y="140" width="180" height="90" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="120.0" y="179.6" font-size="18" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">curl /</text>
+<text x="120.0" y="202.1" font-size="18" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">navegador</text>
+<rect x="300" y="60" width="920" height="350" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="760.0" y="241.5" font-size="20" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve"></text>
+<text x="320" y="88.15" font-size="17" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="start" fill="#ffffff" font-weight="bold" xml:space="preserve">AWS (us-east-1)</text>
+<rect x="340" y="130" width="270" height="110" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="475.0" y="180.5" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">API Gateway</text>
+<text x="475.0" y="199.25" font-size="15" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">GET /orders/{order_id}</text>
+<rect x="720" y="120" width="230" height="130" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="835.0" y="179.9" font-size="17" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">lambda_handler</text>
+<text x="835.0" y="201.15" font-size="17" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#ffffff" xml:space="preserve">(event, context)</text>
+<rect x="1040" y="145" width="150" height="80" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2"/>
+<text x="1115.0" y="179.9" font-size="17" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">CloudWatch</text>
+<text x="1115.0" y="201.15" font-size="17" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Logs</text>
+<rect x="720" y="310" width="230" height="70" rx="12" fill="transparent" stroke="#ffffff" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="835.0" y="340.5" font-size="15" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">Rol IAM</text>
+<text x="835.0" y="359.25" font-size="15" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#ffffff" font-weight="bold" xml:space="preserve">tienda-lambda-role</text>
+<line x1="210" y1="170" x2="336" y2="170" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="272.0" y="150.45" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">GET /orders/A100</text>
+<line x1="340" y1="205" x2="214" y2="205" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="272.0" y="223.4" font-size="12" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="middle" fill="#adb5bd" xml:space="preserve">JSON del pedido</text>
+<line x1="610" y1="165" x2="716" y2="165" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="662.0" y="148.3" font-size="14" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">event</text>
+<line x1="720" y1="205" x2="614" y2="205" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="664.0" y="224.45" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">statusCode,</text>
+<text x="664.0" y="238.2" font-size="11" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">body</text>
+<line x1="950" y1="185" x2="1036" y2="185" stroke="#ffffff" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="995.0" y="167.35" font-size="13" font-family="Menlo, Consolas, monospace" text-anchor="middle" fill="#adb5bd" xml:space="preserve">print</text>
+<line x1="835" y1="310" x2="835" y2="254" stroke="#adb5bd" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#a)"/>
+<text x="845" y="280.35" font-size="13" font-family="Segoe Print, Comic Sans MS, sans-serif" text-anchor="start" fill="#adb5bd" xml:space="preserve">permiso para escribir logs</text>
+</svg>
