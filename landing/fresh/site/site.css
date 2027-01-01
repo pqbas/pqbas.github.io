@@ -629,3 +629,10 @@ h1, h2, h3 { color: var(--strong); }
 .contact .links.icons a.icon-link { display: inline-flex; border: 0; padding: 0; color: var(--band-ink); opacity: .85; transition: opacity .15s ease; }
 .contact .links.icons a.icon-link:hover, .contact .links.icons a.icon-link:focus-visible { opacity: 1; color: var(--band-ink); }
 .contact .links.icons svg { display: block; width: 20px; height: 20px; }
+
+/* Hero: contact icons below the headline */
+.hero .hero-icons { display: flex; align-items: center; gap: 22px; margin-top: 28px; }
+.hero .hero-icons a.icon-link { display: inline-flex; color: var(--ink); opacity: .7; text-decoration: none; transition: opacity .15s ease; }
+.hero .hero-icons a.icon-link:hover, .hero .hero-icons a.icon-link:focus-visible { opacity: 1; }
+.hero .hero-icons svg { display: block; width: 22px; height: 22px; }
+.hero .hero-icons + .cta { margin-top: 28px; }
