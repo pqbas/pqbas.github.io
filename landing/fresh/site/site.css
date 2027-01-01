@@ -423,7 +423,6 @@ html[data-theme="paper"] .thumb-logo img { filter: brightness(0); opacity: .82; 
 .xp-sub + .xp-list { margin-top: 8px; }
 .xp-list li { position: relative; padding-left: 1.4em; margin: 0 0 .55em; }
 .xp-list li::before { content: ""; position: absolute; left: .15em; top: .62em; width: .34em; height: .34em; background: var(--accent); }
-.xp-toggle { cursor: pointer; border: 1px solid currentColor; }
 .xp-row { scroll-margin-top: 80px; }
 @media (prefers-reduced-motion: reduce) { .js .xp-more, .js .xp-more.open { transition: none; } }
 .xp-list { max-width: 40em; }
@@ -594,7 +593,7 @@ h1, h2, h3 { color: var(--strong); }
   #experience .build-body { position: relative; padding-right: 230px; }
   #experience .build-body > .stack { position: absolute; top: 0; right: 0; margin: 0; line-height: 1.6; text-align: right; white-space: nowrap; }
   #experience .build-body > .stack + .xp-line { margin-top: 8px; }
-  #experience .build-body > .go { position: absolute; top: 34px; right: 0; margin: 0; }
+  #experience .build-body > .go { position: absolute; top: 28px; right: 0; margin: 0; }
 }
 @media (max-width: 760px) {
   #experience .build-body { display: flex; flex-direction: column; }
@@ -638,3 +637,9 @@ h1, h2, h3 { color: var(--strong); }
 .pager .btn:hover { opacity: .85; }
 .pager .btn { display: inline-block; padding: 6px 14px 5px; text-decoration: none; transition: opacity .15s ease; }
 .pager .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Experience: "Show more" as a quiet text toggle, like the dates */
+.xp-toggle { cursor: pointer; background: none; border: 0; padding: 0; font-family: var(--mono); font-size: 13px; line-height: 1.6; letter-spacing: .02em; color: var(--faint); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .15s ease, text-decoration-color .15s ease; }
+.xp-toggle:hover, .xp-toggle[aria-expanded="true"] { color: var(--ink); }
+.xp-toggle:hover { text-decoration-color: currentColor; }
+.xp-toggle:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; color: var(--ink); }
