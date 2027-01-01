@@ -203,7 +203,7 @@ html[data-theme="dark"] .media figure, html[data-theme="dark"] figure.media { bo
 html[data-theme="dark"] .media img, html[data-theme="dark"] .media video, html[data-theme="dark"] figure.media img { filter: brightness(.895); }
 .cap { margin-top: 10px; color: var(--soft); }
 
-.pager { margin-top: clamp(48px, 6vw, 80px); padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pager { margin-top: clamp(48px, 6vw, 80px); display: flex; gap: 16px; flex-wrap: wrap; }
 
 .index-list { list-style: none; padding: 0; }
 .index-list > li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding: 28px 0; border-top: 1px solid var(--rule); }
@@ -632,3 +632,9 @@ h1, h2, h3 { color: var(--strong); }
 .hero .hero-icons a.icon-link { display: inline-flex; color: var(--ink); opacity: .7; text-decoration: none; transition: opacity .15s ease; }
 .hero .hero-icons a.icon-link:hover, .hero .hero-icons a.icon-link:focus-visible { opacity: 1; }
 .hero .hero-icons svg { display: block; width: 22px; height: 22px; }
+
+/* Notes: "Back to notes" button */
+.pager .btn, .note .pager .btn { color: var(--tag-ink); }
+.pager .btn:hover { opacity: .85; }
+.pager .btn { display: inline-block; padding: 6px 14px 5px; text-decoration: none; transition: opacity .15s ease; }
+.pager .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
